@@ -1,0 +1,115 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (0) allowed
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{21}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Oszmaniec}\ \emph {et~al.}(2017)\citenamefont {Oszmaniec}, \citenamefont {Guerini}, \citenamefont {Wittek},\ and\ \citenamefont {Ac{\'\i}n}}]{Oszmaniec2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Oszmaniec}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Guerini}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Wittek}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Ac{\'\i}n}},\ }\bibfield  {title} {\bibinfo {title} {Simulating positive-operator-valued measures with projective measurements},\ }\href {https://doi.org/10.1103/PhysRevLett.119.190501} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {119}},\ \bibinfo {pages} {190501} (\bibinfo {year} {2017})},\ \Eprint {https://arxiv.org/abs/1609.06139} {arXiv:1609.06139 [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Guerini}\ \emph {et~al.}(2017)\citenamefont {Guerini}, \citenamefont {Bavaresco}, \citenamefont {Terra~Cunha},\ and\ \citenamefont {Ac{\'\i}n}}]{Guerini2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Guerini}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Bavaresco}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Terra~Cunha}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Ac{\'\i}n}},\ }\bibfield  {title} {\bibinfo {title} {Operational framework for quantum measurement simulability},\ }\href {https://doi.org/10.1063/1.4994303} {\bibfield  {journal} {\bibinfo  {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {58}},\ \bibinfo {pages} {092102} (\bibinfo {year} {2017})},\ \Eprint {https://arxiv.org/abs/1705.06343} {arXiv:1705.06343 [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Renes}\ \emph {et~al.}(2004)\citenamefont {Renes}, \citenamefont {Blume-Kohout}, \citenamefont {Scott},\ and\ \citenamefont {Caves}}]{Renes2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont {Renes}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Blume-Kohout}}, \bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont {Scott}},\ and\ \bibinfo {author} {\bibfnamefont {C.~M.}\ \bibnamefont {Caves}},\ }\bibfield  {title} {\bibinfo {title} {Symmetric informationally complete quantum measurements},\ }\href {https://doi.org/10.1063/1.1737053} {\bibfield  {journal} {\bibinfo  {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {45}},\ \bibinfo {pages} {2171} (\bibinfo {year} {2004})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zauner}(2011)}]{Zauner2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Zauner}},\ }\bibfield  {title} {\bibinfo {title} {Quantum designs: Foundations of a noncommutative design theory},\ }\href {https://doi.org/10.1142/S0219749911006776} {\bibfield  {journal} {\bibinfo  {journal} {Int. J. Quantum Inf.}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo {pages} {445} (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hirsch}\ \emph {et~al.}(2017)\citenamefont {Hirsch}, \citenamefont {Quintino}, \citenamefont {V{\'e}rtesi}, \citenamefont {Navascu{\'e}s},\ and\ \citenamefont {Brunner}}]{Hirsch2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Hirsch}}, \bibinfo {author} {\bibfnamefont {M.~T.}\ \bibnamefont {Quintino}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {V{\'e}rtesi}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Navascu{\'e}s}},\ and\ \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Brunner}},\ }\bibfield  {title} {\bibinfo {title} {Better local hidden variable models for two-qubit {Werner} states and an upper bound on the {Grothendieck} constant {$K_G(3)$}},\ }\href {https://doi.org/10.22331/q-2017-04-25-3} {\bibfield  {journal} {\bibinfo  {journal} {Quantum}\ }\textbf {\bibinfo {volume} {1}},\ \bibinfo {pages} {3} (\bibinfo {year} {2017})},\ \Eprint {https://arxiv.org/abs/1609.06114} {arXiv:1609.06114 [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kotowski}\ and\ \citenamefont {Oszmaniec}(2026)}]{Kotowski2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Kotowski}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Oszmaniec}},\ }\bibfield  {title} {\bibinfo {title} {Pretty good simulation of all quantum measurements by projective measurements},\ }\href {https://doi.org/10.1109/TIT.2026.3678498} {\bibfield  {journal} {\bibinfo  {journal} {IEEE Trans. Inf. Theory}\ }\textbf {\bibinfo {volume} {72}},\ \bibinfo {pages} {3156} (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2501.09339} {arXiv:2501.09339 [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Marcus}\ \emph {et~al.}(2015)\citenamefont {Marcus}, \citenamefont {Spielman},\ and\ \citenamefont {Srivastava}}]{Marcus2015}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~W.}\ \bibnamefont {Marcus}}, \bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont {Spielman}},\ and\ \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Srivastava}},\ }\bibfield  {title} {\bibinfo {title} {Interlacing families {II}: Mixed characteristic polynomials and the {Kadison--Singer} problem},\ }\href {https://doi.org/10.4007/annals.2015.182.1.8} {\bibfield  {journal} {\bibinfo  {journal} {Ann. Math.}\ }\textbf {\bibinfo {volume} {182}},\ \bibinfo {pages} {327} (\bibinfo {year} {2015})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cobucci}\ \emph {et~al.}(2026)\citenamefont {Cobucci}, \citenamefont {Brinster}, \citenamefont {Khandelwal}, \citenamefont {Kampermann}, \citenamefont {Bru{\ss}}, \citenamefont {Wyderka},\ and\ \citenamefont {Tavakoli}}]{Cobucci2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Cobucci}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Brinster}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Khandelwal}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Kampermann}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Bru{\ss}}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Wyderka}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Tavakoli}},\ }\bibfield  {title} {\bibinfo {title} {Maximally nonprojective measurements are not always symmetric informationally complete},\ }\href {https://doi.org/10.1103/slt1-gfv6} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {136}},\ \bibinfo {pages} {060201} (\bibinfo {year} {2026})},\ \Eprint {https://arxiv.org/abs/2508.03652} {arXiv:2508.03652 [quant-ph]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bruneton}(2026)}]{OQP_N22}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.-P.}\ \bibnamefont {Bruneton}},\ }\href@noop {} {\bibinfo {title} {{Open Quantum Problems, Problem N22}: The most non-projective qutrit and ququart measurements}},\ \bibinfo {howpublished} {\url{https://openquantumproblems.com/p/N22} and \url{https://github.com/jpbruneton/open_quantum_problems}} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Wang}(2026)}]{WangZenodo2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Wang}},\ }\href {https://doi.org/10.5281/zenodo.24594294} {\bibinfo {title} {Analytical projective simulability bounds, {Weyl-Heisenberg} global certification, and {Lean 4} formalization for {Open Quantum Problems N22}}},\ \bibinfo {howpublished} {Zenodo, \url{https://doi.org/10.5281/zenodo.24594294}} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Appleby}(2005)}]{Appleby2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~M.}\ \bibnamefont {Appleby}},\ }\bibfield  {title} {\bibinfo {title} {Symmetric informationally complete--positive operator valued measures and the extended {Clifford} group},\ }\href {https://doi.org/10.1063/1.1896384} {\bibfield  {journal} {\bibinfo  {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {46}},\ \bibinfo {pages} {052107} (\bibinfo {year} {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zhu}(2010)}]{Zhu2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Zhu}},\ }\bibfield  {title} {\bibinfo {title} {{SIC POVMs} and {Clifford} groups in prime dimensions},\ }\href {https://doi.org/10.1088/1751-8113/43/30/305305} {\bibfield  {journal} {\bibinfo  {journal} {J. Phys. A: Math. Theor.}\ }\textbf {\bibinfo {volume} {43}},\ \bibinfo {pages} {305305} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Navascu{\'e}s}\ \emph {et~al.}(2008)\citenamefont {Navascu{\'e}s}, \citenamefont {Pironio},\ and\ \citenamefont {Ac{\'\i}n}}]{Navascues2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Navascu{\'e}s}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Pironio}},\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Ac{\'\i}n}},\ }\bibfield  {title} {\bibinfo {title} {A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations},\ }\href {https://doi.org/10.1088/1367-2630/10/7/073013} {\bibfield  {journal} {\bibinfo  {journal} {New J. Phys.}\ }\textbf {\bibinfo {volume} {10}},\ \bibinfo {pages} {073013} (\bibinfo {year} {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Burgdorf}\ \emph {et~al.}(2013)\citenamefont {Burgdorf}, \citenamefont {Cafuta}, \citenamefont {Klep},\ and\ \citenamefont {Povh}}]{Burgdorf2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Burgdorf}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Cafuta}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Klep}},\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Povh}},\ }\bibfield  {title} {\bibinfo {title} {The tracial moment problem and trace-optimization of polynomials},\ }\href {https://doi.org/10.1007/s10107-011-0505-8} {\bibfield  {journal} {\bibinfo  {journal} {Math. Program.}\ }\textbf {\bibinfo {volume} {137}},\ \bibinfo {pages} {557} (\bibinfo {year} {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Burgdorf}\ \emph {et~al.}(2016)\citenamefont {Burgdorf}, \citenamefont {Klep},\ and\ \citenamefont {Povh}}]{Burgdorf2016}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Burgdorf}}, \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Klep}},\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Povh}},\ }\href {https://doi.org/10.1007/978-3-319-33338-0} {\emph {\bibinfo {title} {Optimization of Polynomials in Non-Commuting Variables}}},\ SpringerBriefs in Mathematics\ (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {Cham},\ \bibinfo {year} {2016})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Scott}\ and\ \citenamefont {Grassl}(2010)}]{ScottGrassl2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont {Scott}}\ and\ \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Grassl}},\ }\bibfield  {title} {\bibinfo {title} {Symmetric informationally complete positive-operator-valued measures: A new computer study},\ }\href {https://doi.org/10.1063/1.3374022} {\bibfield  {journal} {\bibinfo  {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {51}},\ \bibinfo {pages} {042203} (\bibinfo {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Welch}(1974)}]{Welch1974}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~R.}\ \bibnamefont {Welch}},\ }\bibfield  {title} {\bibinfo {title} {Lower bounds on the maximum cross correlation of signals},\ }\href {https://doi.org/10.1109/TIT.1974.1055219} {\bibfield  {journal} {\bibinfo  {journal} {IEEE Trans. Inf. Theory}\ }\textbf {\bibinfo {volume} {20}},\ \bibinfo {pages} {397} (\bibinfo {year} {1974})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {L{\"o}wdin}(1950)}]{Lowdin1950}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.-O.}\ \bibnamefont {L{\"o}wdin}},\ }\bibfield  {title} {\bibinfo {title} {On the non-orthogonality problem connected with the use of atomic wave functions in the theory of molecules and crystals},\ }\href {https://doi.org/10.1063/1.1747632} {\bibfield  {journal} {\bibinfo  {journal} {J. Chem. Phys.}\ }\textbf {\bibinfo {volume} {18}},\ \bibinfo {pages} {365} (\bibinfo {year} {1950})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hausladen}\ and\ \citenamefont {Wootters}(1994)}]{Hausladen1994}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Hausladen}}\ and\ \bibinfo {author} {\bibfnamefont {W.~K.}\ \bibnamefont {Wootters}},\ }\bibfield  {title} {\bibinfo {title} {A `pretty good' measurement for distinguishing quantum states},\ }\href {https://doi.org/10.1080/09500349414552221} {\bibfield  {journal} {\bibinfo  {journal} {J. Mod. Opt.}\ }\textbf {\bibinfo {volume} {41}},\ \bibinfo {pages} {2385} (\bibinfo {year} {1994})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{0xVora}}(2026)}]{VoraZenodo2026}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibnamefont {{0xVora}}},\ }\href {https://doi.org/10.5281/zenodo.24740534} {\bibinfo {title} {Global and unrestricted local optimality of flagged {SIC-POVMs}, exact all-dimension phase transitions, collinearity barriers, and universal projective simulability bounds (companion code and certificates)}},\ \bibinfo {howpublished} {Zenodo, \url{https://doi.org/10.5281/zenodo.24740534} and \url{https://github.com/0xVora/nonprojective-povm-d4}} (\bibinfo {year} {2026})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Paley}(1933)}]{Paley1933}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~E. A.~C.}\ \bibnamefont {Paley}},\ }\bibfield  {title} {\bibinfo {title} {On orthogonal matrices},\ }\href {https://doi.org/10.1002/sapm1933121311} {\bibfield  {journal} {\bibinfo  {journal} {J. Math. Phys.}\ }\textbf {\bibinfo {volume} {12}},\ \bibinfo {pages} {311} (\bibinfo {year} {1933})}\BibitemShut {NoStop}%
+\end{thebibliography}%

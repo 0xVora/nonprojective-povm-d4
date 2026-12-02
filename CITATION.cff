@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use the mathematical proofs, interval-arithmetic certificates, or verification scripts from this work, please cite it as below."
 title: "Global and Unrestricted Local Optimality of Flagged SIC-POVMs, Exact All-Dimension Phase Transitions, Collinearity Barriers, and Universal Projective Simulability Bounds"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-02"
 doi: "10.5281/zenodo.24740534"
 identifiers:

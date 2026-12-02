@@ -2,10 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24740534.svg)](https://doi.org/10.5281/zenodo.24740534)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)](https://github.com/0xVora/nonprojective-povm-d4/releases/tag/v1.0.0)
+[![Release: v1.1.0](https://img.shields.io/badge/Release-v1.1.0-brightgreen.svg)](https://github.com/0xVora/nonprojective-povm-d4/releases/tag/v1.1.0)
 
 **Author:** 0xVora (Independent Researcher)  
-**Permanent Archive (Zenodo):** [10.5281/zenodo.24740534](https://doi.org/10.5281/zenodo.24740534) (Version `v1.0.0`: [10.5281/zenodo.24740535](https://doi.org/10.5281/zenodo.24740535))
+**Full Manuscript (23-page REVTeX 4.2 PDF):** [`paper/manuscript.pdf`](paper/manuscript.pdf)  
+**Permanent Archive (Zenodo):** [10.5281/zenodo.24740534](https://doi.org/10.5281/zenodo.24740534) (Concept DOI, always resolves to latest release; `v1.0.0`: [10.5281/zenodo.24740535](https://doi.org/10.5281/zenodo.24740535))
 
 Complete, independently machine-verified mathematical proofs and interval-arithmetic certificates addressing **Open Quantum Problems N22** (*The most non-projective qutrit and ququart measurements*, originating from Cobucci *et al.*, *Phys. Rev. Lett.* **136**, 060201 (2026), `arXiv:2508.03652`).
 
@@ -51,7 +52,7 @@ Complete, independently machine-verified mathematical proofs and interval-arithm
   - `prove_d3_unrestricted.py` — Theorem 6 (universal $v_d$ bounds, `DPP-PGM`, exact $n = 3, 4$ $d = 3$ global resolution).
 - `certificates/` — Self-contained binary certificates (`global_d4_flagged_wh3_certificate.npz`, `d4_pvm_generators_warm.npz`).
 - `tests/run_all_verifications.py` — End-to-end master runner executing all 9 proof verifiers from scratch.
-- `paper/` — Unified manuscript (`manuscript.md` and `manuscript.tex`).
+- `paper/` — Complete 23-page self-contained REVTeX 4.2 manuscript (`manuscript.pdf`, `manuscript.tex`, `references.bib`, `manuscript.bbl`), vector figure generator (`generate_figures.py`), 4 vector PDF figures (`figures/`), and Markdown summary (`manuscript.md`).
 - `results/` — Detailed track summaries (`track_a_summary.md`, `track_b_summary.md`, `track_c_summary.md`) and full verification log (`verification_summary.txt`).
 - `src/` — Exploratory SDP engines, projective oracles, track discovery scripts (`track_a_*`, `track_b_*`, `track_c_*`), and 2-copy operator verification (`verify_sic2_tensor_theorem.py`).
 

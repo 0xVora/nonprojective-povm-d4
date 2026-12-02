@@ -1,25 +1,48 @@
-\documentclass[aps,pra,twocolumn,superscriptaddress,amsmath,amssymb,nofootinbib]{revtex4-2}
+\pdfsuppressptexinfo=15
+\documentclass[aps,pra,10pt,twocolumn,superscriptaddress,amsmath,amssymb,nofootinbib,longbibliography,floatfix]{revtex4-2}
 
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{bm}
-\usepackage{hyperref}
+\usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Global and Unrestricted Local Optimality of Flagged SIC-POVMs, Exact All-Dimension Phase Transitions, Collinearity Barriers, and Universal Projective Simulability Bounds},
+  pdfauthor={0xVora},
+  pdfsubject={Quantum Information Theory; Generalized Measurements; Open Quantum Problems N22},
+  pdfcreator={LaTeX with REVTeX 4.2},
+  pdfproducer={pdfTeX}
+}
+
+\allowdisplaybreaks[2]
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{lemma}{Lemma}[section]
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
 
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Herm}{\operatorname{Herm}}
 \newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rng}{\operatorname{range}}
+\newcommand{\dist}{\operatorname{dist}}
 \newcommand{\ket}[1]{|#1\rangle}
 \newcommand{\bra}[1]{\langle #1|}
 \newcommand{\braket}[2]{\langle #1 | #2 \rangle}
 \newcommand{\ketbra}[2]{|#1\rangle\!\langle #2|}
+\newcommand{\proj}[1]{|#1\rangle\!\langle #1|}
 \newcommand{\I}{\mathbb{I}}
 
 \begin{document}
@@ -28,138 +51,1075 @@
 
 \author{0xVora}
 \affiliation{Independent Researcher}
-\date{December 2026}
+\date{December 2, 2026}
 
 \begin{abstract}
-We establish six rigorous, independently machine-verified theorem suites on the projective simulability of generalized quantum measurements (POVMs) in dimensions $d \ge 3$, addressing Open Quantum Problems N22 and Cobucci \emph{et al.}~[Phys.\ Rev.\ Lett.\ \textbf{136}, 060201 (2026)]:
-(i)~\textbf{Global $d=4$ flagged WH3 optimality (Theorem~\ref{thm:global}):} over all $d=4$ flagged 3D Weyl--Heisenberg covariant POVMs $\mathbf{E}_f(\psi)$, $v^*(\mathbf{E}_f(\psi)) \ge v_4^* = 0.782330022833\ldots$ with equality iff $\ket{\psi}$ belongs to the $81$-element Hesse SIC fiducial set (verified by $50$-digit local Krawczyk and zero-solver, zero-inversion $25$-digit interval certificates over $31{,}585$ leaves);
-(ii)~\textbf{Exact algebra of Appendix~E.2 (Theorem~\ref{thm:algebra}):} symbolic elimination collapses Cobucci Eqs.~(64)--(65) to a quadratic over $\mathbb{Q}(\cos\frac{\pi}{9})$ for all $d \ge 3$, gives the irreducible degree-$6$ minimal polynomial of $v_4^*$, corrects a sign typo in Eq.~(55), and proves no real solution exists for $d \ge 24$ ($d_{\mathrm{crit}} = 23.18676\ldots$);
-(iii)~\textbf{Infinite SDP blind spots and tracial SOS bounds (Theorem~\ref{thm:blindspot}):} exact noncommutative SOS identities prove $v^*(\mathbf{E}_{\mathrm{SIC2}}\otimes \I_m) \le \sqrt{3}/2$ and $v^*(\mathbf{E}_{\mathrm{Trine2}}\otimes \I_m) = \sqrt{3}/2$ for all $m \ge 1$, exposing maximal Eq.~(3) blind spots ($v_{\mathrm{SDP}} = 1$) in all $d = 4r$ and $d = 6r$ (3 outcomes), plus a $5$-outcome mixed-rank \texttt{[1,1,2,2,2]} gap persisting even at Level-2 Moment-SDP;
-(iv)~\textbf{All-$d$ exact solutions and $C^1$ phase transitions of $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ and $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$, plus the Collinearity Barrier (Theorems~\ref{thm:fsic2_alld}--\ref{thm:fsic3_collinearity}):} Cobucci Eq.~(48) for $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ fails for all $d \ge 49$ ($d^* = 13(2+\sqrt{3}) \approx 48.5167$, limit $\frac{2}{3} > \frac{3-\sqrt{3}}{2}$), while Eq.~(65) for $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ already fails for all $d \ge 13$ ($d_3^* = \frac{6\cos(\pi/9)+5}{2\cos(\pi/9)-1} \approx 12.0973$), collapsing to the exact rational law $v^*(\mathbf{E}_{\mathrm{fSIC3}}^{(d)}) = \frac{2d+9}{3(d+3)} \to \frac{2}{3}$; every 3D WH3-SIC has limit $\frac{2}{3}$, whereas all $d_0 \ge 4$ SICs satisfy $\frac{2}{d_0+1} \le v_\infty \le \frac{d_0+1}{2d_0} \le \frac{5}{8} < \frac{2}{3}$ (exact degree-$8$ limit $0.564597$ for $\mathbf{E}_{\mathrm{fSIC4}}^{(d)}$) and even the non-collinear 3D Fano-7 complex ETF breaks $\frac{2}{3}$ ($\frac{10-\sqrt{21}}{9} = 0.601936$, finite-$d$ certified at $d=120$);
-(v)~\textbf{Unrestricted 144D local strict optimality in $d=4$ (Theorem~\ref{thm:unres_local}):} dropping all symmetry, flagging, and rank-1 assumptions, a zero-solver \texttt{mpmath.iv} Banach-contraction proof certifies $v^*(\mathbf{E}) > v_4^*$ for every $10$-outcome $d=4$ POVM of arbitrary ranks within $0 < \operatorname{dist}_{U(4)}(\mathbf{E}, \mathbf{E}_{\mathrm{fSIC3}}) \le 2\times 10^{-8}$;
-(vi)~\textbf{Unrestricted $d=3$ universal bounds and exact $n=3,4$ global resolution (Theorem~\ref{thm:d3_unres}):} a 5-line Bootstrap Schur-Complement + Pairwise-Hodge proof establishes $v_d \ge \frac{2}{d} - \frac{2-\sqrt{2}}{2(d-1)}$ for all $d \ge 2$ ($v_3 \ge \frac{2+3\sqrt{2}}{12} = 0.520220 > \frac{1}{2}$, $v_4 \ge \frac{1+\sqrt{2}}{6} = 0.402369$), and Naimark Householder reduction + 20--25 digit \texttt{mpmath.iv} completely resolves all $4$-outcome rank-$1$ and all unrestricted $3$-outcome $d=3$ POVMs ($v^* \ge \frac{16+18\sqrt{2}}{49} = 0.846038 > v_{\mathrm{Hesse}}$).
+Generalized quantum measurements (POVMs) that resist simulation by projective measurements and classical post-processing constitute a fundamental operational resource in finite-dimensional quantum mechanics. Motivated by Open Quantum Problems~N22 and the discovery by Cobucci \emph{et al.}~[Phys.\ Rev.\ Lett.\ \textbf{136}, 060201 (2026)] that flagged lower-dimensional symmetric informationally complete (SIC) POVMs outperform genuine $d$-dimensional SIC-POVMs in depolarizing noise robustness for $d \ge 4$, we establish six self-contained, machine-verified theorem suites:
+(i)~\textbf{Global $d=4$ flagged $\mathrm{WH}_3$ optimality (Theorem~\ref{thm:global}):} over all $d=4$ flagged qutrit Weyl--Heisenberg covariant POVMs $\mathbf{E}_f(\psi)$, the critical depolarizing visibility satisfies $v^*(\mathbf{E}_f(\psi)) \ge v_4^* = 0.782330022833\ldots$ with equality if and only if $\ket{\psi}$ belongs to the $81$-element Hesse SIC fiducial set $\mathcal{H}_{81} \subset \mathbb{CP}^2$, certified via $50$-digit Krawczyk local enclosures and a zero-solver, zero-matrix-inversion $25$-digit interval-arithmetic certificate across $31{,}585$ leaves;
+(ii)~\textbf{Exact algebra of Cobucci Appendix~E.2 (Theorem~\ref{thm:algebra}):} symbolic elimination over $\mathbb{Q}(2\cos\frac{\pi}{18})$ collapses Cobucci Eqs.~(64)--(65) to an explicit quadratic over $\mathbb{Q}(\cos\frac{\pi}{9})$ for all $d \ge 3$, determines the irreducible degree-$6$ minimal polynomial of $v_4^*$, corrects a phase-conjugation typo in Eq.~(55), and proves that no real solution exists for any $d \ge 24$ ($d_{\mathrm{crit}} = 23.1867596\ldots$);
+(iii)~\textbf{Infinite SDP blind-spot families and tracial SOS bounds (Theorem~\ref{thm:blindspot}):} exact noncommutative sum-of-squares (SOS) identities prove $v^*(\mathbf{E}_{\mathrm{SIC2}}\otimes\I_m) \le \sqrt{3}/2$ and $v^*(\mathbf{E}_{\mathrm{Trine2}}\otimes\I_m) = \sqrt{3}/2$ for all $m \ge 1$, exposing maximal blind spots ($v_{\mathrm{SDP}} = 1$) of Cobucci Eq.~(3) in all $d = 4r$ and $d = 6r$ ($3$ outcomes), as well as a $5$-outcome mixed-rank $[1,1,2,2,2]$ POVM in $d=4$ with a strict residual gap $\ge +0.012957$ even at Level-$2$ Moment-SDP;
+(iv)~\textbf{Exact all-$d$ solutions, $C^1$ phase transitions, and the Collinearity Barrier (Theorems~\ref{thm:fsic2_alld}--\ref{thm:fsic3_collinearity}):} single-flag and multi-flag versions share identical thresholds for all $d$, undergoing second-order ($C^1$) phase transitions at $d^* = 13(2+\sqrt{3}) \approx 48.5167$ for $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ (disproving Cobucci Eq.~(48) for all $d \ge 49$, true limit $2/3 > (3-\sqrt{3})/2$, matched losslessly by $\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}$) and already at $d_3^* = \frac{6\cos(\pi/9)+5}{2\cos(\pi/9)-1} \approx 12.0973$ for $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ (disproving Cobucci Eq.~(65) for $13 \le d \le 23$ and collapsing to $v^*(\mathbf{E}_{\mathrm{fSIC3}}^{(d)}) = \frac{2d+9}{3(d+3)} \to \frac{2}{3}$). Every 3D $\mathrm{WH}_3$-SIC shares limit $2/3$, whereas every $d_0 \ge 4$ SIC satisfies $\frac{2}{d_0+1} \le v_\infty \le \frac{d_0+1}{2d_0} \le \frac{5}{8} < \frac{2}{3}$ ($\lim_{d\to\infty}v^*(\mathbf{E}_{\mathrm{fSIC4}}^{(d)}) = 0.56459658\ldots$, exact degree-$8$ algebraic number), and in $d_0=3$ the non-collinear $(7,3,1)$ Fano complex ETF breaks $2/3$ with limit $\frac{10-\sqrt{21}}{9} = 0.601936\ldots$ (certified $< 2/3$ at finite $d=120$);
+(v)~\textbf{Unrestricted 144D local strict optimality in $d=4$ (Theorem~\ref{thm:unres_local}):} with zero symmetry, flagging, or rank-$1$ assumptions, a zero-solver interval Banach-contraction proof certifies $v^*(\mathbf{E}) > v_4^*$ for every $10$-outcome $d=4$ POVM of arbitrary ranks within $0 < \dist_{U(4)}(\mathbf{E}, \mathbf{E}_{\mathrm{fSIC3}}) \le 2\times 10^{-8}$;
+(vi)~\textbf{Universal unrestricted lower bounds and exact $d=3$, $n=3,4$ global resolution (Theorem~\ref{thm:d3_unres}):} a Bootstrap Schur-Complement and Pairwise-Hodge proof establishes $v_d \ge \frac{2}{d} - \frac{2-\sqrt{2}}{2(d-1)}$ for all $d \ge 2$ ($v_3 \ge \frac{2+3\sqrt{2}}{12} = 0.520220 > \frac{1}{2}$, $v_4 \ge \frac{1+\sqrt{2}}{6} = 0.402369$), while Naimark Householder reduction and interval branch-and-bound prove $v^*(\mathbf{E}) \ge \frac{16+18\sqrt{2}}{49} = 0.846038 > v_{\mathrm{Hesse}}$ for all $4$-outcome rank-$1$ and all unrestricted $3$-outcome $d=3$ POVMs. The full unrestricted global problem (for $n \ge 5$ in $d=3$ and globally in $d=4$) remains open.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
-A POVM $\mathbf{E} = \{E_a\}_{a=1}^n$ on $\mathbb{C}^d$ is \emph{projectively simulable} ($\mathbf{E} \in \mathcal{P}_d$) if it lies in the convex hull of projective measurements (PVMs) up to classical post-processing~\cite{Oszmaniec2017}. Under depolarizing noise $\Phi_v(\mathbf{E})_a = v E_a + (1-v)\frac{\Tr(E_a)}{d}\I_d$, the critical visibility
+% =============================================================================
+\section{Introduction and Problem Formulation}
+\label{sec:intro}
+% =============================================================================
+
+In quantum mechanics, general measurements on a finite-dimensional Hilbert space $\mathcal{H} \cong \mathbb{C}^d$ are described by positive operator-valued measures (POVMs), i.e., tuples $\mathbf{E} = \{E_a\}_{a=1}^n$ of positive semidefinite operators $E_a \succeq 0$ satisfying $\sum_{a=1}^n E_a = \I_d$. Whereas Naimark's dilation theorem guarantees that any POVM can be realized via a projective measurement (PVM) on an enlarged Hilbert space $\mathbb{C}^d \otimes \mathbb{C}^{d_{\mathrm{anc}}}$, implementing clean auxiliary quantum degrees of freedom and entangling unitaries is experimentally demanding. A central problem in the resource theory of quantum measurements~\cite{Oszmaniec2017,Guerini2017} is therefore to characterize which POVMs can be simulated \emph{without} quantum ancillas, using only randomized $d$-dimensional projective measurements followed by classical post-processing.
+
+\subsection{Projective Simulability and Critical Visibility}
+
+Let $\mathrm{PVM}_d$ denote the set of projective measurements $\mathbf{P} = \{P_j\}_{j=1}^m$ on $\mathbb{C}^d$ ($P_j P_k = \delta_{jk} P_j$, $\sum_j P_j = \I_d$). Following Oszmaniec \emph{et al.}~\cite{Oszmaniec2017}, an $n$-outcome POVM $\mathbf{E} = \{E_a\}_{a=1}^n$ is \emph{projectively simulable}, written $\mathbf{E} \in \mathcal{P}_d$, if there exist a probability distribution $\{p_\lambda\}$ over projective measurements $\mathbf{P}^{(\lambda)} \in \mathrm{PVM}_d$ and conditional classical probabilities $q(a|j,\lambda) \ge 0$ ($\sum_{a=1}^n q(a|j,\lambda) = 1$) such that
 \begin{equation}
-  v^*(\mathbf{E}) := \max\bigl\{v \in [0,1] : \Phi_v(\mathbf{E}) \in \mathcal{P}_d\bigr\}, \qquad v_d := \inf_{\mathbf{E}} v^*(\mathbf{E}),
+  E_a = \sum_\lambda p_\lambda \sum_j q(a|j,\lambda)\, P_j^{(\lambda)} \qquad (a = 1,\ldots,n).
+  \label{eq:proj_sim_def}
 \end{equation}
-quantifies genuine non-projectiveness. In $d=2$, $\mathbf{E}_{\mathrm{SIC2}}$ is globally optimal with $v_2 = \sqrt{2/3}$~\cite{Hirsch2017}; in general $d$, Kotowski and Oszmaniec~\cite{Kotowski2025} established a dimension-independent constant bound $v_d \ge c \approx 0.02$. Cobucci \emph{et al.}~\cite{Cobucci2026} discovered that in $d \ge 4$ genuine SIC-POVMs are outperformed by flagged lower-dimensional SIC-POVMs ($\mathbf{E}_{\mathrm{fSIC3}}$ reaches $v_4^* \approx 0.782330$ vs.\ $\mathbf{E}_{\mathrm{SIC4}}$ at $0.8255$), motivating Open Quantum Problem~N22~\cite{OQP_N22} and the recent $d=3$ Weyl--Heisenberg certification~\cite{ZenodoN22}. Here we present six unified, independently verified theorem suites advancing both the flagged all-dimension theory and unrestricted $d=3, 4$ bounds.
+Because post-processing of rank-higher projectors can always be absorbed into rank-$1$ orthonormal basis measurements by refining $P_j^{(\lambda)}$ into rank-$1$ projectors and merging outcomes~\cite{Oszmaniec2017}, $\mathcal{P}_d$ coincides with the convex hull of $n$-outcome projective measurements on $\mathbb{C}^d$ whose effects (possibly zero or of rank $\ge 1$) are mutually orthogonal projectors summing to $\I_d$:
+\begin{align}
+  \mathcal{P}_d = \conv\Bigl\{\mathbf{P} = (P_1,\ldots,P_n) :\, & P_a^2 = P_a = P_a^\dagger, \nonumber\\
+  & \sum_{a=1}^n P_a = \I_d \Bigr\}.
+  \label{eq:Pd_conv}
+\end{align}
+Note that orthogonality $P_a P_b = 0$ ($a \ne b$) follows automatically from $P_a^2 = P_a \succeq 0$ and $\sum_{a=1}^n P_a = \I_d$.
 
-\section{Exact Algebra of Flagged Hesse SIC (Theorem~\ref{thm:algebra})}
+To quantify genuine non-projectiveness, one applies the trace-preserving depolarizing noise channel of visibility $v \in [0,1]$,
+\begin{equation}
+  \Phi_v(\mathbf{E})_a := v E_a + (1 - v)\frac{\Tr(E_a)}{d}\,\I_d \qquad (a = 1,\ldots,n),
+  \label{eq:depol_channel}
+\end{equation}
+and defines the \emph{critical projective simulability visibility} of $\mathbf{E}$ and the \emph{universal $d$-dimensional threshold} $v_d$ by
+\begin{align}
+  v^*(\mathbf{E}) &:= \max\bigl\{v \in [0,1] : \Phi_v(\mathbf{E}) \in \mathcal{P}_d\bigr\}, \nonumber\\
+  v_d &:= \inf_{\mathbf{E}} v^*(\mathbf{E}),
+  \label{eq:vstar_def}
+\end{align}
+where the infimum runs over all POVMs $\mathbf{E}$ on $\mathbb{C}^d$ of arbitrary finite outcome count $n$ and arbitrary effect ranks. Smaller $v^*(\mathbf{E})$ indicates stronger resistance to white noise before becoming classically simulable by projective measurements.
 
-Let $D_{j,k} = X^j Z^k$ ($j,k \in \mathbb{Z}_3$) be the $9$ canonical qutrit Weyl--Heisenberg operators. For unit $\ket{\psi} \in \mathbb{C}^3$, the flagged POVM $\mathbf{E}_f^{(d)}(\psi)$ has effects $E_a(\psi) = \frac{1}{3} D_a \ketbra{\psi}{\psi} D_a^\dagger \oplus 0_{d-3}$ ($a=0,\ldots,8$) and $E_9 = 0_3 \oplus \I_{d-3}$; setting $\ket{\psi_H} = \frac{1}{\sqrt{2}}(0,1,-1)^T$ gives $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$.
+For qubits ($d=2$), Oszmaniec \emph{et al.}~\cite{Oszmaniec2017} showed $v^*(\mathbf{E}_{\mathrm{SIC2}}) = \sqrt{2/3} \approx 0.8165$ for the $4$-outcome tetrahedral symmetric informationally complete POVM (SIC-POVM)~\cite{Renes2004,Zauner2011} and $v^*(\mathbf{E}_{\mathrm{Trine2}}) = \sqrt{3}/2 \approx 0.8660$ for the $3$-outcome planar trine, while Hirsch \emph{et al.}~\cite{Hirsch2017} proved global optimality $v_2 = \sqrt{2/3}$. For general $d \ge 2$, Oszmaniec \emph{et al.}~\cite{Oszmaniec2017} proved $v_d \ge 1/d$, and Kotowski and Oszmaniec~\cite{Kotowski2026} recently established a dimension-independent universal constant bound $v_d \ge c \approx 0.02$ via the Marcus--Spielman--Srivastava solution to the Kadison--Singer problem~\cite{Marcus2015}.
 
-\begin{remark}[Sign correction to Cobucci \emph{et al.}~Eq.~(55)]
-Eq.~(55) of~\cite{Cobucci2026} prints equal phases $e^{i\phi}(\ket{1}+\ket{2})$, violating partial completeness ($\|S_3 - \I_3\| \approx 1.23$). The corrected ket $\ket{\theta,\phi} = \cos\theta\ket{0} + \frac{\sin\theta}{\sqrt{2}}(e^{+i\phi}\ket{1} + e^{-i\phi}\ket{2})$ satisfies $\|S_3 - \I_3\|_F = 5.66\times 10^{-61}$.
+Recently, Cobucci \emph{et al.}~\cite{Cobucci2026} overturned the long-standing intuition that $d$-dimensional SIC-POVMs are maximally non-projective in every dimension. Introducing a tractable semidefinite programming (SDP) outer relaxation of $\mathcal{P}_d$ [Eq.~(3) of Ref.~\cite{Cobucci2026}], they showed that while in $d=3$ the $9$-outcome Hesse SIC-POVM achieves $v_{\mathrm{Hesse}} = \frac{1 + 4\cos(\pi/9)}{6} \approx 0.793128$, in $d \ge 4$ genuine $d$-dimensional SIC-POVMs ($\mathbf{E}_{\mathrm{SIC4}}$ at $v^* \approx 0.825493$) are strictly outperformed by \emph{flagged} lower-dimensional SIC-POVMs: embedding the qutrit Hesse SIC on $\mathbb{C}^3 \oplus \{0\}$ alongside a deterministic projector onto the orthogonal flag subspace $\{0\} \oplus \mathbb{C}$ produces the $10$-outcome ququart POVM $\mathbf{E}_{\mathrm{fSIC3}}^{(4)}$ with $v_4^* \approx 0.782330$ (and $\mathbf{E}_{\mathrm{fSIC2}}^{(4)}$ reaches $v^* \approx 0.785583$). Determining the exact global minimizers $v_3$ and $v_4$ is formulated as \textbf{Open Quantum Problem N22} (\emph{The most non-projective qutrit and ququart measurements})~\cite{OQP_N22}. In $d=3$, Wang~\cite{WangZenodo2026} recently established certified global optimality of the Hesse SIC within the restricted $9$-outcome Weyl--Heisenberg ($\mathrm{WH}_3$) covariant family.
+
+\subsection{SDP Relaxation and Certified Proof Directions}
+\label{subsec:sdp_duality}
+
+Because rigorous upper and lower bounds on $v^*(\mathbf{E})$ play asymmetric logical roles throughout this paper, we state Cobucci \emph{et al.}'s SDP relaxation~\cite{Cobucci2026} and the exact certification directions upfront. Let
+\begin{equation}
+  \mathcal{R}_{n,d} := \Bigl\{\mathbf{r} = (r_1,\ldots,r_n) \in \mathbb{Z}_{\ge 0}^n : \sum_{a=1}^n r_a = d\Bigr\}
+\end{equation}
+be the finite set of $\binom{n+d-1}{d}$ integer rank profiles. Every $n$-outcome PVM $\mathbf{P} = (P_1,\ldots,P_n) \in \mathrm{PVM}_d$ with $\Tr(P_a) = r_a$ satisfies $0 \preceq P_a \preceq \I_d$, $\Tr(P_a) = r_a$, and $\sum_{a=1}^n P_a = \I_d$. Taking convex combinations yields the SDP relaxation~\cite{Cobucci2026}
+\begin{align}
+  v_{\mathrm{SDP}}(\mathbf{E}) := \max\Bigl\{ & v \in [0,1] : \Phi_v(E_a) = \sum_{\mathbf{r}\in\mathcal{R}_{n,d}} G_{a|\mathbf{r}}, \nonumber\\
+  & 0 \preceq G_{a|\mathbf{r}} \preceq q_{\mathbf{r}}\,\I_d,\; \Tr(G_{a|\mathbf{r}}) = q_{\mathbf{r}}\,r_a, \nonumber\\
+  & \sum_{a=1}^n G_{a|\mathbf{r}} = q_{\mathbf{r}}\,\I_d,\; q_{\mathbf{r}} \ge 0,\; \sum_{\mathbf{r}} q_{\mathbf{r}} = 1 \Bigr\}.
+  \label{eq:cobucci_sdp}
+\end{align}
+Since every true projective simulation satisfies the constraints of Eq.~\eqref{eq:cobucci_sdp}, one always has the outer bound
+\begin{equation}
+  v^*(\mathbf{E}) \le v_{\mathrm{SDP}}(\mathbf{E}) \qquad (\forall\, d \ge 2).
+  \label{eq:sdp_outer}
+\end{equation}
+In dimensions $d = 2$ and $d = 3$, every integer vector $\mathbf{r} \in \mathcal{R}_{n,d}$ has at most three nonzero entries; since any $2$-outcome POVM is projective and any $3$-outcome unit-trace POVM $\{F_1,F_2,F_3\}$ on $\mathbb{C}^3$ ($0 \preceq F_i \preceq \I_3$, $\Tr(F_i)=1$, $F_1+F_2+F_3=\I_3$) is projectively simulable~\cite{Oszmaniec2017}, \textbf{Eq.~\eqref{eq:cobucci_sdp} is exact ($v^*(\mathbf{E}) = v_{\mathrm{SDP}}(\mathbf{E})$) for all POVMs in $d=2$ and $d=3$}. For $d \ge 4$, however, four-outcome tuples of trace-$1$ effects $\{F_1,F_2,F_3,F_4\}$ on $\mathbb{C}^4$ need \emph{not} lie in $\mathcal{P}_4$, allowing strict blind spots $v^*(\mathbf{E}) < v_{\mathrm{SDP}}(\mathbf{E})$.
+
+Consequently, across all dimensions $d \ge 3$, rigorous proofs must obey two complementary certification rules:
+\begin{enumerate}
+  \item \textbf{Certified lower bounds $v^*(\mathbf{E}) \ge v_{\mathrm{lo}}$ (primal direction):} One must exhibit an explicit convex combination of \emph{bona fide} projective measurements $\mathbf{P}^{(j)} \in \mathrm{PVM}_d$ ($P_a^{(j)} P_b^{(j)} = \delta_{ab} P_a^{(j)}$)---or, specifically in $d=3$, certified PSD operators $G_{a|\mathbf{r}} \succeq 0$ satisfying Eq.~\eqref{eq:cobucci_sdp} exactly---reproducing $\Phi_{v_{\mathrm{lo}}}(\mathbf{E})$. Merely showing $v_{\mathrm{SDP}}(\mathbf{E}) \ge v_{\mathrm{lo}}$ in $d \ge 4$ does \emph{not} certify $v^*(\mathbf{E}) \ge v_{\mathrm{lo}}$.
+  \item \textbf{Certified upper bounds $v^*(\mathbf{E}) \le v_{\mathrm{hi}}$ (dual direction):} By hyperplane separation on the compact convex set $\mathcal{P}_d$, if Hermitian witness operators $\mathbf{W} = (W_1,\ldots,W_n)$ satisfy $\sum_{a=1}^n \Tr(W_a P_a) \le C$ for \emph{every} $\mathbf{P} \in \mathrm{PVM}_d$, then every simulable $\Phi_v(\mathbf{E}) \in \mathcal{P}_d$ obeys $\sum_{a=1}^n \Tr(W_a \Phi_v(E_a)) \le C$. Whenever the signal coefficient $\Sigma(\mathbf{W}) := \sum_{a=1}^n \Tr\bigl(W_a\bigl(E_a - \frac{\Tr(E_a)}{d}\I_d\bigr)\bigr) > 0$, this certifies
+  \begin{equation}
+    v^*(\mathbf{E}) \le \frac{C - \frac{1}{d}\sum_{a=1}^n \Tr(E_a)\Tr(W_a)}{\Sigma(\mathbf{W})}.
+    \label{eq:dual_master}
+  \end{equation}
+\end{enumerate}
+
+\begingroup\squeezetable
+\begin{table*}[t]
+\caption{Summary of the nine independent machine-verified proof scripts executed end-to-end by \texttt{tests/run\_all\_verifications.py} (total measured wall-clock time $551.3\,\mathrm{s}$). Core interval verifiers use \texttt{mpmath.iv} with zero floating-point narrowing (\texttt{float()}) in any inequality, radius, or positivity check; scripts marked ``Zero solvers'' require only \texttt{numpy} and \texttt{mpmath}.}
+\label{tab:verifiers}
+\begin{ruledtabular}
+\begin{tabular}{llllrr}
+\# & Script (\texttt{proofs/}; \#6 \texttt{src/}) & Theorem Suite & Rigor / Arithmetic Method & Certified Margin / Error & Time \\
+\colrule
+1 & \texttt{exact\_fsic3\_algebra.py} & Thm.~\ref{thm:algebra} (Eq.~(65)) & \texttt{SymPy} $\mathbb{Q}(2\cos\frac{\pi}{18})$ + 60d \texttt{mpmath} & $|P_{\mathbb{Q},4}(v_4^*)| = 3.5\times 10^{-53}$ & $9.2\,\mathrm{s}$ \\
+2 & \texttt{verify\_symbolic\_derivatives.py} & Thm.~\ref{thm:global} ($y, J, H$) & Exact symbolic \texttt{SymPy} differentiation & Exact $0$ residual & $1.2\,\mathrm{s}$ \\
+3 & \texttt{certify\_local\_hesse\_d4.py} & Thm.~\ref{thm:global} (Local $\mathcal{H}_{81}$) & 50d \texttt{mpmath.iv} Krawczyk (0 solvers) & $\min w_j \ge 9.056\times 10^{-4}$ & $0.3\,\mathrm{s}$ \\
+4 & \texttt{verify\_global\_d4\_certificate.py} & Thm.~\ref{thm:global} ($31{,}585$ leaves) & 25d \texttt{mpmath.iv} polar/Taylor (0 solvers) & Slack $\ge 1.936\times 10^{-5}$ & $100.6\,\mathrm{s}$ \\
+5 & \texttt{prove\_ancilla\_and\_directsum.py} & Thms.~\ref{thm:blindspot}, \ref{thm:fsic2_alld} ($\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$) & \texttt{SymPy} C*-SOS + 50d \texttt{mpmath.iv} + PVMs & Gap $\ge 1.815\times 10^{-4}$ & $2.9\,\mathrm{s}$ \\
+6 & \texttt{verify\_sic2\_tensor\_theorem.py} & Thm.~\ref{thm:blindspot} (2-copy $d=4$) & Exact $16\times 16$ operator + 4-PVM check & Err $= 1.77\times 10^{-16}$ & $0.2\,\mathrm{s}$ \\
+7 & \texttt{prove\_fsic3\_alld\_and\_collinearity.py} & Thm.~\ref{thm:fsic3_collinearity} ($\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$) & \texttt{SymPy} + 50d \texttt{mpmath.iv} + PVMs & Slack $\ge 2.268\times 10^{-3}$ & $30.7\,\mathrm{s}$ \\
+8 & \texttt{certify\_unrestricted\_local\_fsic3\_d4.py} & Thm.~\ref{thm:unres_local} (144D $d=4$) & 50/25d \texttt{mpmath.iv} Banach (0 solvers) & $\kappa_T \le 0.0801$; $c_r \ge 0.0481$ & $193.1\,\mathrm{s}$ \\
+9 & \texttt{prove\_d3\_unrestricted.py} & Thm.~\ref{thm:d3_unres} ($v_d$, $d=3$) & \texttt{SymPy} + $\mathbb{Q}(\sqrt{2},\sqrt{3})$ + 20/25d \texttt{mpmath.iv} & Ratio $\le 0.8818$; exact vol. & $213.1\,\mathrm{s}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\endgroup
+
+\subsection{Summary of Rigorous Contributions vs.\ Open Scope}
+
+Table~\ref{tab:verifiers} summarizes the nine self-contained verification suites accompanying this paper. To maintain transparent mathematical standards for Open Quantum Problems~N22~\cite{OQP_N22}, we explicitly delineate what is rigorously proven here versus what remains open:
+\begin{itemize}
+  \item \textbf{Rigorously proven in this work:}
+    (1)~Exact symbolic solution of Cobucci \emph{et al.}'s Appendix~E.2 equations for all $d \ge 3$, degree-$6$ minimal polynomial of $v_4^*$, correction of Eq.~(55), and real-root breakdown for $d \ge 24$ (Sec.~\ref{sec:algebra}, Theorem~\ref{thm:algebra});
+    (2)~Global optimality and uniqueness of the $81$ Hesse SIC fiducials over all $d=4$ flagged $\mathrm{WH}_3$-covariant POVMs (Sec.~\ref{sec:global_d4}, Theorem~\ref{thm:global});
+    (3)~Universal tracial SOS bounds $\sqrt{3}/2$ for $\mathbf{E}_{\mathrm{SIC2}}\otimes\I_m$ and $\mathbf{E}_{\mathrm{Trine2}}\otimes\I_m$ for all $m \ge 1$, infinite blind-spot families ($v_{\mathrm{SDP}}=1$) in $d=4r$ and $d=6r$, and a strict Level-$2$ Moment-SDP gap in $d=4$ (Sec.~\ref{sec:blindspots}, Theorem~\ref{thm:blindspot});
+    (4)~Complete exact all-$d$ thresholds and $C^1$ phase transitions for both $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ ($d^* \approx 48.52$) and $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ ($d_3^* \approx 12.10$), lossless direct-sum equality $v^*(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}) = v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(2K)})$, universal $2/3$ limit for all 3D $\mathrm{WH}_3$-SICs, and the High-Dimensional Collinearity Barrier Theorem proving that all $d_0 \ge 4$ SICs ($\lim_{d\to\infty}v^*(\mathbf{E}_{\mathrm{fSIC4}}^{(d)}) \approx 0.5646$) and even the $3$D Fano-$7$ complex ETF ($\frac{10-\sqrt{21}}{9} \approx 0.6019$, certified $< 2/3$ at $d=120$) break $2/3$ (Secs.~\ref{sec:fsic2_alld}--\ref{sec:fsic3_barrier}, Theorems~\ref{thm:fsic2_alld}--\ref{thm:fsic3_collinearity});
+    (5)~Unrestricted local strict optimality of $\mathbf{E}_{\mathrm{fSIC3}}^{(4)}$ in the full $144$-dimensional $10$-outcome $d=4$ POVM cone of arbitrary ranks within $\dist_{U(4)} \le 2\times 10^{-8}$ (Sec.~\ref{sec:unres_local_d4}, Theorem~\ref{thm:unres_local});
+    (6)~Universal unrestricted analytical lower bounds $v_d \ge \frac{2}{d} - \frac{2-\sqrt{2}}{2(d-1)}$ for all $d \ge 2$ ($v_3 \ge \frac{2+3\sqrt{2}}{12} > \frac{1}{2}$, $v_4 \ge \frac{1+\sqrt{2}}{6}$), Cauchy--Binet \texttt{DPP-PGM} exactness on Hesse SIC and Regular Tetrahedron, and complete global resolution of \emph{all} $4$-outcome rank-$1$ and \emph{all} unrestricted $3$-outcome $d=3$ POVMs ($v^* \ge \frac{16+18\sqrt{2}}{49} > v_{\mathrm{Hesse}}$), plus the analytical $8$-line Double-Cone Qubit SIC tight frame beating Norrell SIC (Sec.~\ref{sec:d3_unres}, Theorem~\ref{thm:d3_unres}).
+  \item \textbf{Remaining open in OQP N22 (Sec.~\ref{sec:discussion}):}
+    Proving unrestricted global optimality across $n \ge 5$ outcomes in $d=3$ (closing the gap between $0.520220$ and $v_{\mathrm{Hesse}} = 0.793128$), and proving unrestricted global optimality across arbitrary outcome counts and arbitrary nonlocal geometries in $d=4$ (closing the gap between $0.402369$ and $v_4^* = 0.782330$). Numerical seesaw searches reported in Secs.~\ref{subsec:d4_numerics} and \ref{subsec:d3_landscape} are strictly separated from our proven theorems.
+\end{itemize}
+
+% =============================================================================
+\section{Exact Closed-Form Algebra of Flagged Hesse SIC \texorpdfstring{(Theorem~\ref{thm:algebra})}{(Theorem 1b)}}
+\label{sec:algebra}
+% =============================================================================
+
+Let $\omega = e^{2\pi i/3}$ and let $X = \sum_{k=0}^2 \ketbra{k+1 \bmod 3}{k}$ and $Z = \diag(1,\omega,\omega^2)$ be the qutrit shift and clock operators, generating the nine canonical $\mathrm{WH}_3$ displacement operators $D_{3j+k} := X^j Z^k$ ($j,k \in \{0,1,2\}$)~\cite{Appleby2005,Zhu2010}. For any unit fiducial vector $\ket{\psi} \in \mathbb{C}^3$ and integer $d \ge 4$, the single-flag $10$-outcome POVM $\mathbf{E}_f^{(d)}(\psi)$ on $\mathbb{C}^d \cong \mathbb{C}^3 \oplus \mathbb{C}^{d-3}$ has effects
+\begin{align}
+  E_a(\psi) &= \frac{1}{3} D_a \proj{\psi} D_a^\dagger \oplus 0_{d-3} \quad (a = 0,\ldots,8), \nonumber\\
+  E_9 &= 0_3 \oplus \I_{d-3},
+  \label{eq:flagged_wh3_def}
+\end{align}
+while the $(d-3)$-flag $(d+6)$-outcome version splits $E_9$ into rank-$1$ projectors $F_r = \proj{3+r}$ ($r=0,\ldots,d-4$). Setting $\ket{\psi} = \ket{\psi_H} := \frac{1}{\sqrt{2}}(0,1,-1)^T$ gives the flagged Hesse SIC $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$~\cite{Cobucci2026}.
+
+\begin{remark}[Phase-conjugation correction to Cobucci \emph{et al.}~Eq.~(55)]
+\label{rem:eq55_typo}
+In Appendix~E.2 of Ref.~\cite{Cobucci2026}, the seed state for the non-collinear triple ansatz is printed in Eq.~(55) with identical phases on $\ket{1}$ and $\ket{2}$, $\cos\theta\ket{0} + \frac{\sin\theta}{\sqrt{2}}e^{i\phi}(\ket{1}+\ket{2})$, which violates $3\times 3$ partial completeness ($\|S_3 - \I_3\|_F \approx 1.23$ at their optimal angles). Restoring conjugate phases,
+\begin{equation}
+  \ket{\theta,\phi} = \cos\theta\,\ket{0} + \frac{\sin\theta}{\sqrt{2}}\bigl(e^{+i\phi}\ket{1} + e^{-i\phi}\ket{2}\bigr),
+  \label{eq:eq55_corrected}
+\end{equation}
+reproduces Eqs.~(30) and (58)--(65) of Ref.~\cite{Cobucci2026} identically. With $V = \diag(\omega,1,1)$, $h_6 = X Z^2$, $h_9 = X^2 Z^2$, $\ket{v_1} = \ket{\theta,\phi}$, $\ket{v_6} = h_6 V\ket{\theta,\phi}$, $\ket{v_9} = h_9 V^2\ket{\theta,\phi}$, and $\ket{\alpha} = \frac{1}{\sqrt{3}}(1, e^{-8\pi i/9}, e^{8\pi i/9})^T$, setting $\epsilon = (1-v)/d$ and $\lambda = 1 - (d-3)\epsilon$ satisfies the $3\times 3$ partial completeness condition
+\begin{align}
+  S_3(\theta,\phi) &:= \lambda\bigl(\proj{v_1} + \proj{v_6} + \proj{v_9}\bigr) \nonumber\\
+                   &\quad + 3(d-3)\epsilon\,\proj{\alpha} = \I_3
+  \label{eq:S3_completeness}
+\end{align}
+to $\|S_3 - \I_3\|_F = 5.6624 \times 10^{-61}$ in $60$-digit arithmetic.
 \end{remark}
 
-\begin{theorem}[Exact closed form for Cobucci Eq.~(65) and breakdown at $d \ge 24$]
+In Appendix~E.2 of Ref.~\cite{Cobucci2026}, the authors noted that they were unable to find closed-form solutions to their consistency equation [Eq.~(65)] and conjectured from numerics that finitely many solutions exist for $d \ge 4$. Theorem~\ref{thm:algebra} solves Eqs.~(64)--(65) in closed form for every $d \ge 3$.
+
+\begingroup
+\renewcommand{\thetheorem}{1b}
+\begin{theorem}[Exact closed-form algebra of Cobucci Eqs.~(64)--(65) and breakdown at $d \ge 24$]
 \label{thm:algebra}
-Let $C = \cos(\pi/9)$ ($8C^3 - 6C - 1 = 0$) and $\epsilon = (1-v)/d$.
+Let $C := \cos(\pi/9)$ (with minimal polynomial $8C^3 - 6C - 1 = 0$) and $\epsilon := (1 - v)/d$.
 \begin{enumerate}
-  \item Symbolic elimination over $\mathbb{Q}(2\cos\frac{\pi}{18})$ collapses Cobucci Eqs.~(64)--(65) identically to $A(d,C)v^2 + B(d,C)v + D(d,C) = 0$ for all $d \ge 3$, where
+  \item \emph{Universal quadratic reduction:} For every $d \ge 3$, symbolic elimination of $(\theta,\phi)$ over $\mathbb{Q}(2\cos\frac{\pi}{18})$ collapses Cobucci Eqs.~(64)--(65) identically to the quadratic equation $A(d,C)v^2 + B(d,C)v + D(d,C) = 0$ over $\mathbb{Q}(C)$, where
   \begin{align}
-    A(d,C) &= d^2(1440C^2 - 1008C - 207) + d(-864C^2 + 432C + 162) + 81, \nonumber\\
-    B(d,C) &= d^2(-2064C^2 + 1416C + 330) + d(4464C^2 - 3096C - 648) - 162, \nonumber\\
-    D(d,C) &= d^2(880C^2 - 640C - 119) + d(-3600C^2 + 2664C + 486) + 81.
+    A(d,C) &= d^2(1440C^2 - 1008C - 207) \nonumber\\
+           &\quad + d(-864C^2 + 432C + 162) + 81, \nonumber\\
+    B(d,C) &= d^2(-2064C^2 + 1416C + 330) \nonumber\\
+           &\quad + d(4464C^2 - 3096C - 648) - 162, \nonumber\\
+    D(d,C) &= d^2(880C^2 - 640C - 119) \nonumber\\
+           &\quad + d(-3600C^2 + 2664C + 486) + 81,
+    \label{eq:ABD_quadratic}
   \end{align}
-  \item At $d=4$, $v_4^* = 0.782330022833055619\ldots$ has irreducible degree-$6$ minimal polynomial $1326634929 v^6 - 1571541750 v^5 + 13239855 v^4 + 342101772 v^3 - 456705 v^2 - 14959926 v - 384191 = 0$.
-  \item The discriminant satisfies $\Delta(d,C) \equiv -2592\,d^2 F_{\mathrm{disc}}(d,C) \pmod{8C^3-6C-1}$ with roots $d_{\mathrm{lo}} \approx 0.4591 < 3$ and $d_{\mathrm{crit}} = 23.1867596\ldots \in (23,24)$, proving Eq.~(65) has no real solution for any $d \ge 24$.
+  or equivalently in terms of $\epsilon = (1-v)/d$:
+  \begin{align}
+    &9\Bigl[(160C^2 - 112C - 23)d^2 \nonumber\\
+    &\quad + (-96C^2 + 48C + 18)d + 9\Bigr]\epsilon^2 \nonumber\\
+    &- 12\bigl[(68C^2 - 50C - 7)d + (228C^2 - 186C - 27)\bigr]\epsilon \nonumber\\
+    &+ 4(64C^2 - 58C + 1) = 0.
+    \label{eq:eps_quadratic}
+  \end{align}
+  \item \emph{Exact minimal polynomial in $d=4$:} At $d=4$, Eq.~\eqref{eq:ABD_quadratic} becomes $(19584C^2 - 14400C - 2583)v^2 + (-15168C^2 + 10272C + 2526)v + (-320C^2 + 416C + 121) = 0$, and $v_4^*$ is the unique root in $(0.7, 0.8)$ of the irreducible degree-$6$ polynomial over $\mathbb{Q}$:
+  \begin{align}
+    P_{\mathbb{Q},4}(v) &= 1326634929\,v^6 - 1571541750\,v^5 + 13239855\,v^4 \nonumber\\
+    &\quad + 342101772\,v^3 - 456705\,v^2 - 14959926\,v \nonumber\\
+    &\quad - 384191 = 0,
+    \label{eq:minpoly_v4}
+  \end{align}
+  giving $v_4^* = 0.782330022833055619223018\ldots$
+  \item \emph{Algebraic breakdown for $d \ge 24$:} Modulo $8C^3 - 6C - 1$, the discriminant $\Delta(d,C) := B(d,C)^2 - 4A(d,C)D(d,C)$ factors identically as
+  \begin{equation}
+    \Delta(d,C) \equiv -2592\,d^2\,F_{\mathrm{disc}}(d,C),
+    \label{eq:disc_factor}
+  \end{equation}
+  where $F_{\mathrm{disc}}(d,C) = (436C^2 - 334C - 71)d^2 + (-2296C^2 + 1756C + 374)d + (-3372C^2 + 2586C + 549)$ has positive $d^2$ coefficient $+0.140351\ldots > 0$ and real roots $d_{\mathrm{lo}} = 0.459137\ldots < 3$ and $d_{\mathrm{crit}} = 23.186759629618067\ldots \in (23,24)$. Hence Cobucci Eq.~(65) has real solutions for $3 \le d \le 23$ and \emph{no real solution} for any integer $d \ge 24$.
 \end{enumerate}
 \end{theorem}
+\addtocounter{theorem}{-1}
+\endgroup
 
-\section{Global Flagged WH3 Optimality (Theorem~\ref{thm:global}) and Unrestricted 144D Local Optimality in $d=4$ (Theorem~\ref{thm:unres_local})}
+The complete step-by-step symbolic elimination proof of Theorem~\ref{thm:algebra} is given in Appendix~\ref{app:algebra} (verified in \texttt{proofs/exact\_fsic3\_algebra.py}). As we prove in Theorem~\ref{thm:fsic3_collinearity} below, Cobucci Eq.~(65) actually loses optimality eleven dimensions earlier, at $d \ge 13$ [Fig.~\ref{fig:phase_transitions}(a)].
 
-\begin{theorem}[Global optimality and uniqueness of the $81$ Hesse fiducials]
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_phase_transitions.pdf}
+  \caption{Exact all-dimension critical visibilities and second-order ($C^1$) phase transitions of flagged SIC-POVMs.
+  (a)~Flagged Hesse SIC $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ ($d \ge 4$, Theorems~\ref{thm:algebra} and \ref{thm:fsic3_collinearity}): Cobucci Eq.~(65) is exact in Regime~I ($4 \le d \le 12$, solid blue), undergoes a $C^1$ transition at $d_3^* = \frac{6\cos(\pi/9)+5}{2\cos(\pi/9)-1} \approx 12.0973$ (diamond), becomes strictly suboptimal across $13 \le d \le 23$ (orange dashed, inset showing quadratic tangency $v^* - v_{\mathrm{Eq.(65)}} \propto (d - d_3^*)^2$), and loses real roots beyond $d_{\mathrm{crit}} \approx 23.1868$ (cross), whereas the true threshold follows the exact rational law $\frac{2d+9}{3(d+3)} \to \frac{2}{3}$ for all $d \ge 13$ (solid red).
+  (b)~Flagged qubit SIC $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ ($d \ge 3$, Theorem~\ref{thm:fsic2_alld}): Cobucci Eq.~(48) is exact for $3 \le d \le 48$, undergoes a $C^1$ transition at $d^* = 13(2+\sqrt{3}) \approx 48.5167$, and is strictly superseded for all $d \ge 49$ by $v_{\mathrm{II}}(d) \to \frac{2}{3} > \frac{3-\sqrt{3}}{2}$. Open circles mark lossless $K$-fold direct sums $\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}$ ($d = 2K$) achieving $v^*(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}) = v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(2K)})$ across both regimes.}
+  \label{fig:phase_transitions}
+\end{figure*}
+
+% =============================================================================
+\section{Global Optimality Over Flagged \texorpdfstring{$\mathrm{WH}_3$}{WH3}-Covariant Ququart POVMs \texorpdfstring{(Theorem~\ref{thm:global})}{(Theorem 1)}}
+\label{sec:global_d4}
+% =============================================================================
+
+We first resolve the global $d=4$ optimization problem over the entire continuous family of $10$-outcome flagged qutrit Weyl--Heisenberg covariant POVMs $\mathbf{E}_f(\psi) := \mathbf{E}_f^{(4)}(\psi)$ parameterized by $[\ket{\psi}] \in \mathbb{CP}^2$. Recall that under the Clifford group $\mathrm{PC}(3) = \mathrm{WH}_3 \rtimes \mathrm{SL}(2,3)$ (projective order $216 = 9 \times 24$), the set of all qutrit Hesse SIC vectors in $\mathbb{CP}^2$ has cardinality $81$~\cite{Zhu2010}:
+\begin{equation}
+  \mathcal{H}_{81} = \mathcal{O}_1 \sqcup \mathcal{O}_2 \subset \mathbb{CP}^2, \qquad |\mathcal{O}_1| = 9, \quad |\mathcal{O}_2| = 72,
+  \label{eq:H81_decomp}
+\end{equation}
+where Orbit~1 ($\mathcal{O}_1$) is the $9$-element $\mathrm{WH}_3$ orbit of $\ket{\psi_0} = \frac{1}{\sqrt{2}}(0,1,-1)^T$ (stabilized by $\mathrm{SL}(2,3)$), and Orbit~2 ($\mathcal{O}_2$) is the $72$-element $\mathrm{PC}(3)$ orbit of $\ket{\psi_{40^\circ}} = \frac{1}{\sqrt{2}}(0,1,-e^{2\pi i/9})^T$, which generates the unitarily equivalent Hesse SIC conjugated by the non-Clifford diagonal phase gate $T = \diag(1, e^{2\pi i/9}, e^{4\pi i/9})$.
+
+\begin{theorem}[Global optimality and uniqueness of the $81$ Hesse fiducials in $d=4$]
 \label{thm:global}
-For every unit $\ket{\psi} \in \mathbb{C}^3$, $v^*(\mathbf{E}_f(\psi)) \ge v_4^* = 0.782330022833055619\ldots$, with equality if and only if $\ket{\psi}$ belongs to the $81$-element Hesse SIC fiducial set $\mathcal{H}_{81} \subset \mathbb{CP}^2$ (Orbit~1 of size $9$, Orbit~2 of size $72$ under $\mathrm{PC}(3)$).
+For every unit vector $\ket{\psi} \in \mathbb{C}^3$, the $10$-outcome $d=4$ flagged $\mathrm{WH}_3$-covariant POVM $\mathbf{E}_f(\psi)$ satisfies
+\begin{equation}
+  v^*\bigl(\mathbf{E}_f(\psi)\bigr) \ge v_4^* = 0.782330022833055619\ldots,
+  \label{eq:thm1_bound}
+\end{equation}
+with equality if and only if $[\ket{\psi}] \in \mathcal{H}_{81}$. Specifically, within Fubini--Study sine distance $r(\psi, h) := \sqrt{1 - |\braket{h}{\psi}|^2} \le r_c$ around any $h \in \mathcal{O}_1$ ($r_c = 0.035$) or $h \in \mathcal{O}_2$ ($r_c = 0.032$), one has the quantitative quadratic lower bound
+\begin{equation}
+  v^*\bigl(\mathbf{E}_f(\psi)\bigr) \ge \frac{v_4^*}{1 - \frac{3}{2} r(\psi,h)^2 (1 - v_4^*)},
+  \label{eq:thm1_quadratic_local}
+\end{equation}
+while on the complement of these $81$ balls in $\mathbb{CP}^2$, $v^*(\mathbf{E}_f(\psi)) \ge v_{\mathrm{cert}} := \frac{78234}{100000} > v_4^*$.
 \end{theorem}
 
-\noindent\textbf{Proof summary.}
-By $\mathrm{WH}_3 \times \mathbb{Z}_2$ twirling, $\Phi_v(\mathbf{E}_f(\psi)) \in \mathcal{P}_4 \iff S_{\mathrm{target}}(\psi,v) = \frac{v}{3}\ketbra{\psi}{\psi} + \frac{1-v}{12}\I_3 \in \mathcal{K}_4 \subset \mathbb{R}^9$. A $108$-element symmetry subgroup reduces $\mathbb{CP}^2$ to $\mathcal{F} \subset B_{\mathrm{root}} = [0,0.71]\times[0,0.62]\times[0,0.58]\times[-0.50,0.50]$ containing $4$ Hesse representatives. Local strict optimality on Orbit~1 ($r \le 0.035$, $\min\lambda_i \ge 0.00127645$) and Orbit~2 ($r \le 0.032$, $\min w_j \ge 0.00090557$) is certified in $50$-digit \texttt{mpmath.iv} (\texttt{proofs/certify\_local\_hesse\_d4.py}) via Krawczyk enclosure, simplex/weighted Moore--Penrose inversion, and the trace-boosting lemma mixing $S_{\mathrm{pure}}$ with $S_{\mathrm{max}} = \frac{1}{9}\I_3 \in \mathcal{K}_4$. Globally, at exact rational $v_{\mathrm{cert}} = 78234/100000 > v_4^*$, the zero-solver, zero-inversion $25$-digit \texttt{mpmath.iv} verifier (\texttt{proofs/verify\_global\_d4\_certificate.py}, derivatives symbolically audited in \texttt{proofs/verify\_symbolic\_derivatives.py}) certifies all $31{,}585$ leaves ($8{,}993$ pruned, $330$ Hesse-ball, $22{,}262$ Taylor-16) from $37$ polar-enclosed unitary generators ($1{,}090$ active vertices, $\delta_{\max} \le 7.909\times 10^{-9}$, $\eta_{\max} \le 6.854\times 10^{-7}$, min slack $\ge 1.936\times 10^{-5} > 0$). \hfill$\square$
+\begin{proof}
+We establish the complete reduction and certification chain here, deferring the explicit $9$D coordinate/derivative formulas and interval bounds to Appendix~\ref{app:global_d4}.
 
-\begin{theorem}[Unrestricted 144D local strict optimality of $\mathbf{E}_{\mathrm{fSIC3}}$ in $d=4$]
-\label{thm:unres_local}
-Let $\mathcal{P}_{10,4} = \{\mathbf{E} = (E_0,\ldots,E_9) : E_a \succeq 0, \sum_{a=0}^9 E_a = \I_4\}$ be the full $144$-dimensional $10$-outcome $d=4$ POVM cone (zero symmetry, zero flagging, and zero rank-$1$ assumptions), and set $\varepsilon_0 := 2\times 10^{-8}$. For every $\mathbf{E} \in \mathcal{P}_{10,4}$ with $0 < \operatorname{dist}_{U(4)}(\mathbf{E}, \mathbf{E}_{\mathrm{fSIC3}}) \le \varepsilon_0$, its true projective simulability threshold satisfies $v^*(\mathbf{E}) \ge v_4^* / (1 - \lambda_{\mathrm{iso}}(\mathbf{E})) > v_4^*$, with noise-weight numerator $N(\beta^*,\alpha^*) \ge 0.048087\,\|\delta v_\parallel\|_2^2 + 0.074052 \sum_{a=0}^9 \Tr(R_a) > 0$.
-\end{theorem}
+\textbf{Step 1: $\mathrm{WH}_3 \times \mathbb{Z}_2$ twirling reduction to $\mathcal{K}_4 \subset \mathbb{R}^9$.}
+Suppose $\Phi_v(\mathbf{E}_f(\psi)) \in \mathcal{P}_4$. Note that $\Phi_v(\mathbf{E}_f(\psi))$ is invariant under the $18$-element group $G_{\mathrm{tw}} = \mathrm{WH}_3 \times \mathbb{Z}_2$ acting on $\mathbb{C}^4 = \mathbb{C}^3 \oplus \mathbb{C}$ via $U_{a,\sigma} = D_a \oplus \sigma$ ($a \in \{0,\ldots,8\}$, $\sigma \in \{\pm 1\}$) with outcome permutation $b \mapsto b \oplus a$ on $\{0,\ldots,8\}$ (under $\mathbb{Z}_3^2$ addition) and $9 \mapsto 9$. Twirling any $10$-outcome PVM $\mathbf{P} \in \mathrm{PVM}_4$ over $G_{\mathrm{tw}}$ kills all $\mathbb{C}^3 \times \mathbb{C}$ off-diagonal coherences (via $\frac{1}{2}\sum_{\sigma=\pm 1}\sigma = 0$) and produces a $G_{\mathrm{tw}}$-covariant POVM $\bar{\mathbf{P}} \in \mathcal{P}_4$ completely determined by its $a=0$ qutrit block $S \in \Herm_3^+$: specifically, $\bar{P}_a = D_a S D_a^\dagger \oplus \bigl(\frac{1}{3} - \Tr(S)\bigr)$ for $a = 0,\ldots,8$ and $\bar{P}_9 = \bigl(\I_3 - 9\,\mathcal{T}(S)\bigr) \oplus \bigl(9\Tr(S) - 2\bigr)$, where $\frac{1}{9}\sum_{a=0}^8 D_a S D_a^\dagger = \frac{\Tr(S)}{3}\I_3$.
 
-\noindent\textbf{Proof summary (\texttt{proofs/certify\_unrestricted\_local\_fsic3\_d4.py}).}
-The full $432$-element $\mathrm{PC}(3)\times\mathbb{Z}_2$ orbit of $U^*$ averages to $\Phi_{v_4^*}(\mathbf{E}^*)$ and spans $103 + 39 = 142$ of the $144$ tangent dimensions. The remaining $2$ directions are handled by the exact $5$-scalar invariant functional $\Gamma^*$ (KKT eigenvalues $\mu_1 \ge 0.130448$, $\mu_2 \ge 0.414538$, $\mu_3 \ge 0.083582$) and two polar-enclosed boundary flag-trace PVM mixtures $M^{(0)}, M^{(2)} \in \conv(\mathrm{PVM}_4)$ ($\mu_1 - g_0 \ge 0.113881$, $\mu_3 - g_2 \ge 0.074123$). On the $54$-dimensional rank-$1$ tangent space, $Q_{\mathrm{net}} = Q_{\mathrm{POVM}} - Q_{\mathrm{PVM}} - g_0 Q_{\delta_9}$ has $14$ exact $U(4)$ gauge zeros and $40$ strictly positive transverse eigenvalues ($\lambda_{\min} \ge 0.102022$). Pure zero-solver \texttt{mpmath.iv} inversion of the $142\times 142$ tangent Jacobian ($\rho_J \le 2.85\times 10^{-15}$) yields a Banach contraction ($\kappa_T \le 0.08008 < 0.5$, zero floor as $\varepsilon \to 0^+$) certifying strictly positive $432$-PVM weights ($q_{\min} \ge 0.002314$) and $N > 0$ on $0 < \operatorname{dist}_{U(4)} \le 2\times 10^{-8}$. Extensive screening of $271$ $d=4$ rank-$1$ POVMs and Direct-$\mathcal{P}_4$ seesaw (\texttt{src/track\_a\_d4\_blindspot\_search.py}) found zero rank-$1$ blind spots and zero counterexamples below $v_4^*$. \hfill$\square$
+Explicitly, any rank-$(1,1,1,1)$ PVM represented by $U \in U(4)$ with columns $\ket{u_m} = \ket{u_m^{(3)}} \oplus \xi_m\ket{3}$ ($m=0,1,2,3$) assigned to outcomes $(a_0,a_1,a_2,a_3) \in \{0,\ldots,9\}^4$ yields the seed matrix
+\begin{equation}
+  S(U;\mathbf{a}) = \frac{1}{9}\sum_{m : a_m < 9} D_{a_m}^\dagger \proj{u_m^{(3)}} D_{a_m} \in \Herm_3^+.
+  \label{eq:seed_S_def}
+\end{equation}
+Since $\sum_{m=0}^3 \proj{u_m^{(3)}} = \I_3$ and $\sum_{m=0}^3 |\xi_m|^2 = 1$, any assignment with $k \in \{0,1,2,3,4\}$ columns routed to $\{0,\ldots,8\}$ satisfies $(\bar{P}_a)_{3,3} = \frac{1}{9}\sum_{m:a_m<9}|\xi_m|^2 \le \frac{k}{9}$; in particular, for $k=3$ ($a_3 = 9$), $\sum_{m=0}^2 |\xi_m|^2 = 3 - \sum_{m=0}^2 \|u_m^{(3)}\|_2^2 = 3 - 9\Tr(S)$, so $(\bar{P}_a)_{3,3} = \frac{1}{3} - \Tr(S)$ holds identically. Meanwhile, the target $\Phi_v(\mathbf{E}_f(\psi))$ has $a=0$ block
+\begin{equation}
+  S_{\mathrm{target}}(\psi, v) := \frac{v}{3}\proj{\psi} + \frac{1 - v}{12}\,\I_3,
+  \label{eq:Starget}
+\end{equation}
+with $\Tr(S_{\mathrm{target}}(\psi,v)) = \frac{3+v}{12}$ and $(\Phi_v(E_a))_{3,3} = \frac{1-v}{12} = \frac{1}{3} - \Tr(S_{\mathrm{target}}(\psi,v))$. Defining $\mathcal{K}_4 \subset \Herm_3^+$ as the convex hull of all seed matrices $S(\mathbf{P})$ of $10$-outcome PVMs $\mathbf{P} \in \mathrm{PVM}_4$ whose $a=0$ flag entry obeys $(\bar{P}_0)_{3,3} = \frac{1}{3} - \Tr(S)$ (which includes all $k=3$ rank-$1$ PVMs, the computational-basis PVM $S_{\max} := \frac{1}{9}\I_3$ routing $\ket{0},\ket{1},\ket{2} \to 0,1,2$ and $\ket{3}\to 9$, and the deterministic trivial PVM $S_{\mathrm{triv}} := \frac{1}{12}\I_3$), we obtain $\Phi_v(\mathbf{E}_f(\psi)) \in \mathcal{P}_4 \iff S_{\mathrm{target}}(\psi,v) \in \mathcal{K}_4$. For equality characterization at $v_4^*$, the dual witness $\Gamma^*$ of Theorem~\ref{thm:unres_local} already proves $v^*(\mathbf{E}_f(\psi_H)) \le v_4^*$ for all $h \in \mathcal{H}_{81}$, so Theorem~\ref{thm:global} reduces to certifying $S_{\mathrm{target}}(\psi, v(\psi)) \in \mathcal{K}_4$ for every $[\ket{\psi}] \in \mathbb{CP}^2$.
 
-\section{Infinite SDP Blind Spots and Universal Tracial SOS Bounds (Theorem~\ref{thm:blindspot})}
+\textbf{Step 2: Fundamental domain $\mathcal{F} \subset \mathbb{CP}^2$.}
+Conjugating $\ket{\psi} \mapsto g\ket{\psi}$ by any $g \in \mathrm{PC}(3)$ or complex conjugation $K:\ket{\psi}\mapsto\ket{\psi^*}$ leaves $v^*(\mathbf{E}_f(\psi))$ invariant (since $g\,\mathrm{WH}_3\,g^\dagger = \mathrm{WH}_3$ projectively and $K\,\mathrm{WH}_3\,K = \mathrm{WH}_3$). Using the $108$-element subgroup generated by coordinate permutations $S_3$ (inside $\mathrm{PC}(3)\rtimes\langle K\rangle$), diagonal phases $Z$ and $V = \diag(\omega,1,1)$ ($\mathbb{Z}_3^2$), and $K$, every $[\ket{\psi}] \in \mathbb{CP}^2$ maps to a representative $\ket{\psi} = (c_0, z_1, z_2)^T$ with $c_0 \ge |z_1| \ge |z_2| \ge 0$ (via $S_3$ and global $U(1)$ phase so $c_0 > 0$), $\arg z_1 \in [-\frac{\pi}{3},\frac{\pi}{3}]$ (via $V^\dagger Z^k$), $\arg z_1 \in [0,\frac{\pi}{3}]$ (via $K$), and $\arg z_2 \in [-\frac{\pi}{3},\frac{\pi}{3}]$ (via $V Z$). Writing $z_1 = a_1 + i b_1$, $z_2 = a_2 + i b_2$, and $r_k^2 = a_k^2 + b_k^2$, this defines the compact $4$D fundamental domain
+\begin{align}
+  \mathcal{F} = \Bigl\{ & (a_1,b_1,a_2,b_2) \in \mathbb{R}^4 : a_1 \ge 0,\; 0 \le b_1 \le \sqrt{3}\,a_1, \nonumber\\
+  & a_2 \ge 0,\; |b_2| \le \sqrt{3}\,a_2,\; r_2^2 \le r_1^2,\; 2r_1^2 + r_2^2 \le 1 \Bigr\},
+  \label{eq:fund_domain_F}
+\end{align}
+since $c_0^2 = 1 - r_1^2 - r_2^2 \ge r_1^2 \iff 2r_1^2 + r_2^2 \le 1$ (implying $c_0 \ge 1/\sqrt{3}$ everywhere on $\mathcal{F}$). On $\mathcal{F}$, $a_1 \le r_1 \le 1/\sqrt{2} < 0.71$, $b_1 \le \frac{\sqrt{3}}{2}r_1 \le \frac{\sqrt{3}}{2\sqrt{2}} \approx 0.6124 < 0.62$, $a_2 \le r_2 \le 1/\sqrt{3} \approx 0.5774 < 0.58$, and $|b_2| \le \frac{\sqrt{3}}{2}r_2 \le 0.50$. Thus $\mathcal{F}$ is strictly contained in the rational root box
+\begin{equation}
+  B_{\mathrm{root}} := [0, 0.71] \times [0, 0.62] \times [0, 0.58] \times [-0.50, 0.50].
+  \label{eq:Broot}
+\end{equation}
+Enumerating the action of $\mathrm{PC}(3)\rtimes\langle K\rangle$ on $\mathcal{H}_{81}$ yields exactly $4$ Hesse representatives in $\mathcal{F}$ ($1$ from $\mathcal{O}_1$, $3$ from $\mathcal{O}_2$).
 
-\begin{theorem}[Infinite blind-spot families and unknown-ancilla limits]
+\textbf{Step 3: Local strict optimality around all $81$ Hesse fiducials and the Trace-Boosting Lemma.}
+Embed $\Herm_3 \cong \mathbb{R}^8 \oplus \mathbb{R}$ isometrically via the Gell-Mann basis $x(S) \in \mathbb{R}^8$ of the traceless part $S - \frac{\Tr(S)}{3}\I_3$ [Eq.~\eqref{eq:vec9_map}] and trace coordinate $\frac{\Tr(S)}{\sqrt{3}}$. Mixing $S_{\mathrm{triv}} = \frac{1}{12}\I_3 \in \mathcal{K}_4$ ($\Tr = \frac{1}{4}$, weight $1 - v_4^*$) with $S_{\max} = \frac{1}{9}\I_3 \in \mathcal{K}_4$ ($\Tr = \frac{1}{3}$, weight $v_4^*$) constructs the isotropic noise seed $S_{\mathrm{noise}}(v_4^*) := \frac{3 + v_4^*}{36}\I_3 \in \mathcal{K}_4$, which has exact trace $\frac{3+v_4^*}{12}$ and traceless vector $0 \in \mathbb{R}^8$.
+
+For \textbf{Orbit~1} ($\ket{\psi_0}$), the $24$-element group $\mathrm{SL}(2,3) = \langle V, W_{\mathrm{Cl}}\rangle$ maps the base seed $S_{\mathrm{base}} = \frac{\lambda^*}{9}(\proj{\theta^*,\phi^*} + V\proj{\theta^*,\phi^*}V^\dagger + V^2\proj{\theta^*,\phi^*}(V^2)^\dagger)$ to $8$ distinct vertices $V_0,\ldots,V_7 \in \mathbb{R}^8$ (all of trace $\frac{3+v_4^*}{12}$) satisfying $\frac{1}{8}\sum_{i=0}^7 V_i = x(S_{\mathrm{target}}(\psi_0, v_4^*))$. Adjoining $V_8 = 0 \in \mathbb{R}^8$ ($S_{\mathrm{noise}}(v_4^*)$) yields an invertible $9\times 9$ affine simplex matrix $M_9$, certified in $50$-digit \texttt{mpmath.iv} via Neumann interval inversion ($\|I_9 - R M_9\|_\infty \le 3.18\times 10^{-47}$, zero \texttt{float()} casts). Every barycentric coordinate $\lambda_i(\psi) = c_i + \bra{\psi}H_i\ket{\psi}$ ($i=0,\ldots,7$) is certified strictly positive on $r(\psi,\psi_0) \le 0.035$ with $\min_{i}\inf_{r\le 0.035}\lambda_i(\psi) \ge 0.00127645 > 0$, while row $8$ satisfies $c_8 = 1$ and $H_{\mathrm{orig}} = \frac{1}{2}\I_3 - \frac{3}{2}\proj{\psi_0}$ entrywise, so $\lambda_{\mathrm{orig}}(\psi) = 1 + (-1)(1-r^2) + \frac{1}{2}r^2 = \frac{3}{2}r^2$.
+
+For \textbf{Orbit~2} ($\ket{\psi_{40^\circ}}$), conjugating all $216$ $\mathrm{PC}(3)$ images of $U^*$ by $T \oplus 1$ produces $10$ distinct vertices $V_0',\ldots,V_9' \in \mathbb{R}^8$ whose rational orbit-multiplicity average equals $x(S_{\mathrm{target}}(\psi_{40^\circ}, v_4^*))$. Using the weighted Moore--Penrose right inverse $R_{11} = W M_{11}^T (M_{11} W M_{11}^T)^{-1}$ ($W = \diag(p_0^2,\ldots,p_9^2,1)$, $9\times 9$ inversion residual $\le 7.19\times 10^{-45}$), $50$-digit \texttt{mpmath.iv} certifies $M_{11} R_{11} \ni I_9$, $\min_{j=0..9}\inf_{r\le 0.032} w_j(\psi) \ge 0.00090557 > 0$, and $w_{\mathrm{orig}}(\psi) = \frac{3}{2}r^2$.
+
+Now apply the \textbf{Trace-Boosting Lemma}: for $0 < r \le r_c$, let $\lambda_0 := \frac{3}{2}r^2 \in (0,1)$. Dropping the isotropic noise vertex $S_{\mathrm{noise}}(v_4^*)$ and renormalizing the remaining PVM weights by $(1 - \lambda_0)^{-1}$ defines $S_{\mathrm{pure}}(\psi) \in \mathcal{K}_4$ with trace $\frac{3+v_4^*}{12}$ and traceless part $\frac{1}{1-\lambda_0}\frac{v_4^*}{3}(\proj{\psi} - \frac{1}{3}\I_3)$. Mixing $S_{\mathrm{pure}}(\psi)$ (weight $1 - \mu$) with $S_{\max} = \frac{1}{9}\I_3 \in \mathcal{K}_4$ (trace $\frac{4}{12}$, traceless part $0$, weight $\mu$) produces an element of $\mathcal{K}_4$ equal to $S_{\mathrm{target}}(\psi, v')$ provided both trace and traceless parts match:
+\begin{equation}
+  \frac{1 - \mu}{1 - \lambda_0} v_4^* = v', \qquad (1-\mu)\frac{3+v_4^*}{12} + \mu\frac{4}{12} = \frac{3+v'}{12}.
+\end{equation}
+Solving this $2\times 2$ linear system gives $\mu = \frac{\lambda_0 v_4^*}{1 - \lambda_0(1 - v_4^*)} \in (0,1)$ and $v' = \frac{v_4^*}{1 - \lambda_0(1 - v_4^*)} > v_4^*$, proving Eq.~\eqref{eq:thm1_quadratic_local}.
+
+\textbf{Step 4: Global exterior certification on $B_{\mathrm{root}}$.}
+Fix the exact rational visibility $v_{\mathrm{cert}} := \frac{78234}{100000} > v_4^*$. From $37$ approximate $4\times 4$ unitaries rigorously enclosed into $U(4)$ via truncated Neumann polar projection (max unitarity residual $6.27\times 10^{-16}$, max polar enclosure radius $1.29\times 10^{-30}$; Lemma~\ref{lem:polar_encl}), $\mathrm{PC}(3)\rtimes\langle K\rangle$ generates an active inner polytope $\mathcal{P}_{\mathrm{in}} = \conv\{V_1,\ldots,V_{1090}\} \subset \mathcal{K}_4 \subset \mathbb{R}^9$. Around the target noise center $s_0 = (0,\ldots,0, \frac{3+v_{\mathrm{cert}}}{12\sqrt{3}}) \in \mathbb{R}^9$, $258$ explicit convex combinations certify the $9$D Origin Hypercube-Cylinder
+\begin{equation}
+  \mathcal{B}_{\mathrm{box}}^{\mathrm{cert}} := \Bigl\{s_0 + x : \max_{0\le k\le 7}\frac{|x_k|}{L_{\mathrm{cert}}} + \frac{|x_8|}{R_{8,\mathrm{cert}}} \le 1\Bigr\} \subset \mathcal{K}_4,
+  \label{eq:hypercube_cylinder}
+\end{equation}
+via the zero-inversion H\"older-dual-norm Lemma~\ref{lem:holder_box} with $\delta_{\max} \le 7.909\times 10^{-9}$, $L_{\mathrm{cert}} = 0.04499999$, and $R_{8,\mathrm{cert}} = 0.00799999$.
+
+A binary-tree partition divides $B_{\mathrm{root}}$ into $31{,}585$ dyadic leaves [Fig.~\ref{fig:d4_certs_blindspots}(a)], verified gap-free by an exact stack-merge algorithm:
+(i)~$8{,}993$ leaves are certified disjoint from $\mathcal{F}$ via interval inequalities on Eq.~\eqref{eq:fund_domain_F};
+(ii)~$330$ leaves are certified inside one of the $4$ Hesse balls via the dependency-free identity $1 - |\braket{h}{\psi}|^2 = (1 + |\braket{h}{\psi}|)(1 - |\braket{h}{\psi}|) \le 2(1 - \operatorname{Re}\braket{h}{\psi}) = \|h - \psi\|_2^2 \le r_c^2$;
+(iii)~on each of the remaining $22{,}262$ exterior leaves (\texttt{TAYLOR\_16}), $25$-digit \texttt{mpmath.iv} encloses the $2$nd-order Taylor remainder $r(z) = y(z) - y(z_m) - J(z_m)(z - z_m) \in [r_{\min}, r_{\max}]$ (using exact quadratic bounds on rows $0,1,6,7$ and interval Hessians on rows $2,3,4,5$, audited symbolically in \texttt{verify\_symbolic\_derivatives.py}), centers $c_{\mathrm{sh}} = \frac{1}{2}(r_{\min}+r_{\max})$, and verifies that all $16$ inflated linearized box corners $\tilde{y}^{(\sigma)} = s_0 + \frac{1}{1-\alpha}(y(z_m) + c_{\mathrm{sh}} + J(z_m)(\sigma\odot h) - s_0)$ match convex combinations in $\mathcal{P}_{\mathrm{in}}$ up to residual $\eta_{\max} \le 6.854\times 10^{-7}$ with slack $\alpha - \max_{k<8}(\rho_k/L_{\mathrm{cert}}) - (1-\alpha)\eta_{\max} \ge 1.936\times 10^{-5} > 0$. By convexity, $y(z) \in \mathcal{K}_4$ for all $z \in B$, proving $v^*(\mathbf{E}_f(\psi)) \ge v_{\mathrm{cert}} > v_4^*$ everywhere outside $\mathcal{H}_{81}$.
+\end{proof}
+
+% =============================================================================
+\section{Infinite SDP Blind-Spot Families and Noncommutative Tracial SOS Bounds \texorpdfstring{(Theorem~\ref{thm:blindspot})}{(Theorem 2)}}
+\label{sec:blindspots}
+% =============================================================================
+
+Before turning to all-dimension flagged POVMs and unrestricted $d=4$ perturbations, we resolve a foundational structural question on Cobucci \emph{et al.}'s SDP criterion~\eqref{eq:cobucci_sdp}: how badly can $v_{\mathrm{SDP}}(\mathbf{E})$ fail to detect genuine non-projectiveness when $d \ge 4$, and does passing to higher levels of the tracial/Navascu\'es--Pironio--Ac\'in (NPA) moment hierarchy~\cite{Navascues2008,Burgdorf2013,Burgdorf2016} close the gap?
+
+Let $w_1 = X+Y+Z$, $w_2 = X-Y-Z$, $w_3 = -X+Y-Z$, $w_4 = -X-Y+Z$ be the four tetrahedral Pauli operators on $\mathbb{C}^2$ ($w_k^2 = 3\I_2$), so $\mathbf{E}_{\mathrm{SIC2}} = \{\frac{1}{4}(\I_2 + \frac{1}{\sqrt{3}}w_k)\}_{k=1}^4$, and let $\mathbf{E}_{\mathrm{Trine2}} = \{\frac{1}{3}(\I_2 + \cos\frac{2\pi k}{3}X + \sin\frac{2\pi k}{3}Y)\}_{k=0}^2$. Consider the measurement of $\mathbf{E}_{\mathrm{SIC2}}$ or $\mathbf{E}_{\mathrm{Trine2}}$ in the presence of an $m$-dimensional \emph{unknown (maximally mixed) ancilla}, i.e., $\mathbf{E}_{\mathrm{SIC2}} \otimes \I_m$ and $\mathbf{E}_{\mathrm{Trine2}} \otimes \I_m$ on $\mathbb{C}^2 \otimes \mathbb{C}^m \cong \mathbb{C}^{2m}$.
+
+\begin{theorem}[Infinite blind-spot families, Level-$2$ residual gap, and unknown-ancilla thresholds]
 \label{thm:blindspot}
+\leavevmode
 \begin{enumerate}
-  \item For every $m \ge 1$, the single Hermitian operator $K = X_m - A_1 + \frac{1+i}{2}Y_m A_3 + \frac{1-i}{2}A_3 Y_m$ satisfies $0 \le \Tr(K^2) = 6m - 2\sum_{k=1}^4 \Tr((w_k\otimes\I_m)P_k)$, proving $v^*(\mathbf{E}_{\mathrm{SIC2}} \otimes \I_m) \le \sqrt{3}/2$. For every even $m = 2r \ge 2$ ($d = 4r$), $v^*(\mathbf{E}_{\mathrm{SIC2}} \otimes \I_{2r}) = \sqrt{3}/2 < 1 = v_{\mathrm{SDP}}$ (exact gap $1 - \sqrt{3}/2$). Splitting one rank-$2$ effect of $\mathbf{E}_{\mathrm{SIC2}} \otimes \I_2$ gives a $5$-outcome \texttt{[1,1,2,2,2]} POVM with $v_{\mathrm{SDP}} = 0.888798$, Level-$2$ Moment-SDP $v_{\mathrm{L2}} = 0.878982$, and $v^* \le \sqrt{3}/2 = 0.866025$, leaving a strict residual gap $\ge +0.012957$ even at Level-$2$.
-  \item For every $m \ge 1$, a $3$-operator tracial SOS~\cite{Burgdorf2016} proves $v^*(\mathbf{E}_{\mathrm{Trine2}} \otimes \I_m) = \sqrt{3}/2$ identically, while for every $m = 3r$ ($d = 6r \ge 6$), Eq.~(3) fails maximally with $v_{\mathrm{SDP}} = 1$ even for a $3$-outcome POVM.
+  \item \emph{Universal single-square tracial SOS for $\mathbf{E}_{\mathrm{SIC2}}\otimes\I_m$:} For every integer $m \ge 1$ and every $4$-outcome PVM $\{P_k\}_{k=1}^4$ on $\mathbb{C}^2 \otimes \mathbb{C}^m$, define the commuting Hermitian involutions $A_1 = P_1+P_2-P_3-P_4$, $A_2 = P_1-P_2+P_3-P_4$, $A_3 = P_1-P_2-P_3+P_4$ ($A_\mu^2 = \I_{2m}$, $A_1 A_2 = A_3$) and write $X_m = X \otimes \I_m$, $Y_m = Y \otimes \I_m$, $Z_m = Z \otimes \I_m$. The single Hermitian operator
+  \begin{equation}
+    K := X_m - A_1 + \frac{1 + i}{2} Y_m A_3 + \frac{1 - i}{2} A_3 Y_m
+    \label{eq:K_sos}
+  \end{equation}
+  satisfies the exact algebraic identity
+  \begin{align}
+    0 \le \Tr(K^2) &= 6m - 2\Tr(X_m A_1 + Y_m A_2 + Z_m A_3) \nonumber\\
+                   &= 6m - 2\sum_{k=1}^4 \Tr\bigl((w_k \otimes \I_m)P_k\bigr),
+    \label{eq:K2_identity}
+  \end{align}
+  proving $v^*(\mathbf{E}_{\mathrm{SIC2}} \otimes \I_m) \le \frac{\sqrt{3}}{2}$ for \emph{all} $m \ge 1$.
+  \item \emph{Exact $d = 4r$ blind-spot family and $5$-outcome Level-$2$ gap:} For every even $m = 2r \ge 2$ ($d = 4r \ge 4$), an explicit $4$-PVM concurrence-$\frac{1}{2}$ entangled decomposition achieves $v^*(\mathbf{E}_{\mathrm{SIC2}} \otimes \I_{2r}) = \frac{\sqrt{3}}{2}$, whereas $\Tr(E_k) = r \in \mathbb{Z}$ makes Eq.~\eqref{eq:cobucci_sdp} trivially feasible at $v_{\mathrm{SDP}} = 1$ (exact gap $1 - \frac{\sqrt{3}}{2} \approx 0.133975$). For odd $m = 2r+1$, $\frac{r\sqrt{3} + \sqrt{2/3}}{2r+1} \le v^*(\mathbf{E}_{\mathrm{SIC2}}\otimes\I_{2r+1}) \le \frac{\sqrt{3}}{2}$. In $d=4$, splitting \emph{one} rank-$2$ effect of $\mathbf{E}_{\mathrm{SIC2}}\otimes\I_2$ into a rank-$1$ pair yields a $5$-outcome mixed-rank $[1,1,2,2,2]$ POVM $\mathbf{E}_{\mathrm{split1}}$ satisfying $v_{\mathrm{SDP}}(\mathbf{E}_{\mathrm{split1}}) = 0.888798$, aggregated Level-$2$ Moment-SDP $v_{\mathrm{L2}}(\mathbf{E}_{\mathrm{split1}}) = 0.878982$, and $v^*(\mathbf{E}_{\mathrm{split1}}) \le \frac{\sqrt{3}}{2} = 0.866025$, proving a strict blind-spot gap $\ge +0.022773$ at Eq.~\eqref{eq:cobucci_sdp} and a strict residual gap $\ge +0.012957$ even at Level~$2$ [Fig.~\ref{fig:d4_certs_blindspots}(b)].
+  \item \emph{Zero-ancilla-advantage theorem and $3$-outcome blind spots for $\mathbf{E}_{\mathrm{Trine2}}\otimes\I_m$:} For every $m \ge 1$ and every $3$-outcome PVM $\{P_0,P_1,P_2\}$ on $\mathbb{C}^2\otimes\mathbb{C}^m$, set $V = P_0 + \omega P_1 + \omega^2 P_2$ ($V^\dagger V = \I_{2m}$, $V^3 = \I_{2m}$) and $\sigma_\pm = \frac{1}{2}(X_m \pm i Y_m)$. The three operators
+  \begin{align}
+    B_1 &= -6V + 4\sqrt{3}\,\sigma_+ + 2\sqrt{3}\,\{\sigma_-, V^\dagger\} - [Z_m, V], \nonumber\\
+    B_2 &= 2[\sigma_-, V^\dagger] + \sqrt{3}\,\{Z_m, V\}, \nonumber\\
+    B_3 &= \sqrt{3}\,Z_m - 2[\sigma_+, V^\dagger]
+    \label{eq:trine_sos_ops}
+  \end{align}
+  satisfy the exact tracial SOS identity
+  \begin{align}
+    0 &\le 3\Tr(B_1^\dagger B_1) + \Tr(B_2^\dagger B_2) + 8\Tr(B_3^\dagger B_3) \nonumber\\
+      &= 576\,m - 192\sqrt{3}\sum_{k=0}^2 \Tr\bigl((\bm{n}_k\cdot\bm{\sigma}\otimes\I_m)P_k\bigr),
+    \label{eq:trine_sos_id}
+  \end{align}
+  proving $v^*(\mathbf{E}_{\mathrm{Trine2}}\otimes\I_m) = \frac{\sqrt{3}}{2}$ identically for all $m \ge 1$. Yet whenever $m = 3r$ ($d = 6r \ge 6$), $\Tr(E_k) = 2r \in \mathbb{Z}$ gives $v_{\mathrm{SDP}}(\mathbf{E}_{\mathrm{Trine2}}\otimes\I_{3r}) = 1$ even for a \emph{$3$-outcome} POVM.
 \end{enumerate}
 \end{theorem}
 
-\section{Exact All-$d$ Phase Transitions and the High-Dimensional Collinearity Barrier (Theorems~\ref{thm:fsic2_alld}--\ref{thm:fsic3_collinearity})}
+\begin{proof}
+We expand Eqs.~\eqref{eq:K2_identity} and \eqref{eq:trine_sos_id} explicitly; full monomial tables and the $2$-copy $d=4$ witness $Q_k$ are detailed in Appendix~\ref{app:sos_fsic2}.
+
+(1)~Clearly $K^\dagger = K$. Using $X_m^2 = Y_m^2 = A_1^2 = A_3^2 = \I_{2m}$, $\Tr(X_m) = \Tr(Y_m) = 0$, $Y_m X_m = -i Z_m$, $X_m Y_m = i Z_m$, $A_1 A_3 = A_3 A_1 = A_2$, and cyclicity of the trace:
+\begin{align}
+  &\Tr\bigl[(X_m - A_1)^2\bigr] \nonumber\\
+  &\quad = \Tr(2\I_{2m} - 2 X_m A_1) = 4m - 2\Tr(X_m A_1), \nonumber\\
+  &\Tr\Bigl[\Bigl(\frac{1+i}{2}Y_m A_3 + \frac{1-i}{2}A_3 Y_m\Bigr)^2\Bigr] \nonumber\\
+  &\quad = \frac{1}{2}\Tr(Y_m A_3^2 Y_m + A_3 Y_m^2 A_3) = 2m,
+\end{align}
+where $\frac{i}{2}\Tr(Y_m A_3 Y_m A_3) - \frac{i}{2}\Tr(A_3 Y_m A_3 Y_m) = 0$ by cyclicity of the trace. For the cross term $2\Tr\bigl[(X_m - A_1)(\frac{1+i}{2}Y_m A_3 + \frac{1-i}{2}A_3 Y_m)\bigr]$:
+\begin{align}
+  &\Tr\bigl[X_m\bigl((1+i)Y_m A_3 + (1-i)A_3 Y_m\bigr)\bigr] \nonumber\\
+  &\quad = (1+i)\Tr(i Z_m A_3) + (1-i)\Tr(-i Z_m A_3) \nonumber\\
+  &\quad = \bigl[(i - 1) + (-i - 1)\bigr]\Tr(Z_m A_3) = -2\Tr(Z_m A_3), \nonumber\\
+  &-\Tr\bigl[A_1\bigl((1+i)Y_m A_3 + (1-i)A_3 Y_m\bigr)\bigr] \nonumber\\
+  &\quad = -(1+i)\Tr(A_3 A_1 Y_m) - (1-i)\Tr(A_1 A_3 Y_m) \nonumber\\
+  &\quad = -2\Tr(A_2 Y_m) = -2\Tr(Y_m A_2).
+\end{align}
+Summing gives $\Tr(K^2) = 6m - 2\Tr(X_m A_1 + Y_m A_2 + Z_m A_3) \ge 0$. Since $X_m A_1 + Y_m A_2 + Z_m A_3 = \sum_{k=1}^4 (w_k \otimes \I_m)P_k$ and $\sum_{k=1}^4 \Tr((w_k\otimes\I_m)\Phi_v(E_k)) = 2\sqrt{3}\,m v$, Eq.~\eqref{eq:dual_master} yields $v^*(\mathbf{E}_{\mathrm{SIC2}}\otimes\I_m) \le \frac{3m}{2\sqrt{3}\,m} = \frac{\sqrt{3}}{2}$.
+
+(2)~For $m = 2$, set $M_k = \frac{1}{2\sqrt{2}}(\I_2 + w_k)$ ($k=1,2,3,4$) and vectorize $\ket{u_k} = \operatorname{vec}(M_k) \in \mathbb{C}^2_A \otimes \mathbb{C}^2_B$. Because $\Tr(w_j w_k) = 6\delta_{jk}$, $\braket{u_j}{u_k} = \Tr(M_j^\dagger M_k) = \frac{1}{8}\Tr(\I_2 + w_j + w_k + w_j w_k) = \delta_{jk}$, so $\{\ket{u_k}\}_{k=1}^4$ is an orthonormal basis of $\mathbb{C}^4$ (each state having concurrence $1/2$). Moreover, $\Tr_B(\proj{u_k}) = M_k M_k^\dagger = \frac{1}{8}(4\I_2 + 2w_k) = \frac{1}{2}\I_2 + \frac{1}{4}w_k = \Phi_{\sqrt{3}/2}(E_{\mathrm{SIC2},k})$. Twirling the PVM $\{\proj{u_k}\}$ uniformly over $(\I_2 \otimes \sigma_\mu)$ ($\sigma_\mu \in \{\I_2,X,Y,Z\}$) depolarizes system $B$ to $\frac{1}{2}\I_2$, yielding $\Phi_{\sqrt{3}/2}(\mathbf{E}_{\mathrm{SIC2}}\otimes\I_2)$ as an average of $4$ rank-$1$ PVMs. Tensoring each projector with $\I_r$ gives $v^*(\mathbf{E}_{\mathrm{SIC2}}\otimes\I_{2r}) \ge \frac{\sqrt{3}}{2}$, matching (1). Meanwhile, since $\Tr(E_k) = r \in \mathbb{Z}$ and $0 \preceq E_k \preceq \I_{4r}$, setting $q_{(r,r,r,r)} = 1$ and $G_k = E_k$ is feasible in Eq.~\eqref{eq:cobucci_sdp} at $v = 1$. Splitting $E_1 = (E_{\mathrm{SIC2},1}\otimes\proj{0}) + (E_{\mathrm{SIC2},1}\otimes\proj{1})$ defines $\mathbf{E}_{\mathrm{split1}}$; if $\Phi_v(\mathbf{E}_{\mathrm{split1}}) \in \mathcal{P}_4$, classically merging outcomes $1$ and $2$ yields $\Phi_v(\mathbf{E}_{\mathrm{SIC2}}\otimes\I_2) \in \mathcal{P}_4$, whence $v^*(\mathbf{E}_{\mathrm{split1}}) \le \frac{\sqrt{3}}{2}$.
+
+(3)~Expanding $3\Tr(B_1^\dagger B_1) + \Tr(B_2^\dagger B_2) + 8\Tr(B_3^\dagger B_3)$ in the universal C*-algebra generated by $\{X,Y,Z\}$ and unitary $V$ ($V^3 = \I$) cancels every degree-$4$ cross word identically (Appendix~\ref{app:sos_fsic2}, verified symbolically in \texttt{prove\_ancilla\_and\_directsum.py}), leaving $576m - 192\sqrt{3}\sum_{k=0}^2 \Tr((\bm{n}_k\cdot\bm{\sigma}\otimes\I_m)P_k) \ge 0$, since $\sigma_- V + \sigma_+ V^\dagger = \sum_{k=0}^2 (\cos\frac{2\pi k}{3}X_m + \sin\frac{2\pi k}{3}Y_m)P_k$. Dividing by $192\sqrt{3}$ bounds $\sum_{k=0}^2 \Tr((\bm{n}_k\cdot\bm{\sigma}\otimes\I_m)P_k) \le \sqrt{3}\,m$. Since $\sum_{k=0}^2 \Tr((\bm{n}_k\cdot\bm{\sigma}\otimes\I_m)\Phi_v(E_k)) = 2m v$, we obtain $v^*(\mathbf{E}_{\mathrm{Trine2}}\otimes\I_m) \le \frac{\sqrt{3}}{2}$, matched for all $m \ge 1$ by tensoring the $d=2$ optimal simulation $\Phi_{\sqrt{3}/2}(\mathbf{E}_{\mathrm{Trine2}}) \in \mathcal{P}_2$ with the computational basis of $\mathbb{C}^m$.
+\end{proof}
+
+% =============================================================================
+\section{Exact All-\texorpdfstring{$d$}{d} Phase Transition of \texorpdfstring{$\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$}{E\_fSIC2} and Lossless Direct Sums \texorpdfstring{(Theorem~\ref{thm:fsic2_alld})}{(Theorem 3)}}
+\label{sec:fsic2_alld}
+% =============================================================================
+
+In Ref.~\cite{Cobucci2026}, Cobucci \emph{et al.} derived Eq.~(48) for the flagged qubit SIC $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ ($d \ge 3$),
+\begin{equation}
+  v_{\mathrm{Eq.(48)}}(d) = 1 - d\,\epsilon_{\mathrm{Cob}}(d),
+  \label{eq:cob_eq48}
+\end{equation}
+with $\epsilon_{\mathrm{Cob}}(d) = \bigl[4 + d + (d-2)\sqrt{3} + 2\sqrt{6 + 2\sqrt{3}(d-2)}\bigr]^{-1}$, and reported asymptotic limit $\lim_{d\to\infty} v_{\mathrm{Eq.(48)}}(d) = \frac{3 - \sqrt{3}}{2} \approx 0.633975$ (noting that their explicit $2^{d-2}$-PVM construction held only for small even dimensions $d \le 14$). Theorem~\ref{thm:fsic2_alld} solves $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ exactly for \emph{every} integer $d \ge 3$, proving that Eq.~\eqref{eq:cob_eq48} holds for all $3 \le d \le 48$ (including odd $d$ and $15 \le d \le 48$) via just $12(d-2)$ rank-$1$ PVMs, but undergoes a second-order ($C^1$) phase transition at $d^* \approx 48.52$ and fails strictly for every $d \ge 49$ [Fig.~\ref{fig:phase_transitions}(b)].
 
 \begin{theorem}[Complete all-$d$ solution of $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ and lossless direct-sum $\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}$]
 \label{thm:fsic2_alld}
-For every $d \ge 3$, $(d-2)$-flag and single-flag $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ share the exact threshold $v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(d)})$, undergoing a $C^1$ phase transition at $d^* = 13(2+\sqrt{3}) \approx 48.5167$:
-\begin{equation}
-  v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC2}}^{(d)}\bigr) = \begin{cases}
-    v_{\mathrm{Eq.(48)}}(d) = 1 - d\epsilon(d), & 3 \le d \le 48, \\
-    \dfrac{2}{3} + \dfrac{9 - 4\sqrt{3}}{3\bigl((2\sqrt{3}-3)d + 9 - 4\sqrt{3}\bigr)}, & d \ge 49,
-  \end{cases}
-\end{equation}
-disproving Cobucci Eq.~(48) for every $d \ge 49$ with true limit $\frac{2}{3} > \frac{3-\sqrt{3}}{2}$. Skew-Hadamard unitaries ($K \le 24$) and a $3$-block Naimark+rank-$1$ PVM primitive in $\mathbb{C}^6$ ($K = 3m \ge 48$) lift exact lossless equality $v^*(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}) = v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(2K)})$ across both regimes, with $\lim_{K\to\infty} v^*(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}) = \frac{2}{3}$ (\texttt{proofs/prove\_ancilla\_and\_directsum.py}).
+\leavevmode
+\begin{enumerate}
+  \item \emph{Flag equivalence and exact all-$d$ piecewise threshold:} For every integer $d \ge 3$, the single-flag ($5$-outcome) and $(d-2)$-flag ($(d+2)$-outcome) versions of $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ have the exact same critical visibility:
+  \begin{equation}
+    v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC2}}^{(d)}\bigr) = \begin{cases}
+      v_{\mathrm{Eq.(48)}}(d), & 3 \le d \le 48, \\[4pt]
+      \tfrac{2}{3} + \tfrac{9 - 4\sqrt{3}}{3[(2\sqrt{3}-3)d + 9 - 4\sqrt{3}]}, & d \ge 49,
+    \end{cases}
+    \label{eq:fsic2_piecewise}
+  \end{equation}
+  joining with continuous value and first derivative ($C^1$ second-order phase transition) at
+  \begin{align}
+    d^* &= 13(2 + \sqrt{3}) = 48.516660498\ldots, \nonumber\\
+    v^*(d^*) &= \frac{15 + 13\sqrt{3}}{54},
+    \label{eq:d2_star}
+  \end{align}
+  disproving Eq.~\eqref{eq:cob_eq48} for all $d \ge 49$ with true limit $\lim_{d\to\infty} v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(d)}) = \frac{2}{3} > \frac{3-\sqrt{3}}{2}$.
+  \item \emph{Lossless $K$-fold direct sum $\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}$ ($d = 2K$):} Symmetric circulant unitaries ($2 \le K \le 7$) and Paley/Sylvester skew-Hadamard unitaries ($K \in \{2,4,8,12,16,20,24\}$) achieve exact lossless equality $v^*(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}) = v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(2K)}) = v_{\mathrm{Eq.(48)}}(2K)$ across Regime~I ($d \le 48$). Mixing an explicit $384$-PVM $3$-block Naimark+rank-$1$ primitive in $\mathbb{C}^6$ with skew-Hadamard PVMs at $t^* = \frac{\sqrt{2}+\sqrt{6}}{6}$ proves exact lossless equality $v^*(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}) = v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(2K)}) = v_{\mathrm{II}}(2K)$ for infinitely many $K = 3m \ge 48$ ($K = 48,60,72,84,96,\ldots$), with unconditional limit $\lim_{K\to\infty} v^*(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K}) = \frac{2}{3}$.
+\end{enumerate}
 \end{theorem}
 
-\begin{theorem}[All-$d$ solution of $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$, universal $\frac{2}{3}$ qutrit SIC limit, and Collinearity Barrier]
+\begin{proof}
+We give the dual and primal proofs here; explicit $2\times 2$ witness checks and skew-Hadamard constructions are in Appendix~\ref{app:sos_fsic2}.
+
+\textbf{Single-flag vs.\ $(d-2)$-flag equivalence.} Merging the $(d-2)$ rank-$1$ flags $F_0,\ldots,F_{d-3}$ into $E_4 = \sum_r F_r$ shows $v^*_{\mathrm{1\text{-}flag}}(d) \ge v^*_{(d-2)\text{-flag}}(d)$. Conversely, suppose a single-flag simulation twirled under $S_{d-2}$ (flag permutation) and $\mathbb{Z}_2^{d-2}$ (flag sign flips) realizes $\Phi_v(\mathbf{E}_{\mathrm{fSIC2},\mathrm{1\text{-}flag}}^{(d)})$ by routing each flag basis state $\ket{2+r}$ either into $\{0,1,2,3\}$ (with total probability $\frac{2(1-v)}{d}$ per flag) or into flag $r$ (with diagonal weight $\beta_{\mathrm{diag}} := 1 - \frac{2(1-v)}{d}$ on $\proj{2+r}$) plus $\frac{1-v}{2d(d-2)}\I_2$ on the qubit subspace. Classically relabeling output flag $r$ uniformly to a random $r' \in \{0,\ldots,d-3\}$ with probability
+\begin{equation}
+  s_{\mathrm{rel}}(d,v) := \frac{(d - 2)(1 - v)}{d - 2 + 2v} \in (0, 1)
+  \label{eq:s_rel_d2}
+\end{equation}
+leaves the $\mathbb{C}^2$ block $\frac{1-v}{d}\I_2$ unchanged while transforming the flag block of $F_r$ identically into $(1 - s_{\mathrm{rel}})\beta_{\mathrm{diag}}\proj{2+r} + \frac{s_{\mathrm{rel}}\beta_{\mathrm{diag}}}{d-2}(\I_d \ominus \I_2) = v\proj{2+r} + \frac{1-v}{d}(\I_d \ominus \I_2)$, matching $\Phi_v(F_r)$ exactly.
+
+\textbf{Elementary $2\times 2$ PSD dual witnesses.} Consider the single-flag dual witness $W_k = \beta\,\I_d + (\gamma\,\I_2 + \bm{n}_k\cdot\bm{\sigma})\oplus 0_{d-2}$ ($k=0,1,2,3$) and $W_4 = 0_d$, where $\bm{n}_k \in \mathbb{R}^3$ are the four unit tetrahedral vectors ($\bm{n}_j\cdot\bm{n}_k = -\frac{1}{3}$ for $j\ne k$). For any PVM $\mathbf{P} \in \mathrm{PVM}_d$, let $S = \{k \in \{0,1,2,3\} : P_k \ne 0\}$ have size $s = |S| \in \{0,1,2,3,4\}$; then $\sum_{k\in S}\Tr(P_k) \ge s$ and $\beta \le 0$ imply $\sum_{k=0}^3 \Tr(W_k P_k) \le s\beta + \sum_{k\in S}\Tr\bigl((\gamma\I_2 + \bm{n}_k\cdot\bm{\sigma})\tilde{P}_k\bigr)$, where $\tilde{P}_k$ is the $2\times 2$ qubit block of $P_k$ ($\sum_{k\in S}\tilde{P}_k \preceq \I_2$). Whenever a $2\times 2$ matrix $Z_s(\gamma) \succeq 0$ satisfies $Z_s(\gamma) \succeq \gamma\I_2 + \bm{n}_k\cdot\bm{\sigma}$ for all $k \in S$, one has $\sum_{k\in S}\Tr((\gamma\I_2+\bm{n}_k\cdot\bm{\sigma})\tilde{P}_k) \le \Tr(Z_s(\gamma)\sum_{k\in S}\tilde{P}_k) \le \Tr(Z_s(\gamma)) =: M_s(\gamma)$. By $A_4$ tetrahedral symmetry, one needs only one subset $S$ per cardinality $s$:
+\begin{itemize}
+  \item $s=1$: $Z_1 = \frac{\gamma+1}{2}(\I_2 + \bm{n}_0\cdot\bm{\sigma}) \succeq 0$ for $\gamma \in (-1,1)$, giving $M_1(\gamma) = \gamma + 1$;
+  \item $s=2$ ($S=\{0,1\}$, $\bm{n}_0+\bm{n}_1 = \frac{2}{\sqrt{3}}\hat{x}$): $Z_2 = \frac{1-\gamma^2}{2(1/\sqrt{3}-\gamma)}(\I_2 + X)$ satisfies $Z_2 - A_k \succeq 0$ ($\det = 0$, $\Tr = \frac{3(\gamma-1/\sqrt{3})^2+2}{\sqrt{3}-3\gamma} > 0$) and $Z_2 \succeq 0$ for $\gamma \in [-1, \frac{1-\sqrt{2}}{\sqrt{3}}]$, giving $M_2(\gamma) = \frac{1-\gamma^2}{1/\sqrt{3}-\gamma}$;
+  \item $s=3$ ($S=\{0,1,2\}$, $\bm{e}_3 = -\bm{n}_3$): for $\gamma \in [-1, \frac{1-2\sqrt{2}}{3}]$, $Z_{3,\mathrm{lo}} = \frac{1-\gamma^2}{2(1/3-\gamma)}(\I_2 + \bm{e}_3\cdot\bm{\sigma})$ gives $M_3(\gamma) = \frac{1-\gamma^2}{1/3-\gamma}$; for $\gamma \ge \frac{1-2\sqrt{2}}{3}$, $Z_{3,\mathrm{hi}} = (\gamma + \frac{2\sqrt{2}}{3})\I_2 + \frac{1}{3}\bm{e}_3\cdot\bm{\sigma}$ gives $M_3(\gamma) = 2(\gamma + \frac{2\sqrt{2}}{3})$;
+  \item $s=4$: $Z_4 = (\gamma+1)\I_2 \succeq 0$, giving $M_4(\gamma) = 2(\gamma+1)$.
+\end{itemize}
+
+In \textbf{Regime~I ($3 \le d \le 48$)}, setting $t(d) = \sqrt{1 - 2(d-2)\epsilon_{\mathrm{Cob}}(d)}$ and $\gamma(d) = \frac{\sqrt{3}t(d)-\sqrt{6}}{3t(d)}$ makes the $s=2$ constraint active ($2v(\gamma+1) + \frac{4(1-v)\gamma}{d} = M_2(\gamma)$); $50$-digit \texttt{mpmath.iv} certifies that the feasible interval $[\max(-M_2/2, M_1-M_2),\; \min(0, M_2-M_3, (M_2-M_4)/2)]$ for $\beta$ is strictly non-empty for all $46$ integers $d = 3,\ldots,48$, shrinking monotonically to width $1.815\times 10^{-4} > 0$ at $d = 48$ and pinching to zero at $M_1(\gamma^*) - M_2(\gamma^*) = \frac{M_2(\gamma^*) - M_4(\gamma^*)}{2}$, which solves to $\gamma^* = -3 + \frac{4\sqrt{3}}{3}$, $t^* = \frac{\sqrt{2}+\sqrt{6}}{6}$, and $d^* = 13(2+\sqrt{3})$. On the primal side, picking one flag $\ket{2+r}$ ($r=0,\ldots,d-3$), a sign $\pm 1$, and one of the $6$ tetrahedral pairs $(i_1,i_2)$ via $g \in A_4$ defines $12(d-2)$ explicit rank-$1$ PVMs on $\mathbb{C}^2 \oplus \mathbb{C}\ket{2+r}$ (with $\ket{u_\pm} = \sqrt{\lambda}\,g\ket{\theta_\pm} \pm \sqrt{1-\lambda}\ket{2+r}$, $\lambda = \frac{1+t^2}{2}$, $\braket{u_+}{u_-} = 0$) reproducing $\Phi_{v_{\mathrm{Eq.(48)}}(d)}(\mathbf{E}_{\mathrm{fSIC2}}^{(d)})$ identically for every $3 \le d \le 48$.
+
+In \textbf{Regime~II ($d \ge 49$)}, freezing $(\gamma^*, \beta^*) = (-3 + \frac{4\sqrt{3}}{3},\; \frac{2}{3} - \frac{4\sqrt{3}}{9})$ makes $s=1,2,4$ simultaneously tight: $M_1(\gamma^*)+\beta^* = M_2(\gamma^*)+2\beta^* = M_4(\gamma^*)+4\beta^* = -\frac{4}{3} + \frac{8\sqrt{3}}{9} =: C^* > 0$, while $C^* - (M_3(\gamma^*)+3\beta^*) > 0.0048 > 0$. Substituting into Eq.~\eqref{eq:dual_master} proves $v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(d)}) \le v_{\mathrm{II}}(d)$ for all $d \ge 49$. Conversely, mixing three explicit PVM families---(i)~weight $q_1 = 2q_4$ on the $4$ rank-$1$ qubit PVMs $\{\proj{\phi_k}, (\I_2-\proj{\phi_k})\oplus\I_{d-2}\}$, (ii)~weight $q_2 = 1 - 3q_4$ on the $12(d-2)$ pair PVMs frozen at $t = t^*$, and (iii)~weight $q_4 = \frac{(d-2)(1-v_{\mathrm{II}}(d))/d - (1-\lambda^*)}{3\lambda^* - 2} > 0$ (positive iff $d > d^*$) on the $4$D Naimark dilation of $\mathbf{E}_{\mathrm{SIC2}}$ embedded in $\mathbb{C}^2 \oplus \spn\{\ket{2+r},\ket{2+r'}\}$---matches $\Phi_{v_{\mathrm{II}}(d)}(\mathbf{E}_{\mathrm{fSIC2}}^{(d)})$ identically. Part~2 lifts both regimes to $\mathbb{C}^{2K} = (\mathbb{C}^2)^{\oplus K}$ via block-Hadamard unitaries $W \in U(K)$ with $|W_{rq}| = 2\sqrt{\epsilon}$ ($r\ne q$) and the $384$-PVM $\mathbb{C}^6$ Naimark+rank-$1$ block primitive (Appendix~\ref{app:sos_fsic2}).
+\end{proof}
+
+% =============================================================================
+\section{All-\texorpdfstring{$d$}{d} Solution of \texorpdfstring{$\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$}{E\_fSIC3} and the High-Dimensional Collinearity Barrier \texorpdfstring{(Theorem~\ref{thm:fsic3_collinearity})}{(Theorem 4)}}
+\label{sec:fsic3_barrier}
+% =============================================================================
+
+We now establish the qutrit and general-$d_0$ counterparts: we solve $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ in exact closed form for all $d \ge 4$, prove that every 3D $\mathrm{WH}_3$-SIC converges to $\frac{2}{3}$, and prove the High-Dimensional Collinearity Barrier Theorem explaining both why $d_0 = 2, 3$ SICs freeze at $\frac{2}{3}$ and why every $d_0 \ge 4$ SIC---as well as the non-collinear $3$D Fano-$7$ complex ETF---strictly shatters the $\frac{2}{3}$ floor (Table~\ref{tab:alld_comparison} and Figs.~\ref{fig:phase_transitions}--\ref{fig:collinearity_barrier}).
+
+\begingroup\squeezetable
+\begin{table*}[t]
+\caption{Exact critical visibilities $v^*(d)$ of the flagged Hesse SIC $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ ($d \ge 4$, Theorem~\ref{thm:fsic3_collinearity}) and flagged qubit SIC $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ ($d \ge 3$, Theorem~\ref{thm:fsic2_alld}) across representative dimensions, compared against Cobucci \emph{et al.}~Eqs.~(65) and (48)~\cite{Cobucci2026}. Here $(q_{(3,0)}, q_{(3,1)})$ are the optimal weights on the frozen-$d_3^*$ non-collinear PVM family and the $12$ collinear Hesse-trine Naimark PVMs; ``PVM Err.'' is the verified full-matrix Frobenius reconstruction error in $\mathbb{C}^d$.}
+\label{tab:alld_comparison}
+\begin{ruledtabular}
+\begin{tabular}{rlrrrrrr}
+$d$ & $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ Regime & Exact $v^*(\mathbf{E}_{\mathrm{fSIC3}}^{(d)})$ & Cobucci Eq.~(65) & Gap $v^* - v_{\mathrm{Eq.(65)}}$ & $(q_{(3,0)}, q_{(3,1)})$ & PVM Err. & Exact $v^*(\mathbf{E}_{\mathrm{fSIC2}}^{(d)})$ \\
+\colrule
+$3$ & --- & --- & --- & --- & --- & --- & $0.798452204471$ \\
+$4$ & Regime~I & $0.782330022833$ & $0.782330022833$ & $0$ & $(1.0000, 0.0000)$ & $2.33\times 10^{-15}$ & $0.785583311569$ \\
+$5$ & Regime~I & $0.773393601577$ & $0.773393601577$ & $0$ & $(1.0000, 0.0000)$ & $2.99\times 10^{-15}$ & $0.775162441404$ \\
+$6$ & Regime~I & $0.765763016504$ & $0.765763016504$ & $0$ & $(1.0000, 0.0000)$ & $5.86\times 10^{-16}$ & $0.766666666667$ \\
+$10$ & Regime~I & $0.742573264550$ & $0.742573264550$ & $0$ & $(1.0000, 0.0000)$ & $2.35\times 10^{-15}$ & $0.743377213910$ \\
+$12$ & Regime~I & $0.733331378983$ & $0.733331378983$ & $0$ & $(1.0000, 0.0000)$ & $1.17\times 10^{-14}$ & $0.735174880168$ \\
+$13$ & Regime~II & $35/48 = 0.729166666667$ & $0.729005683416$ & $+0.000161$ & $(0.9436, 0.0564)$ & $3.19\times 10^{-15}$ & $0.731591643430$ \\
+$14$ & Regime~II & $37/51 = 0.725490196078$ & $0.724801359822$ & $+0.000689$ & $(0.8881, 0.1119)$ & $7.37\times 10^{-15}$ & $0.728308618299$ \\
+$20$ & Regime~II & $49/69 = 0.710144927536$ & $0.698814653780$ & $+0.011330$ & $(0.6564, 0.3436)$ & $6.88\times 10^{-15}$ & $0.713137758616$ \\
+$23$ & Regime~II & $55/78 = 0.705128205128$ & $0.675316336888$ & $+0.029812$ & $(0.5807, 0.4193)$ & $8.46\times 10^{-15}$ & $0.707563726921$ \\
+$24$ & Regime~II & $19/27 = 0.703703703704$ & No real root & --- & $(0.5592, 0.4408)$ & $1.02\times 10^{-15}$ & $0.705917315861$ \\
+$48$ & Regime~II & $105/153 = 0.686274509804$ & No real root & --- & $(0.2960, 0.7040)$ & $7.95\times 10^{-16}$ & $0.694923819725$ \\
+$49$ & Regime~II & $107/156 = 0.685897435897$ & No real root & --- & $(0.2903, 0.7097)$ & $8.12\times 10^{-16}$ & $0.694603227496$ \\
+$50$ & Regime~II & $109/159 = 0.685534591195$ & No real root & --- & $(0.2849, 0.7151)$ & $7.70\times 10^{-16}$ & $0.694309562809$ \\
+$\infty$ & Limit & $2/3 = 0.666666666667$ & --- & --- & $(0.0000, 1.0000)$ & --- & $2/3 = 0.666666666667$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\endgroup
+
+\begin{theorem}[All-$d$ solution of $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$, universal qutrit $\mathrm{WH}_3$-SIC limit, and the Collinearity Barrier]
 \label{thm:fsic3_collinearity}
+\leavevmode
 \begin{enumerate}
-  \item \emph{All-$d$ Flagged Hesse SIC:} For every $d \ge 4$, both $(d-3)$-flag and single-flag $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ share the exact threshold, undergoing a $C^1$ transition at $d_3^* = \frac{6\cos(\pi/9)+5}{2\cos(\pi/9)-1} = 12.09726434\ldots$ ($3x^3 - 27x^2 - 111x - 17 = 0$):
+  \item \emph{Exact all-$d$ threshold and $C^1$ phase transition of $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$:} For every integer $d \ge 4$, the single-flag ($10$-outcome) and $(d-3)$-flag ($(d+6)$-outcome) versions of $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ share the exact threshold
   \begin{equation}
     v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC3}}^{(d)}\bigr) = \begin{cases}
-      v_{\mathrm{Cob65}}(d), & 4 \le d \le 12, \\
+      v_{\mathrm{Cob65}}(d), & 4 \le d \le 12, \\[4pt]
       \dfrac{2d + 9}{3(d + 3)} = \dfrac{2}{3} + \dfrac{1}{d + 3}, & d \ge 13,
     \end{cases}
+    \label{eq:fsic3_piecewise}
   \end{equation}
-  disproving Cobucci Eq.~(65) already for $d = 13,\ldots,23$ and collapsing to $\frac{2}{3}$ via the $12$ collinear Hesse trines.
-  \item \emph{All 3D WH3-SICs:} For every $\theta \in [0, \pi/6]$ and every $d \ge 4$, $\frac{2(d-3)}{3(d-2)} \le v^*(\mathbf{E}_{\mathrm{fSIC3}(\theta)}^{(d)}) \le \frac{2d+9}{3(d+3)} \to \frac{2}{3}$.
-  \item \emph{Collinearity Barrier and Breaking $\frac{2}{3}$:} For every $d_0$-dimensional SIC-POVM ($d_0 \ge 2$),
-  \begin{equation}
-    \frac{2}{d_0 + 1} \le \lim_{d\to\infty} v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC}_{d_0}}^{(d)}\bigr) \le \frac{d_0 + 1}{2d_0},
-  \end{equation}
-  proving every $d_0 \ge 4$ SIC strictly breaks $\frac{2}{3}$ ($\le \frac{5}{8}$). Specifically, $\lim_{d\to\infty} v^*(\mathbf{E}_{\mathrm{fSIC4}}^{(d)}) = 0.5645965799\ldots$ (exact irreducible degree-$8$ minimal polynomial over $\mathbb{Q}$). Even in $d_0 = 3$, the non-collinear Fano-$7$ complex ETF ($c = 2/9$) breaks $\frac{2}{3}$ with $\lim_{d\to\infty} v^*(\mathbf{E}_{\mathrm{fFano7}}^{(d)}) = \frac{10-\sqrt{21}}{9} = 0.60193603\ldots < \frac{2}{3}$ (certified finite-$d$ bound $v^*(\mathbf{E}_{\mathrm{fFano7}}^{(120)}) \le 0.666549 < \frac{2}{3}$), contrasted with the 3D icosahedron real ETF ($\frac{5-\sqrt{5}}{4} = 0.690983 > \frac{2}{3}$) (\texttt{proofs/prove\_fsic3\_alld\_and\_collinearity.py}).
+  undergoing a second-order ($C^1$) phase transition at
+  \begin{align}
+    d_3^* &= \frac{6\cos(\pi/9) + 5}{2\cos(\pi/9) - 1} = 3 + \frac{4\cos(\pi/9)}{\sin^2(2\pi/9)} \nonumber\\
+          &= 12.097264340826\ldots,
+    \label{eq:d3_star}
+  \end{align}
+  with minimal polynomial $3x^3 - 27x^2 - 111x - 17 = 0$, where $v^*(d_3^*) = 0.732903832\ldots$ and the optimal Cobucci angle freezes at $\phi^* = \frac{\pi}{2}$ with $\ket{\theta^*,\frac{\pi}{2}} = \frac{-\sin(\pi/9)\ket{0} + i(\ket{1}-\ket{2})}{\sqrt{2+\sin^2(\pi/9)}}$. In particular, Cobucci Eq.~(65) is strictly suboptimal for all $13 \le d \le 23$.
+  \item \emph{Universal finite-$d$ sandwich for all 3D $\mathrm{WH}_3$-SICs:} Every qutrit $\mathrm{WH}_3$-SIC equals up to $\mathrm{PC}(3)\rtimes\langle K\rangle$ a member of the $1$-parameter family $\ket{\psi(\theta)} = \frac{1}{\sqrt{2}}(0,1,-e^{i\theta})^T$ ($\theta \in [0,\pi/6]$)~\cite{Zhu2010}, and obeys for all $d \ge 4$:
+  \begin{align}
+    \frac{2(d - 3)}{3(d - 2)} &\le v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC3}(\theta)}^{(d)}\bigr) \le \frac{2d + 9}{3(d + 3)}, \nonumber\\
+    \lim_{d\to\infty} v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC3}(\theta)}^{(d)}\bigr) &= \frac{2}{3}.
+    \label{eq:wh3_sic_sandwich}
+  \end{align}
+  \item \emph{High-Dimensional Collinearity Barrier and Breaking $\frac{2}{3}$:} Let $\mathbf{E}^{(0)} = \{\frac{d_0}{n}\proj{\psi_a}\}_{a=0}^{n-1}$ be any group-covariant equal-trace rank-$1$ POVM on $\mathbb{C}^{d_0}$, and for $\emptyset \ne S \subseteq \{0,\ldots,n-1\}$ let $f(S) := \min\{\Tr(Z) : Z \succeq 0,\; \bra{\psi_a}Z\ket{\psi_a} \ge 1\;\forall a\in S\}$ and $f_{\max}(s) := \max_{|S|=s} f(S)$ ($f_{\max}(0):=0$). Then
+  \begin{align}
+    \lim_{d\to\infty} v^*\!\bigl(\mathbf{E}_f^{(d)}\bigr) &= \frac{1}{d_0}\max\Bigl\{\sum_{s=0}^n q_s f_{\max}(s) : \nonumber\\
+    &\qquad q_s \ge 0,\; \sum_{s=0}^n q_s = 1,\; \sum_{s=0}^n s q_s = d_0\Bigr\}.
+    \label{eq:v_inf_lp}
+  \end{align}
+  If $\mathbf{E}^{(0)}$ is an equiangular tight frame (ETF) with $|\braket{\psi_a}{\psi_b}|^2 = c = \frac{n-d_0}{d_0(n-1)}$ ($a\ne b$), then for every $\mu > \max(2d_0-1, \frac{2}{c}-1)$ and every finite $d > d_0$,
+  \begin{align}
+    v^*\!\bigl(\mathbf{E}_{\mathrm{fETF}}^{(d)}\bigr) &\le \frac{\frac{F_\mu(d_0)}{d_0} + \frac{\mu(d_0-1)-1}{d}}{1 + \frac{\mu(d_0-1)-1}{d}}, \nonumber\\
+    F_\mu(s) &:= \frac{(1+\mu)s}{\bigl[(1+\mu)c - 2\bigr]s + (1+\mu)(1-c)},
+    \label{eq:finite_d_etf}
+  \end{align}
+  and $\lim_{d\to\infty}v^*(\mathbf{E}_{\mathrm{fETF}}^{(d)}) \le \frac{1}{1+(d_0-1)c}$, with equality if and only if $\mathbf{E}^{(0)}$ contains a $d_0$-element sub-ETF spanning a subspace of integer dimension $k = \frac{d_0}{1+(d_0-1)c} \in \mathbb{Z}_{>0}$. Consequently:
+  \begin{enumerate}
+    \item[(a)] Every $d_0$-dimensional SIC-POVM ($c = \frac{1}{d_0+1}$, $d_0 \ge 2$) satisfies
+    \begin{equation}
+      \frac{2}{d_0 + 1} \le \lim_{d\to\infty} v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC}_{d_0}}^{(d)}\bigr) \le \frac{d_0 + 1}{2d_0},
+      \label{eq:d0_sic_sandwich}
+    \end{equation}
+    so every $d_0 \ge 4$ SIC strictly breaks $\frac{2}{3}$ ($\le \frac{5}{8} = 0.625$). For Zauner's ququart SIC $\mathbf{E}_{\mathrm{fSIC4}}^{(d)}$ (\texttt{4a}~\cite{ScottGrassl2010}), $\lim_{d\to\infty} v^*(\mathbf{E}_{\mathrm{fSIC4}}^{(d)}) = 0.564596579868661\ldots < \frac{5}{8}$ with exact irreducible degree-$8$ minimal polynomial
+    \begin{align}
+      &937984\,v^8 - 9052160\,v^7 + 68177920\,v^6 - 329523200\,v^5 \nonumber\\
+      &+ 869060800\,v^4 - 1256048000\,v^3 + 992434000\,v^2 \nonumber\\
+      &- 401270000\,v + 64800625 = 0,
+      \label{eq:minpoly_fsic4}
+    \end{align}
+    and Eq.~\eqref{eq:finite_d_etf} at $\mu = 156$ already proves $v^*(\mathbf{E}_{\mathrm{fSIC4}}^{(d)}) \le 0.66666656 < \frac{2}{3}$ for all $d \ge 7375$.
+    \item[(b)] Even in $d_0 = 3$, the non-collinear $(7,3,1)$ Fano harmonic complex ETF $\ket{\psi_k} = \frac{1}{\sqrt{3}}(\zeta_7^k, \zeta_7^{2k}, \zeta_7^{4k})^T$ ($\zeta_7 = e^{2\pi i/7}$, $c = 2/9$) breaks $\frac{2}{3}$:
+    \begin{equation}
+      \lim_{d\to\infty} v^*\!\bigl(\mathbf{E}_{\mathrm{fFano7}}^{(d)}\bigr) = \frac{10 - \sqrt{21}}{9} = 0.601936033894\ldots < \frac{2}{3},
+      \label{eq:fano7_limit}
+    \end{equation}
+    with certified finite-$d$ bounds $v^*(\mathbf{E}_{\mathrm{fFano7}}^{(120)}) \le 0.66654932 < \frac{2}{3}$ and $v^*(\mathbf{E}_{\mathrm{fFano7}}^{(200)}) \le 0.64693709 < \frac{2}{3}$, whereas the non-collinear $3$D icosahedron real ETF ($n=6, c=1/5$) satisfies $\lim_{d\to\infty} v^*(\mathbf{E}_{\mathrm{fIco3}}^{(d)}) = \frac{5-\sqrt{5}}{4} = 0.69098301\ldots > \frac{2}{3}$.
+  \end{enumerate}
 \end{enumerate}
 \end{theorem}
 
-\section{Unrestricted $d = 3$ Universal Bounds and Complete $n = 3, 4$ Resolution (Theorem~\ref{thm:d3_unres})}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_collinearity_barrier.pdf}
+  \caption{High-Dimensional Collinearity Barrier and breaking of the $2/3$ threshold (Theorem~\ref{thm:fsic3_collinearity}).
+  (a)~Universal asymptotic sandwich $\frac{2}{d_0+1} \le v_\infty(\mathbf{E}_{\mathrm{fSIC}_{d_0}}) \le \frac{d_0+1}{2d_0}$ across seed SIC dimensions $d_0 \ge 2$: $d_0=2$ saturates the lower bound ($2/3$), $d_0=3$ saturates the upper bound ($2/3$) via collinear trines ($k=2 \in \mathbb{Z}$), and every $d_0 \ge 4$ SIC strictly breaks $2/3$ ($\le 5/8 = 0.625$), exemplified by Zauner's $\mathbf{E}_{\mathrm{fSIC4}}$ at $v_\infty = 0.564597$ (star).
+  (b)~Normalized subset capacity $f_{\max}(s)/3$ in $d_0=3$: while the $3$D icosahedron ($c=1/5$, purple squares) exceeds $2/3$ via obtuse triples ($0.6910$) and the Hesse SIC ($c=1/4$, blue triangles) hits $2/3$ on collinear triples, complex Bargmann phases of the non-collinear $(7,3,1)$ Fano-$7$ ETF ($c=2/9$, red circles) suppress $s=3$ and yield $v_\infty = \frac{10-\sqrt{21}}{9} \approx 0.6019 < \frac{2}{3}$ along the supporting dual line $L_{\mathrm{Fano}}(s)/3$ (diamond), certified below $2/3$ already at $d=120$.}
+  \label{fig:collinearity_barrier}
+\end{figure*}
 
-\begin{theorem}[Universal unrestricted bounds and exact $d=3$ $n=3, 4$ global resolution]
+\begin{proof}
+Full orbit tables and symbolic radical derivations for $\mathbf{E}_{\mathrm{fSIC4}}^{(d)}$, Fano-$7$, and Icosahedron are given in Appendix~\ref{app:collinearity}. Here we prove the core universal lemmas and phase transition.
+
+\textbf{1.~Symmetry reduction and Universal $3$-Vector / $5$-Vector SIC Lemmas.}
+Under $\mathrm{Aut}(\mathrm{Hesse}) = \mathrm{PC}(3)\rtimes\langle K\rangle$ (order $432$) and $U(d-3)$, any dual witness reduces to $W_a = \beta\,\I_d + \bigl[(\gamma-1)\I_3 + 3\proj{\psi_a}\bigr]\oplus 0_{d-3}$ ($a=0,\ldots,8$) and $W_9 = 0_d$ ($\beta \le 0, \gamma < 1$), splitting all $2^9 - 1 = 511$ nonempty subsets $S \subseteq \{0,\ldots,8\}$ into $13$ orbits indexed by $(s, \ell) = (|S|, \#\text{collinear lines in }S)$ (Table~\ref{tab:hesse_orbits} in Appendix~\ref{app:collinearity}). Define $\widetilde{M}(S;\gamma) := \min\{\Tr(Z) : Z \succeq 0,\; Z \succeq (\gamma-1)\I_3 + 3\proj{\psi_a}\;\forall a\in S\}$.
+
+\emph{Universal $3$-Vector SIC Lemma:} Let $\{\ket{\psi_1},\ket{\psi_2},\ket{\psi_3}\} \subset \mathbb{C}^3$ be \emph{any} three unit vectors with $|\braket{\psi_a}{\psi_b}|^2 = \frac{1}{4}$ ($a\ne b$), and let $\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge 0$ be the eigenvalues of their $3\times 3$ Gram matrix $G$ ($\lambda_1+\lambda_2+\lambda_3 = \Tr(G) = 3$ and $\lambda_1^2+\lambda_2^2+\lambda_3^2 = \Tr(G^2) = 3 + 6\cdot\frac{1}{4} = \frac{9}{2}$). Then $2(\lambda_1\lambda_2 + \lambda_3(3-\lambda_3)) = 9 - \frac{9}{2} = \frac{9}{2}$, whence
+\begin{equation}
+  4\lambda_1\lambda_2 = 9 - 12\lambda_3 + 4\lambda_3^2 \equiv (3 - 2\lambda_3)^2.
+  \label{eq:gram3_magic}
+\end{equation}
+Since $\det G = 1 - \frac{3}{4} + \frac{1}{4}\cos\Phi_{\mathrm{Barg}} = \frac{1 + \cos\Phi_{\mathrm{Barg}}}{4} \in [0,\frac{1}{2}]$, the smallest eigenvalue satisfies $\lambda_3 \in [0,\frac{1}{2}]$ (attaining $\frac{1}{2}$ at $\cos\Phi_{\mathrm{Barg}} = +1$, where $\mathrm{spec}(G) = \{2,\frac{1}{2},\frac{1}{2}\}$), so $3 - 2\lambda_3 \ge 2 > 0$, $\sqrt{\lambda_1\lambda_2} = \frac{3-2\lambda_3}{2}$, and $(\sqrt{\lambda_1} + \sqrt{\lambda_2})^2 = (3-\lambda_3) + (3-2\lambda_3) = 6 - 3\lambda_3$. In the eigenbasis of $M_S = \sum_{a=1}^3 \proj{\psi_a}$, setting $z_3 = 0$ and $z_k + (1-\gamma) = \frac{(1-\gamma)(6-3\lambda_3)\sqrt{\lambda_k}}{(1-\gamma-\lambda_3)(\sqrt{\lambda_1}+\sqrt{\lambda_2})}$ ($k=1,2$) satisfies the rank-$1$ Schur-complement condition $\sum_{k=1}^3 \frac{\lambda_k/3}{z_k + 1 - \gamma} = \frac{1}{3}$ identically whenever $1-\gamma \ge \lambda_3 + \sqrt{\lambda_3(6-3\lambda_3)}$, giving
+\begin{equation}
+  \widetilde{M}(S;\gamma) = \frac{(6 - 3\lambda_3)(1 - \gamma)}{1 - \gamma - \lambda_3} - 2(1 - \gamma).
+  \label{eq:M30_general}
+\end{equation}
+Remarkably, substituting $\gamma = -1$ into Eq.~\eqref{eq:M30_general} cancels $\lambda_3$ identically: $\widetilde{M}(S;-1) = \frac{2(6-3\lambda_3)}{2-\lambda_3} - 4 \equiv 2$, \textbf{completely independent of the Bargmann phase} (covering both collinear $\lambda_3 = 0$ and all non-collinear triples simultaneously).
+
+\emph{Universal $5$-Vector SIC Lemma:} Let $S \subset \mathbb{C}^3$ be \emph{any} $5$ unit vectors with $|\braket{\psi_a}{\psi_b}|^2 = \frac{1}{4}$ ($a\ne b$). At $\gamma = -1$, set $Z_S := \frac{11}{20}\sum_{b\in S}\proj{\psi_b} \succeq 0$, so $\Tr(Z_S) = \frac{11}{4}$. Fix $a \in S$ and decompose $\mathbb{C}^3 = \mathbb{C}\ket{\psi_a} \oplus \ket{\psi_a}^\perp$. In this block basis, $R_a := \sum_{b\in S\setminus\{a\}}\proj{\psi_b} = \begin{pmatrix} 1 & \frac{\sqrt{3}}{4}u^\dagger \\ \frac{\sqrt{3}}{4}u & \frac{3}{4}W \end{pmatrix}$ where $\Tr(W) = 4$ (eigenvalues $2 \pm \delta$, $\delta \ge 0$) and $\Tr(R_a^2) = 4 + 12\cdot\frac{1}{4} = 7 = 1 + \frac{3}{8}\|u\|_2^2 + \frac{9}{16}(8 + 2\delta^2)$, forcing $\|u\|_2^2 = 4 - 3\delta^2$. With $c = \frac{11}{20}$, the top-left entry of $Z_S + 2\I_3 - 3\proj{\psi_a} = c(\proj{\psi_a} + R_a) + 2\I_3 - 3\proj{\psi_a}$ is $2c + 2 - 3 = \frac{1}{10} > 0$, and its Schur complement on $\ket{\psi_a}^\perp$ is minorized by the scalar
+\begin{align}
+  &2 + \frac{3c}{4}(2 - \delta) - \frac{3c^2}{16(2c - 1)}(4 - 3\delta^2) \nonumber\\
+  &\quad = \frac{1089\delta^2 - 264\delta + 356}{640} = \frac{(33\delta - 4)^2 + 340}{640} > 0
+  \label{eq:sos_5vec}
+\end{align}
+for all $\delta \in \mathbb{R}$. Hence $Z_S \succeq 3\proj{\psi_a} - 2\I_3$, proving $\widetilde{M}(S;-1) \le \frac{11}{4}$ universally. For $|S| \ge 6$, $Z_S = \I_3$ trivially satisfies $\I_3 \succeq 3\proj{\psi_a} - 2\I_3$ with $\Tr(\I_3) = 3$.
+
+\textbf{2.~Regime~I ($4 \le d \le 12$), $C^1$ transition at $d_3^*$, and Regime~II ($d \ge 13$).}
+For a non-collinear Hesse triple $(3,0)$, $\lambda_3 = 1 - \cos\frac{2\pi}{9} = 2 - 2C^2$. Minimizing the dual upper bound $v(\gamma) = \frac{\widetilde{M}((3,0);\gamma) - 9\gamma/d}{3\gamma + 6 - 9\gamma/d}$ via $\frac{\partial v}{\partial\gamma} = 0$ and eliminating $\gamma$ by Sylvester resultant reproduces Eq.~\eqref{eq:ABD_quadratic} identically. For each integer $d \in \{4,\ldots,12\}$, $50$-digit \texttt{mpmath.iv} certifies an exact rational $\beta(d) < 0$ and rationalized $3\times 3$ Sylvester-positive matrices $Z_{(s,\ell)}$ across all $12$ other Hesse orbits with minimum slack $\ge 0.002268 > 0$, matched on the primal side by $144(d-3)$ rank-$1$ Cobucci PVMs (and classical flag relabeling $s_{\mathrm{rel}}(d,v) = \frac{(d-3)(1-v)}{d-3+3v}$ for the $(d-3)$-flag version).
+
+The stationarity condition $\frac{\partial v}{\partial\gamma}\big|_{\gamma=-1} = 0$ holds if and only if $d = d_3^* = \frac{6C+5}{2C-1}$ [Eq.~\eqref{eq:d3_star}], where substituting $v = \frac{2d+9}{3(d+3)}$ into Eq.~\eqref{eq:ABD_quadratic} yields the exact double-root factorization $A(2d+9)^2 + B(2d+9)(3d+9) + D(3d+9)^2 \equiv \kappa\,d^2(d - d_3^*)^2 \pmod{8C^3-6C-1}$, proving $C^1$ tangency. For \emph{all} $d \ge 13$, fixing $(\gamma,\beta) = (-1, -\frac{3}{8})$ sets $C_{\mathrm{dual}} = 2 + 3\beta = \frac{7}{8}$: $|S|=0,1,2$ ($\frac{3\sqrt{3}}{2}-1-\frac{6}{8} < \frac{7}{8}$), $|S|=3$ (exact $\frac{7}{8}$), $|S|=5$ ($\frac{11}{4}-\frac{15}{8} = \frac{7}{8}$), and $|S|\ge 6$ ($3 - \frac{3s}{8} \le \frac{6}{8} < \frac{7}{8}$) are proved algebraically above, while the two $s=4$ Hesse orbits $(4,0)$ and $(4,1)$ are certified in $50$-digit \texttt{mpmath.iv} with $\Tr(Z) < \frac{19}{8}$. Eq.~\eqref{eq:dual_master} gives $v^*(\mathbf{E}_{\mathrm{fSIC3}}^{(d)}) \le \frac{2d+9}{3(d+3)}$. On the primal side, each of the $12$ collinear Hesse trines $T$ satisfies $\frac{2}{3}\sum_{a\in T}\proj{\psi_a} = \Pi_T$ (rank-$2$ projector), which dilates with a \emph{single} flag state via the exact $4\times 4$ unitary $U_{\mathrm{trine}} = \bigl[\sqrt{2/3}\,\ket{\psi_{a_1}}\oplus\frac{1}{\sqrt{3}},\; \sqrt{2/3}\,\ket{\psi_{a_2}}\oplus\frac{1}{\sqrt{3}},\; \sqrt{2/3}\,\ket{\psi_{a_3}}\oplus\frac{1}{\sqrt{3}},\; \ket{e_\perp}\oplus 0\bigr]$. Mixing the frozen-$d_3^*$ Cobucci $1$-flag PVMs (weight $q_{(3,0)} = \frac{d_3^*+3}{d+3}$) with the $12$ collinear-trine $1$-flag Naimark PVMs (weight $q_{(3,1)} = \frac{d-d_3^*}{d+3} > 0$) matches $\Phi_{\frac{2d+9}{3(d+3)}}(\mathbf{E}_{\mathrm{fSIC3}}^{(d)})$ identically for all $d \ge 13$.
+
+For general $\ket{\psi(\theta)}$ ($\theta \in [0,\pi/6]$), $T_j = \{3j,3j+1,3j+2\}$ ($j=0,1,2$) remain three disjoint collinear trines ($\frac{2}{3}\sum_{a\in T_j}\proj{\psi_a(\theta)} = \I_3 - \proj{j}$), giving $v^* \ge \frac{2(d-3)}{3(d-2)}$ upon mixing with deterministic flag PVMs, while $1{,}085$ Weyl-padded $50$-digit \texttt{mpmath.iv} certificates across all $14$ $\mathrm{WH}_3$ $4$-tuples ($\|\Delta(3P_a)\|_2 \le \frac{9}{2}h$, $\beta = -\frac{39}{100}$) prove $\Tr(Z) \le 2.3838 < \frac{239}{100}$ and hence $v^* \le \frac{2d+9}{3(d+3)}$.
+
+\textbf{3.~Proof of the Collinearity Barrier.}
+For a group-covariant $\mathbf{E}^{(0)}$ on $\mathbb{C}^{d_0}$, any $1$-flag PVM on $\mathbb{C}^d = \mathbb{C}^{d_0}\oplus\mathbb{C}^{d-d_0}$ routing $S \subseteq \{0,\ldots,n-1\}$ ($|S|=s$) to system outcomes has $\mathbb{C}^{d_0}$ blocks $M_a \succeq 0$ summing to $\preceq \I_{d_0}$ while using at most $d - d_0$ flag dimensions for $E_{\mathrm{flag}}$ (so the average active cardinality satisfies $\mathbb{E}[s] \le d_0 + O(1/d) \to d_0$). Conversely, for any $S$ achieving $f(S) = \sum_{a\in S}c_a$ with $M_S = \sum_{a\in S}c_a\proj{\psi_a} \preceq \I_{d_0}$, Naimark-dilating $\{c_a\proj{\psi_a}\}_{a\in S} \cup \{\I_{d_0} - M_S\}$ uses $\max(0, s+1-d_0)$ flag states, realizing $v_\infty$ of Eq.~\eqref{eq:v_inf_lp} as $d\to\infty$.
+
+For any ETF ($|\braket{\psi_a}{\psi_b}|^2 = c$) and any feasible $M_S = \sum_{a\in S}c_a\proj{\psi_a} \preceq \I_{d_0}$ ($c_a \ge 0$, $\sigma := \sum_{a\in S}c_a$, $|S|=s$), Cauchy--Schwarz gives $\Tr(M_S^2) = \sum_{a\in S}c_a^2 + c\sum_{a\ne b}c_a c_b = (1-c)\sum_{a\in S}c_a^2 + c\sigma^2 \ge \frac{1+(s-1)c}{s}\sigma^2$. Since the eigenvalues $0 \le \lambda_i \le 1$ of $M_S \preceq \I_{d_0}$ satisfy $\Tr(M_S^2) = \sum_{i=1}^{d_0}\lambda_i^2 \le \sum_{i=1}^{d_0}\lambda_i = \sigma$, comparing $\frac{1+(s-1)c}{s}\sigma^2 \le \sigma$ yields
+\begin{equation}
+  f(S) \le h_{\mathrm{ETF}}(s) := \frac{s}{1 + (s - 1)c},
+  \label{eq:welch_fS}
+\end{equation}
+which is strictly concave in $s$ ($h_{\mathrm{ETF}}''(s) < 0$), so by Jensen's inequality in Eq.~\eqref{eq:v_inf_lp}, $v_\infty(\mathbf{E}_{\mathrm{ETF}}) \le \frac{h_{\mathrm{ETF}}(d_0)}{d_0} = \frac{1}{1+(d_0-1)c}$. Equality at $s = d_0$ requires both equal weights $c_a$ ($\forall a\in S$) and $\lambda_i \in \{0,1\}$ ($\forall i$), i.e., $M_S$ must be an orthogonal projector of integer rank $k = \Tr(M_S) = \frac{d_0}{1+(d_0-1)c} \in \mathbb{Z}_{>0}$. For finite $d > d_0$, using $W_a = \beta\I_d + \bigl(-\mu\I_{d_0} + (1+\mu)\proj{\psi_a}\bigr)\oplus 0_{d-d_0}$ and splitting each PVM block $\tilde{P}_a \preceq \I_{d_0}$ along $\ket{\psi_a}$ and $\ket{\psi_a}^\perp$ bounds $\sum_{a\in S}\Tr\bigl((-\mu\I_{d_0}+(1+\mu)\proj{\psi_a})\tilde{P}_a\bigr) \le \max_{x\ge 0}[h_{\mathrm{ETF}}(s)(1+\sqrt{2}x)^2 - (1+\mu)x^2] = F_\mu(s)$, which is strictly concave for $(1+\mu)c > 2$ and yields Eq.~\eqref{eq:finite_d_etf} via supporting tangent line at $s = d_0$. Specializing $c = \frac{1}{d_0+1}$~\cite{Welch1974} gives $\frac{d_0+1}{2d_0}$ in Eq.~\eqref{eq:d0_sic_sandwich}, while mixing $(d_0-1)$ rank-$1$ projectors with one $d_0^2$-outcome Naimark dilation gives $\frac{2}{d_0+1}$.
+\end{proof}
+
+% =============================================================================
+\section{Unrestricted 144D Local Strict Optimality of \texorpdfstring{$\mathbf{E}_{\mathrm{fSIC3}}^{(4)}$}{E\_fSIC3\^(4)} in \texorpdfstring{$d = 4$}{d = 4} \texorpdfstring{(Theorem~\ref{thm:unres_local})}{(Theorem 5)}}
+\label{sec:unres_local_d4}
+% =============================================================================
+
+Theorem~\ref{thm:global} proved global optimality of $\mathbf{E}^* := \mathbf{E}_{\mathrm{fSIC3}}^{(4)}$ within the $4$-dimensional flagged $\mathrm{WH}_3$-covariant manifold. A far subtler question for Open Quantum Problem~N22 is whether breaking $\mathrm{WH}_3$ covariance, tilting the flag $\proj{3}$ into $\mathbb{C}^3$, unbalancing traces, or perturbing rank-$1$ effects into rank-$2,3,4$ operators could lower $v^*(\mathbf{E})$ below $v_4^*$. Note that proving $v_{\mathrm{SDP}}(\mathbf{E}) > v_4^*$ would \emph{not} suffice because $v^*(\mathbf{E}) \le v_{\mathrm{SDP}}(\mathbf{E})$. Instead, one must construct an explicit convex decomposition into \emph{actual} $d=4$ projective measurements for every unrestricted perturbation $\mathbf{E}$. Theorem~\ref{thm:unres_local} accomplishes this in the full $144$-dimensional $10$-outcome $d=4$ POVM cone.
+
+\begin{theorem}[Unrestricted 144D local strict optimality of $\mathbf{E}_{\mathrm{fSIC3}}^{(4)}$]
+\label{thm:unres_local}
+Let $\mathcal{P}_{10,4} := \{\mathbf{E} = (E_0,\ldots,E_9) \in (\Herm_4^+)^{10} : \sum_{a=0}^9 E_a = \I_4\}$ be the full $144$-dimensional cone of $10$-outcome ququart POVMs (with \emph{zero} symmetry, flagging, or rank-$1$ assumptions), and define the $U(4)$-quotient Frobenius distance
+\begin{equation}
+  \dist_{U(4)}(\mathbf{E}, \mathbf{E}^*) := \min_{U \in U(4)} \sqrt{\sum_{a=0}^9 \bigl\|U E_a U^\dagger - E_a^*\bigr\|_F^2}.
+  \label{eq:dist_U4}
+\end{equation}
+Set the exact rational certified radius $\varepsilon_0 := \frac{1}{50{,}000{,}000} = 2 \times 10^{-8}$. For every $\mathbf{E} \in \mathcal{P}_{10,4}$ satisfying $0 < \dist_{U(4)}(\mathbf{E}, \mathbf{E}^*) \le \varepsilon_0$, let $\tilde{\mathbf{E}} = U_{\min}\mathbf{E}U_{\min}^\dagger$ be a $U(4)$-aligned representative with top-eigenvector rank-$1$ decomposition $\tilde{E}_a = \proj{v_a} + R_a$ ($R_a \succeq 0$, $R_a\ket{v_a} = 0$), $40$D gauge-fixed transverse displacement $r := \|\delta v_\parallel\|_2$, and excess-rank trace $\rho := \sum_{a=0}^9 \Tr(R_a) \ge 0$. Then $\Phi_{v_4^*}(\tilde{\mathbf{E}})$ admits an explicit convex decomposition into $432$ smoothly perturbed rank-$1$ PVMs, two boundary flag-trace mixtures $M^{(0)}, M^{(2)} \in \conv(\mathrm{PVM}_4)$, and isotropic noise $S_{\mathrm{iso}}(\tilde{\mathbf{E}})_a = \frac{\Tr(\tilde{E}_a)}{4}\I_4$ with strictly positive noise weight $\lambda_{\mathrm{iso}}(\tilde{\mathbf{E}}) = N(\beta^*,\alpha^*)/(s-h) > 0$, where
+\begin{equation}
+  N(\beta^*,\alpha^*) \ge 0.048087\,\|\delta v_\parallel\|_2^2 + 0.074052\sum_{a=0}^9 \Tr(R_a) > 0,
+  \label{eq:N_master_bound}
+\end{equation}
+and $s - h \ge 0.7823299 > 0.5$. Consequently, its \emph{true} projective simulability threshold strictly satisfies
+\begin{equation}
+  v^*(\mathbf{E}) \ge \frac{v_4^*}{1 - \lambda_{\mathrm{iso}}(\tilde{\mathbf{E}})} > v_4^* = 0.782330022833\ldots
+  \label{eq:thm5_strict}
+\end{equation}
+\end{theorem}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_d4_certificates_and_blindspots.pdf}
+  \caption{Ququart ($d=4$) global/local certificates and SDP blind-spot hierarchy.
+  (a)~Two-dimensional cross section $(a_1,b_1)$ through a Hesse representative of the certified $31{,}585$-leaf partition of $B_{\mathrm{root}} \supset \mathcal{F}$ (Theorem~\ref{thm:global}), showing exterior pruned boxes (gray), \texttt{TAYLOR\_16} boxes (blue) refining adaptively toward the Hesse locus, and certified Hesse balls (amber). Inset: log--log scaling of $v^*(\mathbf{E}) - v_4^*$ under unrestricted $144$D perturbations in $\mathcal{P}_{10,4}$ (Theorem~\ref{thm:unres_local}, certified vertical line $\varepsilon_0 = 2\times 10^{-8}$), contrasting quadratic $O(\varepsilon^2)$ rigidity on the rank-$1$ manifold with linear $O(\varepsilon)$ rigidity for higher-rank perturbations ($\rho > 0$).
+  (b)~SDP blind-spot transition in $d=4$ as $k \in \{0,1,2,3,4\}$ rank-$2$ effects of $\mathbf{E}_{\mathrm{SIC2}}\otimes\I_2$ are split into rank-$1$ pairs (Theorem~\ref{thm:blindspot}): at $k=0$ ($[2,2,2,2]$), $v_{\mathrm{SDP}} = 1$ vs.\ $v^* = \sqrt{3}/2$ (gap $0.1340$); at $k=1$ ($[1,1,2,2,2]$), even Level-$2$ Moment-SDP ($v_{\mathrm{L2}} = 0.8790$, purple diamond) leaves a strict residual gap $\ge +0.0130$ above $\sqrt{3}/2$, whereas full rank-$1$ splittings ($k=4$) are gap-free.}
+  \label{fig:d4_certs_blindspots}
+\end{figure*}
+
+\begin{proof}
+The proof uses zero SDP/LP solvers and zero floating-point narrowing, executing in $50$-digit (base constants) and $25$-digit ($432$-orbit and Jacobian) \texttt{mpmath.iv} (\texttt{proofs/certify\_unrestricted\_local\_fsic3\_d4.py}; full error-budget constants are tabulated in Appendix~\ref{app:unres_local}).
+
+\textbf{Step 1: Closed-form $U^*$ and $142 / 144$ tangent surjectivity of the $432$-element orbit.}
+From the $50$-digit Krawczyk enclosure of $(\theta^*,\phi^*,v_4^*)$, Eq.~\eqref{eq:S3_completeness} implies that $I_4 - G_3$ (where $G_3$ is the $4\times 4$ Gram matrix of $[\sqrt{\lambda^*}\ket{v_1},\sqrt{\lambda^*}\ket{v_6},\sqrt{\lambda^*}\ket{v_9},\sqrt{3\epsilon^*}\ket{\alpha}]$) has exact rank $1$ with $(I_4-G_3)_{3,3} = \kappa > 0.8$, giving the closed-form fourth row $z_k^* = \overline{(I_4-G_3)_{k,3}}/\sqrt{\kappa}$ of $U^* \in U(4)$ ($0 \in (U^{*\dagger}U^* - \I_4)_{ij}$ entrywise). Because the order-$3$ stabilizer of $U^*$ requires a non-real flag phase $e^{-4\pi i/9}$, restricting to $144$ PVMs breaks $\mathrm{PC}(3)$ covariance; instead, the full $432$-element group $\mathrm{PC}(3)\times\mathbb{Z}_2$ acting via $(U_3 \oplus \sigma)U^*$ generates $432$ rank-$1$ PVMs $\{\mathbf{P}_j^*\}_{j=0}^{431} \subset \mathbb{R}^{160}$ (under the isometric Frobenius embedding $\Herm_4^{10} \cong \mathbb{R}^{160}$) satisfying $0 \in \bigl(\frac{1}{432}\sum_{j=0}^{431}\mathbf{P}_j^* - \Phi_{v_4^*}(\mathbf{E}^*)\bigr)_i$ across all $160$ coordinates.
+
+In $\mathbb{R}^{160}$, completeness $\sum_{a=0}^9 \Delta_a = 0_4$ removes $16$ coordinates, leaving the $144$-dimensional zero-sum POVM tangent space $\mathcal{A}_{10,4}$. Varying the $432$ convex weights $q_j = \frac{1}{432} + (R_q\beta)_j$ ($\beta \in \mathbb{R}^{103}$, $\sum_j (R_q)_{jk} = 0$, $\|R_q\|_2 \le 2.831407$) spans $r_q = 103$ dimensions, while smoothly rotating each unitary $U_j(\alpha) = U_j^* \exp(i\sum_{m=1}^{12}(T_j\alpha)_m H_m)$ ($\alpha \in \mathbb{R}^{39}$) spans $r_p = 39$ orthogonal tangent directions, covering \textbf{$103 + 39 = 142$ of the $144$ dimensions}. The sole two remaining directions in $\mathcal{A}_{10,4}$ are:
+(i)~the optimal supporting hyperplane normal $\Gamma^*$ (since $\langle\Gamma^*, \mathbf{P}_j^*\rangle = 0$ and $\nabla_\theta\langle\Gamma^*, \mathbf{P}_j^*\rangle = 0$ for all $j$), and
+(ii)~the flag-trace coordinate $\Delta_9 := \Tr(\tilde{E}_9 - E_9^*) = \Tr(\tilde{E}_9) - 1$ (since $\Tr(P_{j,9}^*) \equiv 1$ for every $j$).
+Interval inversion verifies nonsingularity of the $160\times 160$ coordinate map $S_{160} = [C_{\mathrm{sum}}; e_{\mathrm{tr9}}^T; g_{\Gamma^*}^T; \Pi_{142}]$ ($\|I_{160} - S_{160}^{-1}S_{160}\|_\infty \le 2.68\times 10^{-14}$).
+
+\textbf{Step 2: Exact $5$-scalar functional $\Gamma^*$, KKT positivity, and boundary mixtures $M^{(0)}, M^{(2)}$.}
+By $\mathrm{PC}(3)\times\mathbb{Z}_2$ invariance, $\Gamma^*$ is parameterized by $5$ scalars $(g_\parallel, g_\perp, g_f, g_{9,3}, g_{9,f})$ via $\Gamma_a^* = g_\parallel \proj{\psi_a} + g_\perp(P_3 - \proj{\psi_a}) + g_f\proj{3}$ ($a<9$) and $\Gamma_9^* = g_{9,3}P_3 + g_{9,f}\proj{3}$. Solving the exact $5\times 5$ linear system ($\langle\Gamma^*, \mathbf{P}_0^*\rangle = 0$, $\partial_{\theta_6}\langle\Gamma^*,\mathbf{P}_0^*\rangle = 0$, $\langle\Gamma^*, S_{\mathrm{iso}}(\mathbf{E}^*)\rangle = v_4^*$, $K_9[3,3]=0$, and $\Tr_9$-gauge $g_f = \frac{1}{10}$; inversion residual $\rho_5 \le 5.77\times 10^{-49}$) certifies $0 \in \langle\Gamma^*,\mathbf{P}_j^*\rangle$ for all $432$ PVMs, $0 \in \nabla_\theta\langle\Gamma^*,\mathbf{P}_0^*\rangle$ for all $12$ unitary generators, $\|H_{12}\|_2 \le 2.166634$ for the $12\times 12$ PVM Hessian, and strict positivity of the nonzero eigenvalues of the KKT operators $K_a := v_4^* \Gamma_a^* + \frac{1-v_4^*}{4}\Tr(\Gamma_a^*)\I_4 \succeq 0$ ($K_a\ket{v_a^*} = 0$):
+\begin{align}
+  \mathrm{spec}(K_a) &= \{0,\; \mu_1 \ge 0.1304479, \nonumber\\
+                     &\quad \mu_2 \ge 0.4145381\;(\times 2)\} \quad (a < 9), \nonumber\\
+  \mathrm{spec}(K_9) &= \{0,\; \mu_3 \ge 0.0835824\;(\times 3)\}.
+  \label{eq:KKT_eigs}
+\end{align}
+To absorb flag-trace shifts $\Delta_9 \ne 0$, two explicit unitaries $U_{r_0}$ ($\Tr(P_9)=0$) and $U_{r_2}$ ($\Tr(P_9)=2$) are enclosed into $U(4)$ via Lemma~\ref{lem:polar_encl} (polar error $\le 4.39\times 10^{-31}$) and twirled over $\mathrm{PC}(3)\times\mathbb{Z}_2$ to form $M^{(0)}, M^{(2)} \in \conv(\mathrm{PVM}_4)$ satisfying $\Tr(M_9^{(0)}) = 0$, $\Tr(M_9^{(2)}) = 2$, and $\langle\Gamma^*, M^{(b)}\rangle = g_b > 0$, yielding strict excess-rank margins:
+\begin{align}
+  \mu_1 - g_0 &\ge 0.1138807 > 0, \qquad \mu_3 - g_2 \ge 0.0741232 > 0, \nonumber\\
+  c_{\mathrm{rank}} &:= \min(\mu_1 - g_0,\; \mu_3 - g_2) \ge 0.0741232 > 0.
+  \label{eq:c_rank_margins}
+\end{align}
+
+\textbf{Step 3: Exact $U(4)$ gauge fixing and $54$D/$40$D curvature-adjusted Hessian $Q_{\mathrm{net}} \succ 0$.}
+By compactness of $U(4)$, let $U_{\min} \in U(4)$ attain Eq.~\eqref{eq:dist_U4}, and set $\tilde{\mathbf{E}} = U_{\min}\mathbf{E}U_{\min}^\dagger$. Differentiating $\sum_a \|e^{itH}\tilde{E}_a e^{-itH} - E_a^*\|_F^2$ at $t=0$ gives the \textbf{exact first-order orthogonality} $\sum_{a=0}^9 \langle \tilde{E}_a - E_a^*, i[H, E_a^*]\rangle_F = 0$ for all $H \in \Herm_4$ (with zero truncation error). Writing $\tilde{E}_a = \proj{v_a} + R_a$ with $\ket{v_a} = \ket{v_a^*} + \ket{\delta v_a}$ ($\operatorname{Im}\braket{v_a^*}{\delta v_a} = 0$), the $40\times 80$ constraint matrix $A_{40} = [C_{\mathrm{phase}}; C_{\mathrm{comp}}; G_{\mathrm{gauge}}]$ has $\sigma_{\min}(A_{40}) \ge 0.577350$ ($C_\perp \le 2.44949$), projecting $\delta v = \delta v_\parallel + \delta v_\perp$ onto the exact $40$D gauge-fixed slice $W_{40} = \ker(A_{40})$ with $\|\delta v_\perp\|_2 \le C_\perp(\|\delta v\|_2^2 + \rho)$.
+
+Crucially, on $W_{40} \subset \ker(C_{\mathrm{comp}})$, linearized completeness $(\sum_{a=0}^9 (\ketbra{\delta v_a}{v_a^*} + \ketbra{v_a^*}{\delta v_a}))_{k,3} = 0$ ($k<3$) implies $\delta v_{9,k} = -\sum_{a=0}^8 \overline{v_{a,k}^*}\,\delta v_{a,3}$. Since the Hesse SIC vectors satisfy the exact Parseval frame identity $\sum_{a=0}^8 \ketbra{v_a^*}{v_a^*} = \frac{1}{3}\sum_{a=0}^8 P_{\mathrm{Hesse},a} = P_3$, Bessel's inequality gives $\sum_{k=0}^2 |\delta v_{9,k}|^2 \le \sum_{a=0}^8 |\delta v_{a,3}|^2$, proving algebraically that $Q_{\delta_9}(\delta v_\parallel) := \sum_{a=0}^8|\delta v_{a,3}|^2 - \sum_{k=0}^2|\delta v_{9,k}|^2 \ge 0$ on $W_{40}$. Therefore, for both signs of $\Delta_9$, the net quadratic form bounding $N(\beta^*,\alpha^*)$ is minorized by $Q_{\mathrm{net}} := Q_{\mathrm{POVM}} - Q_{\mathrm{PVM}} - g_0 Q_{\delta_9}$ (since $g_0 > g_2$), whose $54$D rank-$1$ spectrum consists of $14$ exact $U(4)$ gauge zeros ($\dim U(4)/\mathrm{Stab}(\mathbf{E}^*) = 16 - 2 = 14$) and $40$ strictly positive eigenvalues $\{0.1020224\;(\times 8),\; 0.1138808\;(\times 12),\; 0.4145382\;(\times 20)\}$. Congruence certification on $W_{40}$ proves $c_{\mathrm{trans}} := \lambda_{\min}(Q_{\mathrm{net},40}) \ge 0.1020224066 > 0$.
+
+\textbf{Step 4: Banach contraction with zero error floor as $\varepsilon \to 0^+$.}
+To match $\Phi_{v_4^*}(\tilde{\mathbf{E}}) = (1 - \lambda_{\mathrm{iso}})\bigl[(1 - |\Delta_9|)\Phi_{\mathrm{PVM}}(\beta,\alpha) + |\Delta_9|M^{(\pm)}\bigr] + \lambda_{\mathrm{iso}} S_{\mathrm{iso}}(\tilde{\mathbf{E}})$, enforcing the $\Gamma^*$ and $\Tr_9$ coordinates fixes $\lambda_{\mathrm{iso}}(z) = N(z)/(s - h)$ explicitly, reducing the remaining $142$ coordinates $\Pi_{142}$ to the fixed-point equation $T(z) = z + J_{\mathrm{exact}}^{-1}\bigl(W(z) - \Pi_{142}(\Phi_{\mathrm{PVM}}(z) - \phi^*)\bigr) = z$ for $z = (\beta,\alpha) \in \mathbb{R}^{142}$. Pure \texttt{mpmath.iv} certifies $\|I_{142} - J_0^{-1}J_{\mathrm{exact}}\|_F \le 2.85\times 10^{-15}$, $\|J_{\mathrm{exact}}^{-1}\|_2 \le 2.93712$, and $\|[J_{\mathrm{exact}}^{-1}]_\alpha\|_2 \le 1.0$. Because $(1 - |\Delta_9|)$ cancels identically in $DW(z) = -\frac{1}{s-h}\Pi_{142}(y - S_{\mathrm{iso}})\nabla g(z)^T$ and Lie-exponential Taylor bounds contain zero constant error floor, at $\varepsilon_0 = 2\times 10^{-8}$ the ball $B(z_0, r_B)$ of radius $r_B = C_{B,\delta^2}\delta^2 + C_{B,\rho}\rho$ satisfies strict contraction $\kappa_T \le 0.0800821 < \frac{1}{2}$, uniform weight positivity $q_j \ge 0.00231405 > 0$ ($\forall j$), $\lambda_{\mathrm{iso}} \le 6.23\times 10^{-8} < 1 - v_4^*$, and Eq.~\eqref{eq:N_master_bound} ($c_{\mathrm{trans}} - E_r \ge 0.048087 > 0$ and $c_{\mathrm{rank,eff}} - E_\rho \ge 0.074052 > 0$). By Banach's fixed-point theorem, a unique valid PVM decomposition exists, and since $(\tilde{\mathbf{E}} \not\sim_{U(4)} \mathbf{E}^*) \implies r^2 + \rho > 0 \implies \lambda_{\mathrm{iso}} > 0$, rearranging $\Phi_{v_4^*}(\tilde{\mathbf{E}}) - \lambda_{\mathrm{iso}} S_{\mathrm{iso}}(\tilde{\mathbf{E}}) = (1 - \lambda_{\mathrm{iso}})\Phi_{v'}(\tilde{\mathbf{E}}) \in \mathcal{P}_4$ yields $v^*(\mathbf{E}) \ge v' = \frac{v_4^*}{1-\lambda_{\mathrm{iso}}} > v_4^*$.
+\end{proof}
+
+\subsection{Systematic \texorpdfstring{$d=4$}{d=4} Rank-\texorpdfstring{$1$}{1} Blind-Spot Screening and Global Exploration}
+\label{subsec:d4_numerics}
+
+Table~\ref{tab:d4_blindspots} summarizes both our proven $d \ge 4$ SDP blind-spot theorems and our systematic numerical investigation of $271$ $d=4$ rank-$1$ POVMs ($n=5,\ldots,16$, $71$ structural frames and $200$ random complex/real/skewed instances; \texttt{src/track\_a\_d4\_blindspot\_search.py}). While interior-point solvers frequently return non-projective analytic centers (\texttt{err\_P} $\sim 0.1\text{--}0.38$) when multiple optimal PVMs share the same rank profile, symmetry-reduced $\mathcal{P}_4$ column generation and aggregated Level-$2$ Moment-SDPs confirmed $|v_{\mathrm{SDP}} - v^*| < 4\times 10^{-7}$ across all tested rank-$1$ cases: \textbf{every confirmed blind spot of Eq.~\eqref{eq:cobucci_sdp} in $d=4$ involves at least one effect of rank $\ge 2$}. Likewise, global multi-start searches across overlapping $3$D Hesse subspaces, $4$D MUB subsets, finite-subgroup covariant POVMs ($A_4, Q_8, D_6, S_5, \mathrm{WH}_4$, $2$-qubit Pauli), flag-split $\mathbf{E}_{\mathrm{fSIC3}}$, and Direct-$\mathcal{P}_4$ Frank--Wolfe seesaw (bypassing Eq.~\eqref{eq:cobucci_sdp} completely) found zero counterexamples below $v_4^* = 0.78233002$, converging exclusively to $\mathbf{E}_{\mathrm{fSIC3}}^{(4)}$ ($0.78233002$) or $\mathbf{E}_{\mathrm{SIC2}}\oplus\mathbf{E}_{\mathrm{SIC2}}$ ($0.78558331$).
+
+\begingroup\squeezetable
+\begin{table*}[t]
+\caption{Comparison of Cobucci Eq.~\eqref{eq:cobucci_sdp} ($v_{\mathrm{SDP}}$), Level-$2$ Moment-SDP ($v_{\mathrm{L2}}$), and true/certified critical visibility $v^*$ across infinite blind-spot families (Theorem~\ref{thm:blindspot}) and representative $d=4$ POVMs. Rigorously proven gaps and exact decompositions are distinguished from numerical upper/lower checks.}
+\label{tab:d4_blindspots}
+\begin{ruledtabular}
+\begin{tabular}{lcccccl}
+POVM Family & Dim.\ $d$ & $n$ / Ranks & $v_{\mathrm{SDP}}$ & $v_{\mathrm{L2}}$ & True / Cert.\ $v^*$ & Gap $v_{\mathrm{SDP}} - v^*$ \& Status \\
+\colrule
+$\mathbf{E}_{\mathrm{SIC2}} \otimes \I_{2r}$ ($r \ge 1$) & $4r$ & $4$ / $[2r]^4$ & $1$ & $\frac{\sqrt{3}}{2}$ ($r=1$) & $\frac{\sqrt{3}}{2} = 0.866025$ & $+0.133975$ (\textbf{Proven exact}, Thm.~\ref{thm:blindspot}) \\
+$\mathbf{E}_{\mathrm{Trine2}} \otimes \I_{3r}$ ($r \ge 1$) & $6r$ & $3$ / $[2r]^3$ & $1$ & --- & $\frac{\sqrt{3}}{2} = 0.866025$ & $+0.133975$ (\textbf{Proven exact}, $3$ outcomes) \\
+$\mathbf{E}_{\mathrm{SIC2}} \otimes \I_3$ & $6$ & $4$ / $[3]^4$ & $0.973842$ & --- & $\in [0.849516, \frac{\sqrt{3}}{2}]$ & $\ge +0.107817$ (\textbf{Proven}, Thm.~\ref{thm:blindspot}) \\
+$\mathbf{E}_{\mathrm{split1}}$ (1-split $\mathbf{E}_{\mathrm{SIC2}}\otimes\I_2$) & $4$ & $5$ / $[1,1,2,2,2]$ & $0.888798$ & $0.878982$ & $\le \frac{\sqrt{3}}{2} = 0.866025$ & $\ge +0.022773$ (\textbf{Proven}; L2 gap $\ge +0.012957$) \\
+Flagged Hesse SIC $\mathbf{E}_{\mathrm{fSIC3}}^{(4)}$ & $4$ & $10$ / $[1^{10}]$ & $0.782330$ & $0.782330$ & $v_4^* = 0.782330$ & $0$ (\textbf{Proven exact}, $432$-PVM orbit) \\
+Direct sum $\mathbf{E}_{\mathrm{SIC2}} \oplus \mathbf{E}_{\mathrm{SIC2}}$ & $4$ & $8$ / $[1^8]$ & $0.785583$ & $0.785583$ & $0.785583$ & $0$ (\textbf{Proven exact}, $72$-PVM skew-Had.) \\
+Flagged Norrell SIC & $4$ & $10$ / $[1^{10}]$ & $0.793007$ & --- & $0.793007$ & $< 4\times 10^{-7}$ (Sym.\ $\mathcal{P}_4$ oracle) \\
+Ququart SIC $\mathbf{E}_{\mathrm{SIC4}}$ (Zauner \texttt{4a}) & $4$ & $16$ / $[1^{16}]$ & $0.825493$ & --- & $0.825493$ & $0$ (Direct projective Eq.~\eqref{eq:cobucci_sdp} primal) \\
+$\mathrm{Trine}_2 \oplus \mathrm{Trine}_2$ & $4$ & $6$ / $[1^6]$ & $0.831918$ & $0.831918$ & $0.831918$ & $< 4\times 10^{-7}$ (Level-2 + sym.\ $\mathcal{P}_4$) \\
+Paley Complex $\mathrm{ETF}(4,8)$ & $4$ & $8$ / $[1^8]$ & $0.837286$ & --- & $0.837286$ & $0$ (Direct projective Eq.~\eqref{eq:cobucci_sdp} primal) \\
+Regular $4$-Simplex ETF & $4$ & $5$ / $[1^5]$ & $0.904508$ & $0.904508$ & $0.904508$ & $0$ (Direct projective Eq.~\eqref{eq:cobucci_sdp} primal) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\endgroup
+
+% =============================================================================
+\section{Universal Unrestricted Bounds for All \texorpdfstring{$d \ge 2$}{d >= 2} and Exact \texorpdfstring{$n = 3, 4$}{n = 3, 4} Resolution in \texorpdfstring{$d = 3$}{d = 3} \texorpdfstring{(Theorem~\ref{thm:d3_unres})}{(Theorem 6)}}
+\label{sec:d3_unres}
+% =============================================================================
+
+Finally, we address completely unrestricted POVMs (arbitrary outcome count $n$, arbitrary ranks, zero symmetry) across all dimensions $d \ge 2$ and in qutrit dimension $d = 3$ (Fig.~\ref{fig:universal_and_d3} and Table~\ref{tab:d3_ladder}). Recall that by refining every effect $E_a$ into its rank-$1$ spectral components and merging outcomes classically, $v_d = \inf_{\mathbf{E}} v^*(\mathbf{E})$ equals the infimum over rank-$1$ POVMs $\mathbf{E} = \{t_a P_a\}_{a=1}^n$ ($P_a = \proj{\psi_a}$, $t_a > 0$, $\sum_{a=1}^n t_a = d$, $\sum_{a=1}^n t_a P_a = \I_d$)~\cite{Oszmaniec2017}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_universal_bounds_and_d3.pdf}
+  \caption{Universal unrestricted lower-bound ladder and qutrit ($d=3$) landscape (Theorem~\ref{thm:d3_unres}).
+  (a)~Comparison of proven universal unrestricted lower bounds $v_d$ across $2 \le d \le 10$: Oszmaniec \emph{et al.}~$1/d$ (gray dotted)~\cite{Oszmaniec2017}, $2$-outcome pairwise L\"owdin bound $1/\sqrt{d(d-1)}$ [Theorem~\ref{thm:d3_unres}(1a), blue dash-dotted], recursive projection cancellation [Theorem~\ref{thm:d3_unres}(1b), teal dashed, seeded by $\max(\text{prev}, \text{Pairwise-Hodge})$], and Bootstrap Schur-Complement + Pairwise-Hodge $\frac{2}{d} - \frac{2-\sqrt{2}}{2(d-1)}$ [Theorem~\ref{thm:d3_unres}(1c), red solid], which breaks $1/2$ in $d=3$ ($0.520220$) and reaches $0.402369$ in $d=4$. Yellow diamonds mark the best known upper bounds ($v_2 = \sqrt{2/3}$, $v_{\mathrm{Hesse}} = 0.793128$, $v_4^* = 0.782330$).
+  (b)~Qutrit ($d=3$) critical visibility across outcome counts $n = 2,\ldots,9$: solid navy circles denote proven exact global rank-$1$ minima ($n=2,3$ at $1$, $n=4$ at Flagged Qubit Trine $V_{\mathrm{FT}} = \frac{16+18\sqrt{2}}{49} \approx 0.846038$); teal open circles and vertical bar denote unrestricted $[2,1,\ldots]$ minima (proven $\ge V_{\mathrm{FT}}$ for $n=3$); red circles denote best non-degenerate frames ($n=5..9$), highlighting our $8$-line Double-Cone Qubit SIC tight frame ($0.803272$) strictly beating Norrell SIC ($0.805764$).}
+  \label{fig:universal_and_d3}
+\end{figure*}
+
+\begin{theorem}[Universal analytical lower-bound ladder and exact $d=3$, $n=3,4$ global resolution]
 \label{thm:d3_unres}
+\leavevmode
 \begin{enumerate}
-  \item \emph{Universal analytical lower-bound ladder ($\forall\, d \ge 2$):} Pairwise $2$-outcome Löwdin PVMs yield $v_d \ge \frac{1}{\sqrt{d(d-1)}}$ (exact ETF ceiling $\frac{\sqrt{3}}{4}$ in $d=3$); recursive projection cancellation yields $v_d \ge \frac{1+(d-2)v_{d-1}}{d+(d-2)v_{d-1}}$ ($v_3 \ge \frac{7+2\sqrt{6}}{25} = 0.475959$); and the $5$-line Bootstrap Schur-Complement + Pairwise-Hodge theorem proves
-  \begin{equation}
-    v_d \ge \frac{2}{d} - \frac{2 - \sqrt{2}}{2(d - 1)} \qquad (\forall\, d \ge 2),
-  \end{equation}
-  giving $v_3 \ge \frac{2+3\sqrt{2}}{12} = 0.520220057\ldots > \frac{1}{2}$ ($+56.1\%$ over $1/3$) and $v_4 \ge \frac{1+\sqrt{2}}{6} = 0.402368927\ldots$ ($+60.9\%$ over $1/4$). The Cauchy--Binet \texttt{DPP-PGM} map is exact on both Regular Tetrahedron ($8/9$) and Hesse SIC ($v_{\mathrm{Hesse}}$ to $2.49\times 10^{-56}$).
-  \item \emph{Complete global resolution of $n = 3, 4$ in $d = 3$:} Every $4$-outcome rank-$1$ POVM and every unrestricted $3$-outcome POVM of arbitrary ranks in $\mathbb{C}^3$ satisfies
-  \begin{equation}
-    v^*(\mathbf{E}) \ge V_{\mathrm{FT}} := \frac{16 + 18\sqrt{2}}{49} = 0.846037635157\ldots > v_{\mathrm{Hesse}},
-  \end{equation}
-  with unique rank-$1$ equality at the Flagged Qubit Trine $\mathbf{E}_{\mathrm{fTrine}}^{(3)}$ (proved via Naimark Householder reduction, $\mathbb{Q}(\sqrt{2},\sqrt{3})$ algebra, $25$-digit \texttt{TJet5} punctured ball, and $20$-digit \texttt{Jet2} certification over $2{,}738$ exact \texttt{Fraction} leaves; \texttt{proofs/prove\_d3\_unrestricted.py}).
+  \item \emph{Universal unrestricted lower bounds (arbitrary $n$, arbitrary ranks, zero symmetry):}
+  \begin{enumerate}
+    \item[(a)] \emph{Pairwise $2$-outcome L\"owdin bound ($\forall\,d \ge 2$):} $v_d \ge \frac{1}{\sqrt{d(d-1)}}$ ($v_3 \ge \frac{1}{\sqrt{6}} \approx 0.408248$), and on any $\mathrm{ETF}_{d,n}$ the optimal $2$-outcome simulation visibility is $v_{\mathrm{2\text{-}out}}(\mathrm{ETF}_{d,n}) = \sqrt{\frac{n}{d(d-1)(n-1)}}$ ($\frac{\sqrt{3}}{4} \approx 0.433013$ on Hesse/Norrell SIC, proving a hard $\frac{\sqrt{3}}{4}$ ceiling for all $2$-outcome protocols in $d=3$).
+    \item[(b)] \emph{Recursive $d \to d-1$ projection cancellation ($\forall\,d \ge 3$):}
+    \begin{equation}
+      v_d \ge \frac{1 + (d - 2)v_{d-1}}{d + (d - 2)v_{d-1}},
+      \label{eq:recursive_vd}
+    \end{equation}
+    giving $v_3 \ge \frac{7+2\sqrt{6}}{25} \approx 0.475959$ (with $v_2 = \sqrt{2/3}$) and $v_3 \ge \frac{5+2\sqrt{2}}{17} \approx 0.460496$ (self-contained from $v_2 \ge 1/\sqrt{2}$).
+    \item[(c)] \emph{Bootstrap Schur-Complement \& Pairwise-Hodge bound ($\forall\,d \ge 2$):} If a universal map sends every rank-$1$ POVM $\mathbf{E} = \{t_a P_a\}$ on $\mathbb{C}^d$ to $\mathbf{M}(\mathbf{E}) \in \mathcal{P}_d$ with $\Tr(M_a) = t_a$ and $\lambda_{\max}(Q_a \frac{M_a}{t_a} Q_a) \le \Lambda$ ($Q_a := \I_d - P_a$), then $v_d \ge 1 - d\Lambda$ (with zero compactness assumption). Applying this to the L\"owdin pairwise rank-$1$ ensemble $p_{ab} = \frac{2}{d(d-1)}t_a t_b(1 - |\braket{\psi_a}{\psi_b}|^2)$ proves
+    \begin{equation}
+      v_d \ge \frac{2}{d} - \frac{2 - \sqrt{2}}{2(d - 1)} \qquad (\forall\, d \ge 2),
+      \label{eq:pairwise_hodge}
+    \end{equation}
+    giving $v_3 \ge \frac{2 + 3\sqrt{2}}{12} = 0.520220057\ldots > \frac{1}{2}$ ($+56.1\%$ over $\frac{1}{3}$) and $v_4 \ge \frac{1 + \sqrt{2}}{6} = 0.402368927\ldots$ ($+60.9\%$ over $\frac{1}{4}$; $+70.7\%$ as $d\to\infty$). Moreover, iterating Eq.~\eqref{eq:recursive_vd} from $v_4 \ge \frac{1+\sqrt{2}}{6}$ sharpens $d \ge 5$ further (e.g.\ $v_5 \ge 0.355013$).
+    \item[(d)] \emph{Cauchy--Binet \texttt{DPP-PGM} exactness in $d=3$:} Weighting triples by $p_{\mathrm{DPP}}(a,b,c) = t_a t_b t_c |\det(\psi_a,\psi_b,\psi_c)|^2$ ($a<b<c$) and outputting the L\"owdin/PGM basis $U = B(B^\dagger B)^{-1/2}$ ($B = [\ket{\psi_a},\ket{\psi_b},\ket{\psi_c}]$) preserves $\Tr(M_a) \equiv t_a$ universally and reproduces $\Phi_{8/9}(\mathbf{E}_{\mathrm{Tet}})$ ($4$ PVMs, exact) and $\Phi_{v_{\mathrm{Hesse}}}(\mathbf{E}_{\mathrm{Hesse}})$ ($72$ PVMs, error $2.49\times 10^{-56}$ in $55$-digit arithmetic).
+  \end{enumerate}
+  \item \emph{Complete global resolution of $n=3, 4$ in $d=3$:} Every $4$-outcome rank-$1$ POVM and every unrestricted $3$-outcome POVM of arbitrary ranks on $\mathbb{C}^3$ satisfies
+  \begin{align}
+    v^*(\mathbf{E}) \ge V_{\mathrm{FT}} &:= \frac{16 + 18\sqrt{2}}{49} \nonumber\\
+                                        &= 0.846037635157\ldots > v_{\mathrm{Hesse}},
+    \label{eq:V_FT_bound}
+  \end{align}
+  with equality among $4$-outcome rank-$1$ POVMs if and only if $\mathbf{E}$ is unitarily equivalent to the Flagged Qubit Trine $\mathbf{E}_{\mathrm{fTrine}}^{(3)} = \{\proj{0},\, \frac{2}{3}\proj{t_1},\, \frac{2}{3}\proj{t_2},\, \frac{2}{3}\proj{t_3}\}$.
+  \item \emph{Analytical $8$-line Double-Cone Qubit SIC tight frame:} Lifting the $4$ eigenvectors $\ket{m_k} \in \mathbb{C}^2$ of the skew-conference Gram projector $\frac{1}{2}G_4 = \frac{1}{2}(\I_4 + \frac{i}{\sqrt{3}}A_4)$ ($A_4^T = -A_4$, $A_4^2 = -3\I_4$) via $\ket{\psi_{k,\pm}} = \sqrt{\frac{2}{3}}\ket{m_k} \pm \frac{1}{\sqrt{3}}\ket{2}$ defines an $8$-outcome bi-angular tight frame on $\mathbb{C}^3$ with exact squared overlaps $\{\frac{1}{9}\;(\times 8),\, \frac{7}{27}\;(\times 48)\}$ achieving $v^* = 0.803271780160 < v^*(\mathbf{E}_{\mathrm{Norrell}}) = 0.805763880016$.
 \end{enumerate}
 \end{theorem}
 
-\begin{thebibliography}{9}
-\bibitem{Cobucci2026} G. Cobucci, R. Brinster, S. Khandelwal, H. Kampermann, D. Bru\ss, N. Wyderka, and A. Tavakoli, Phys.\ Rev.\ Lett.\ \textbf{136}, 060201 (2026), arXiv:2508.03652.
-\bibitem{Oszmaniec2017} M. Oszmaniec, L. Guerini, P. Wittek, and A. Ac\'in, Phys.\ Rev.\ Lett.\ \textbf{119}, 190501 (2017), arXiv:1609.06139.
-\bibitem{Hirsch2017} F. Hirsch, M. T. Quintino, T. V\'ertesi, M. Navascu\'es, and N. Brunner, Quantum \textbf{1}, 3 (2017), arXiv:1609.06114.
-\bibitem{Kotowski2025} M. Kotowski and M. Oszmaniec, arXiv:2501.09339 (2025).
-\bibitem{OQP_N22} Open Quantum Problems, Problem N22: \emph{The most non-projective qutrit and ququart measurements}, \url{https://openquantumproblems.com/p/N22}.
-\bibitem{ZenodoN22} \emph{Analytical Projective Simulability Bounds, Weyl-Heisenberg Global Certification, and Lean 4 Formalization for Open Quantum Problems N22}, Zenodo \texttt{10.5281/zenodo.24594294} (2026).
-\bibitem{Burgdorf2016} S. Burgdorf, K. Cafuta, I. Klep, and J. Povh, Math.\ Program.\ \textbf{137}, 557 (2013); S. Burgdorf, I. Klep, and J. Povh, \emph{Optimization of Polynomials in Non-Commuting Variables} (Springer, 2016).
-\end{thebibliography}
+\begin{proof}
+We give the complete proofs of Parts~1(a)--(d) and the $6$-layer architecture of Part~2 here, with explicit algebraic coefficients over $\mathbb{Q}(\sqrt{2},\sqrt{3})$ and \texttt{Jet2}/\texttt{TJet5} details in Appendix~\ref{app:d3_unres} (\texttt{proofs/prove\_d3\_unrestricted.py}).
+
+\textbf{Proof of 1(a) \& 1(b).} For any non-collinear unit pair $\ket{\psi_a},\ket{\psi_b}$ with $s_{ab} := \sqrt{1 - |\braket{\psi_a}{\psi_b}|^2} > 0$, L\"owdin symmetric orthonormalization~\cite{Lowdin1950,Hausladen1994} inside $\Pi_{ab} = \spn\{\ket{\psi_a},\ket{\psi_b}\}$ produces orthonormal $\ket{f_{a|ab}}, \ket{f_{b|ab}}$ obeying the exact operator difference identity
+\begin{equation}
+  \proj{f_{a|ab}} - \proj{f_{b|ab}} = \frac{P_a - P_b}{s_{ab}}.
+  \label{eq:lowdin_diff}
+\end{equation}
+Mixing the $2$-outcome PVM pair $\frac{1}{2}\bigl(\{\proj{f_{a|ab}}, \I_d - \proj{f_{a|ab}}\} + \{\I_d - \proj{f_{b|ab}}, \proj{f_{b|ab}}\}\bigr)$ with weight $p_{ab} = \frac{2 t_a t_b s_{ab}}{d\sqrt{d(d-1)}}$ ($a<b$) and trivial $1$-outcome PVMs $q_a\I_d$ with $q_a = \frac{t_a}{d\sqrt{d(d-1)}}\bigl(\sqrt{d(d-1)} - \sum_b t_b s_{ab}\bigr) \ge 0$ (nonnegative by Cauchy--Schwarz since $\sum_b t_b = d$ and $\sum_b t_b s_{ab}^2 = \Tr(Q_a\sum_b t_b P_b) = d-1$) yields $\sum_{b\ne a}\frac{p_{ab}}{2}\bigl(\I_d + \frac{P_a-P_b}{s_{ab}}\bigr) + q_a\I_d = \frac{1}{\sqrt{d(d-1)}}E_a + \bigl(1 - \frac{1}{\sqrt{d(d-1)}}\bigr)\frac{t_a}{d}\I_d$ identically. On an $\mathrm{ETF}_{d,n}$, $\sum_{b\ne a}t_b s_{ab} = \sqrt{\frac{d(d-1)(n-1)}{n}}$ is constant, raising the signal to $\sqrt{\frac{n}{d(d-1)(n-1)}}$.
+
+For 1(b), measuring $\{P_b, Q_b\}$ w.p.\ $t_b/d$ and recursively simulating the $(d-1)$-dimensional POVM $\{Q_b E_a Q_b / \Tr(\cdot)\}$ inside $Q_b\mathbb{C}^d$ at visibility $v_{d-1}$ produces $\mathbf{M}^{\mathrm{ind}} \in \mathcal{P}_d$ with $M_a^{\mathrm{ind}} = c_E E_a + c_I t_a\I_d - c_X t_a\sum_b t_b|\braket{\psi_a}{\psi_b}|^2 P_b$, where $c_E = \frac{1+(d-2)v_{d-1}}{d}$ and $c_X = \frac{c_E}{d-1}$. Adding $\{P_b \to b,\; Q_b \to a \text{ w.p.\ } t_a|\braket{\psi_a}{\psi_b}|^2\}$ with unnormalized weight $w_b = c_X t_b$ ($\sum_b w_b = d c_X$) cancels $-c_X t_a\sum_b t_b|\braket{\psi_a}{\psi_b}|^2 P_b$ against $+c_X t_a\sum_b t_b|\braket{\psi_a}{\psi_b}|^2 Q_b$ into $+c_X t_a\I_d$ while boosting $E_a$ to $(c_E+c_X)/(1 + d c_X) = \frac{1+(d-2)v_{d-1}}{d+(d-2)v_{d-1}}$.
+
+\textbf{Proof of 1(c): Bootstrap Schur-Complement + Pairwise-Hodge.}
+First, suppose $\mathbf{E} \mapsto \mathbf{M}(\mathbf{E}) \in \mathcal{P}_d$ satisfies $\Tr(M_a) = t_a$ and $Q_a \frac{M_a}{t_a} Q_a \preceq \Lambda Q_a$. In the block basis $\{P_a, Q_a\}$, write $\frac{M_a}{t_a} = \begin{pmatrix} \mu_a & x_a^\dagger \\ x_a & B_a \end{pmatrix} \succeq 0$ ($\mu_a \le 1$, $B_a \preceq \Lambda Q_a$). Conjugating $\frac{M_a}{t_a} \succeq 0$ by $\diag(\sqrt{\rho}, -\rho^{-1/2})$ shows $\begin{pmatrix} \rho\mu_a & -x_a^\dagger \\ -x_a & \rho^{-1}B_a \end{pmatrix} \succeq 0$ for every $\rho > 0$, whence
+\begin{align}
+  R_a &:= (1 + \rho)P_a + (1 + \rho^{-1})\Lambda Q_a - \frac{M_a}{t_a} \nonumber\\
+      &\succeq \begin{pmatrix} \rho\mu_a & -x_a^\dagger \\ -x_a & \rho^{-1}B_a + (1+\rho^{-1})(\Lambda Q_a - B_a) \end{pmatrix} \succeq 0.
+  \label{eq:bootstrap_Ra}
+\end{align}
+Since $\sum_a t_a R_a = S_{\mathrm{tot}}\I_d$ with $S_{\mathrm{tot}} = \rho + (d-1)(1+\rho^{-1})\Lambda > 0$, $C_a := \frac{t_a}{S_{\mathrm{tot}}}R_a$ is a valid POVM. Because $\mathcal{P}_d$ is closed and $v_d \le v^*(\mathbf{C})$, one has $\Phi_{v_d}(\mathbf{C}) \in \mathcal{P}_d$ for \emph{every} POVM $\mathbf{C}$ (without requiring any minimizer attainment of $v_d$). Mixing $\mathbf{M}(\mathbf{E}) \in \mathcal{P}_d$ (weight $w = \frac{v_d}{S_{\mathrm{tot}}+v_d}$) with $\Phi_{v_d}(\mathbf{C}) \in \mathcal{P}_d$ (weight $1-w$) cancels $M_a$ identically and yields $\Phi_{v_{\mathrm{new}}}(\mathbf{E}) \in \mathcal{P}_d$ with
+\begin{equation}
+  \frac{v_{\mathrm{new}} - v_d}{v_d} = \frac{(1 - d\Lambda - v_d) - d\Lambda/\rho}{v_d + S_{\mathrm{tot}}}.
+  \label{eq:bootstrap_step}
+\end{equation}
+If $v_d < 1 - d\Lambda$, choosing the uniform constant $\rho = \frac{2d\Lambda}{1 - d\Lambda - v_d}$ gives $v^*(\mathbf{E}) \ge v_{\mathrm{new}} = v_d + \frac{v_d(1-d\Lambda-v_d)}{2(v_d+S_{\mathrm{tot}})}$ uniformly above $v_d$ for \emph{every} rank-$1$ POVM $\mathbf{E}$, contradicting $v_d = \inf_{\mathbf{E}} v^*(\mathbf{E})$.
+
+Second, sample pair $(a,b)$ ($a<b$) with probability $p_{ab} = \frac{2}{d(d-1)}t_a t_b s_{ab}^2$; since $\sum_{a,b} t_a t_b(1 - |\braket{\psi_a}{\psi_b}|^2) = d^2 - \Tr(\I_d^2) = d(d-1)$, $\sum_{a<b}p_{ab} = 1$ holds identically. Output $\proj{f_{a|ab}} \to a$, $\proj{f_{b|ab}} \to b$, and route $\I_d - \Pi_{ab}$ to outcome $k$ w.p.\ $t_k/d$. Observe the \textbf{exact Hodge-complement identity}: for any unit $\ket{v} \in \mathbb{C}^d$, write $y_a = |\braket{v}{\psi_a}|^2$ ($\sum_a t_a y_a = 1$). Inside $\Pi_{ab}$, $\bra{v}\Pi_{ab}\ket{v} = \frac{y_a + y_b - 2\operatorname{Re}(\braket{v}{\psi_a}\braket{\psi_a}{\psi_b}\braket{\psi_b}{v})}{s_{ab}^2}$, so summing $p_{ab}\bra{v}\Pi_{ab}\ket{v}$ over all $a<b$ uses $\sum_{a,b}t_a t_b(y_a + y_b - 2\operatorname{Re}(\cdots)) = 2d - 2\|\sum_a t_a\ket{\psi_a}\braket{\psi_a}{v}\|^2 = 2(d-1)$, proving $\sum_{a<b}p_{ab}(\I_d - \Pi_{ab}) \equiv \frac{d-2}{d}\I_d$ identically. Now for any unit $\ket{v} \perp \ket{\psi_a}$: $y_b = |\braket{v}{\psi_b}|^2 \le 1 - |\braket{\psi_a}{\psi_b}|^2 = s_{ab}^2$, and inside $\Pi_{ab}$ one checks $|\braket{v}{f_{a|ab}}|^2 = \frac{y_b(1 - s_{ab})}{2s_{ab}^2}$, since $\ket{f_{a|ab}} = \frac{1}{2s_{ab}}\bigl[(\sqrt{1+s_{ab}}+\sqrt{1-s_{ab}})\ket{\psi_a} + (\sqrt{1+s_{ab}}-\sqrt{1-s_{ab}})e^{-i\arg\braket{\psi_a}{\psi_b}}\ket{\psi_b}\bigr]$ and $(\sqrt{1+s}-\sqrt{1-s})^2 = 2(1-s)$. Hence
+\begin{align}
+  \bra{v}\frac{M_a}{t_a}\ket{v} &= \frac{d-2}{d^2} + \sum_{b\ne a}\frac{2 t_b s_{ab}^2}{d(d-1)}\cdot\frac{y_b(1 - s_{ab})}{2s_{ab}^2} \nonumber\\
+  &= \frac{d-2}{d^2} + \frac{1}{d(d-1)}\sum_{b=1}^n t_b y_b(1 - s_{ab}).
+\end{align}
+Using $0 \le y_b \le s_{ab}^2$ and the exact cubic factorization valid for all $s \in [0,1]$,
+\begin{align}
+  &\Bigl(1 - \frac{5\sqrt{2}}{8}\Bigr)s^2 + \frac{\sqrt{2}}{8}(1 - s^2) - s^2(1 - s) \nonumber\\
+  &\qquad \equiv \Bigl(s - \frac{1}{\sqrt{2}}\Bigr)^2\Bigl(s + \frac{\sqrt{2}}{4}\Bigr) \ge 0,
+  \label{eq:cubic_sos}
+\end{align}
+with $1 - \frac{5\sqrt{2}}{8} > 0$, we bound $y_b(1 - s_{ab}) = \frac{y_b}{s_{ab}^2}\cdot s_{ab}^2(1-s_{ab}) \le (1 - \frac{5\sqrt{2}}{8})y_b + \frac{\sqrt{2}}{8}(1 - s_{ab}^2)$. Summing against $t_b$ using $\sum_b t_b y_b = 1$ and $\sum_b t_b(1 - s_{ab}^2) = \sum_b t_b|\braket{\psi_a}{\psi_b}|^2 = 1$ yields $\sum_b t_b y_b(1 - s_{ab}) \le \frac{2-\sqrt{2}}{2}$, so $d\Lambda \le \frac{d-2}{d} + \frac{2-\sqrt{2}}{2(d-1)}$ and $v_d \ge 1 - d\Lambda = \frac{2}{d} - \frac{2-\sqrt{2}}{2(d-1)}$.
+
+For 1(d), let $W = [\sqrt{t_1}\ket{\psi_1},\ldots,\sqrt{t_n}\ket{\psi_n}] \in \mathbb{C}^{3\times n}$. Since $W W^\dagger = \I_3$, the Cauchy--Binet formula gives $1 = \det(W W^\dagger) = \sum_{a<b<c}|\det W_{:, \{a,b,c\}}|^2 = \sum_{a<b<c} t_a t_b t_c |\det(\psi_a,\psi_b,\psi_c)|^2$, and applying Cauchy--Binet to $W_{-a}W_{-a}^\dagger = \I_3 - t_a P_a$ gives $\sum_{T\not\ni a}p_{\mathrm{DPP}}(T) = \det(\I_3 - t_a P_a) = 1 - t_a$, whence $\sum_{T \ni a} p_{\mathrm{DPP}}(T) = t_a$ (assigning one rank-$1$ projector per $a \in T$ gives $\Tr(M_a) = t_a$).
+
+\textbf{Proof of Part~2 ($n=4$ rank-$1$ and $n=3$ unrestricted in $d=3$).}
+\emph{(B2.1) Flagged Qubit Trine exactness:} Six explicit rank-$1$ PVMs at $t^* = \frac{\sqrt{3}+2\sqrt{6}}{7}$ ($\lambda = \frac{1+t^{*2}}{2}$) realize $\Phi_{V_{\mathrm{FT}}}(\mathbf{E}_{\mathrm{fTrine}}^{(3)})$, while the zero-SDP analytical witness $\Gamma_0 = 0$, $\Gamma_k = \proj{t_k} - \proj{t_k^\perp} + \gamma^*(\proj{1}+\proj{2}) + \beta^*\I_3$ ($\gamma^* = 1-\sqrt{2}$, $\beta^* = -\frac{3}{10}$) satisfies $\sum_a \Tr(\Gamma_a F_a) \le M_2 + 2\beta^*$ ($M_2 = \frac{12-4\sqrt{2}}{7}$) across all $20$ rank profiles via $A_1, A_2 \preceq M_2\proj{m_3}$, giving $v^*(\mathbf{E}_{\mathrm{fTrine}}^{(3)}) = V_{\mathrm{FT}}$.
+
+\emph{(B2.2) Naimark Householder reduction:} Any $4$-outcome rank-$1$ POVM $\mathbf{E} = \{t_a\proj{\psi_a}\}$ on $\mathbb{C}^3$ corresponds to a $3\times 4$ co-isometry $W$ ($W W^\dagger = \I_3$), whose $1$-dimensional kernel is spanned by a unit vector $\ket{w} \in \mathbb{C}^4$ with $|w_a|^2 = x_a := 1 - t_a \ge 0$ ($\sum_{a=0}^3 x_a = 1$). Reordering outcomes so $0 \le w_0 \le w_1 \le w_2 \le w_3 = \sqrt{1 - w_0^2 - w_1^2 - w_2^2} \ge \frac{1}{2}$ and absorbing column phases into $\ket{\psi_a}$ and left $U(3)$ freedom via the real Householder reflection $H_4(w) = \I_4 - \frac{(e_3+w)(e_3+w)^T}{1+w_3}$ reduces the entire moduli space to the compact ordered $3$D simplex $\Delta_{\mathrm{ord}}$, on which $\mathbf{E}_{\mathrm{fTrine}}^{(3)}$ is the unique point $w_{\mathrm{FT}} = (0, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}})$.
+
+\emph{(B2.3) Exact $3$-line Corner Lemma ($x_3 \ge \frac{19}{20}$):} Let $t_3 = 1 - x_3 = x_0+x_1+x_2 \le \frac{1}{20}$. Define $F_{a|3} := E_a + x_a P_3$ ($a=0,1,2$): then $F_{a|3} \succeq 0$, $\Tr(F_{a|3}) = t_a + x_a = 1$, and $\sum_{a=0}^2 F_{a|3} = (\I_3 - t_3 P_3) + t_3 P_3 = \I_3$, so $\{F_{a|3}\} \in \mathcal{P}_3$. Mixing $\{F_{a|3}\}$ (weight $v$), the $2$-outcome PVM $\{P_3 \to 3,\; \I_3 - P_3 \to a \text{ w.p.\ } x_a/t_3\}$ (weight $v t_3$), and trivial PVMs $q_a\I_3$ with $q_3 = (1-v)\frac{t_3}{3}$ and $q_a = (1-v)\frac{t_a}{3} - v x_a \ge 0$ ($\forall a<3$) holds whenever $v \le \frac{1-t_3}{1+2t_3}$, proving $v^*(\mathbf{E}) \ge \frac{19}{22} = 0.863636\ldots > V_{\mathrm{FT}}$ on $x_3 \ge \frac{19}{20}$.
+
+\emph{(B2.4)--(B2.5) Punctured ball $0 < \sqrt{Q(w)} \le 0.010$:} In local coordinates $(w_0, d_1, d_2)$ ($d_k = x_k - \frac{1-x_0}{3}$, $Q = w_0^2 + d_1^2 + d_2^2 + d_3^2$), a smooth $7$-PVM family with $13$ exact coefficients in $\mathbb{Q}(\sqrt{2},\sqrt{3})$ [Eq.~\eqref{eq:b24_coeffs}] targets $v_{\mathrm{targ}}(w) = V_{\mathrm{FT}} + c_1 w_0^2 + c_2(d_1^2+d_2^2+d_3^2)$ ($c_1 \approx 0.126075, c_2 \approx 0.359880$) with $R_a(0) = \nabla R_a(0) = \nabla^2 R_a(0) = 0$ proved symbolically over $\mathbb{Q}(\sqrt{2},\sqrt{3})$. On $48\times 32$ spherical patches, $25$-digit \texttt{mpmath.iv} \texttt{TJet5} Taylor arithmetic + our universal constant $v_{\mathrm{B1c}} = \frac{2+3\sqrt{2}}{12}$ certify $\max_a \frac{\|R_a(w)\|_F}{(t_a v_{\mathrm{B1c}}/(3V_{\mathrm{FT}}))\Delta v(w)} \le 0.88176065 < 1$, proving $v^*(\mathbf{E}(w)) > V_{\mathrm{FT}}$ everywhere on $0 < \sqrt{Q(w)} \le 0.010$.
+
+\emph{(B2.6) Exterior certification \& Corollary for $n=3$:} At $v_{\mathrm{tgt}} = \frac{84603764}{10^8} > V_{\mathrm{FT}}$, $20$-digit \texttt{mpmath.iv} \texttt{Jet2} branch-and-bound with exact zero-error discrepancy redistribution $\delta G_{a|d}$, rational eigenbasis conjugation ($|\det Q| > \frac{1}{2}$), and $\det U(w) \equiv 1$ congruence [Appendix~\ref{app:d3_unres}] certifies $G_{a|d}(w) \succ 0$ on all $2{,}738$ leaves covering $[0,\frac{1}{2}]\times[0,\frac{58}{100}]\times[0,\frac{71}{100}] \supset \Delta_{\mathrm{ord}}$ ($522$ pruned, $25$ corner, $19$ local ball, $828$ $0$th-order, $1{,}344$ $1$st-order; exact \texttt{Fraction} volume identity). Finally, if an extremal $d=3$ POVM had two effects $E_1,E_2$ of rank $\ge 2$, $\dim(\rng(E_1)\cap\rng(E_2)) \ge 2+2-3=1$ would allow $E_1 \pm \varepsilon\proj{u}, E_2 \mp \varepsilon\proj{u}$, contradicting extremality; hence every extremal $3$-outcome $d=3$ POVM has ranks $[1,1,1]$ ($v^*=1$) or $[2,1,1]$, whose rank-$1$ refinement is a $4$-outcome rank-$1$ POVM with $v^*(\mathbf{E}) \ge v^*(\mathbf{E}') \ge V_{\mathrm{FT}}$.
+\end{proof}
+
+\subsection{Numerical \texorpdfstring{$d=3$}{d=3} Landscape \texorpdfstring{($n = 3,\ldots,9$)}{(n = 3..9)} and Structural Barriers}
+\label{subsec:d3_landscape}
+
+Table~\ref{tab:d3_ladder} summarizes both our proven $d=3$ theorems and $430+$ multi-start MOSEK seesaw optimizations across $n = 3,\ldots,9$ (\texttt{src/track\_b\_d3\_unrestricted.py}, stripping near-zero trace outcomes $\Tr(E_a) < 10^{-4}$ to prevent dual blow-up artifacts). Across all runs, no $d=3$ POVM fell below $v_{\mathrm{Hesse}} = 0.79312841$, and for $n \in \{5,6,7,8\}$ the unrestricted global minimum stayed at $\mathbf{E}_{\mathrm{fSIC2}}^{(3)}$ ($0.79845220$, padded by zero effects for $n=6,7,8$). Empirically, modifying \texttt{DPP-PGM} with inverse-$\sqrt{t}$ weighted bases $B_w = [t_a^{-1/4}\ket{\psi_a}, t_b^{-1/4}\ket{\psi_b}, t_c^{-1/4}\ket{\psi_c}]$ preserves exactness on Hesse SIC and Tetrahedron while lifting the worst-case bootstrap lower bound $1 - 3\Lambda$ across all tested skewed and $2$D-corner ensembles from $0.5607$ up to $\approx 0.692 > \frac{2}{3}$.
+
+\begingroup\squeezetable
+\begin{table*}[t]
+\caption{Summary of proven universal unrestricted lower bounds ($d \ge 2$, upper block) and the qutrit ($d=3$) critical-visibility landscape across outcome counts $n = 2,\ldots,9$ (lower block; Theorem~\ref{thm:d3_unres} and Sec.~\ref{subsec:d3_landscape}). Entries marked ``\textbf{Proven}'' are certified mathematical theorems; entries marked ``Numerical'' are multi-start seesaw optima.}
+\label{tab:d3_ladder}
+\begin{ruledtabular}
+\begin{tabular}{llllll}
+Bound / Outcome Sector & Scope & Closed Form / Optimal Structure & $d=3$ & $d=4$ & Rigor Status \\
+\colrule
+Oszmaniec \emph{et al.}~\cite{Oszmaniec2017} & $\forall\,d \ge 2$ & $1/d$ ($2$-outcome $\{P_a, \I_d-P_a\}$) & $0.333333333$ & $0.250000000$ & \textbf{Proven} \\
+Thm.~\ref{thm:d3_unres}(1a) Pairwise L\"owdin & $\forall\,d \ge 2$ & $1/\sqrt{d(d-1)}$ ($2$-out ETF ceil.\ $\frac{\sqrt{3}}{4}$) & $0.408248290$ & $0.288675135$ & \textbf{Proven} \\
+Thm.~\ref{thm:d3_unres}(1b) Recursive ($v_2=\sqrt{2/3}$) & $\forall\,d \ge 3$ & $\frac{1+(d-2)v_{d-1}}{d+(d-2)v_{d-1}}$ (breaks $\frac{\sqrt{3}}{4}$) & $0.475959179$ & $0.394769262$ & \textbf{Proven} \\
+Thm.~\ref{thm:d3_unres}(1c) Pairwise-Hodge & $\forall\,d \ge 2$ & $\frac{2}{d} - \frac{2-\sqrt{2}}{2(d-1)}$ ($v_3 > \frac{1}{2}$) & $\mathbf{0.520220057}$ & $\mathbf{0.402368927}$ & \textbf{Proven} \\
+\colrule
+$d=3$, $n = 2$ (all), $n = 3$ (rk-$1$) & $d=3$ & Projective measurements ($\mathcal{P}_3$) & $1.000000000$ & --- & \textbf{Proven exact} \\
+$d=3$, $n = 3$ (unrestricted ranks) & $d=3$ & Ranks $[2,1,1]$ (merged trine) & $\ge 0.846037635$ & --- & \textbf{Proven} $\ge V_{\mathrm{FT}}$ (num.\ $0.878$) \\
+$d=3$, $n = 4$ (rank-$1$) & $d=3$ & Unique $\mathbf{E}_{\mathrm{fTrine}}^{(3)}$, $\frac{16+18\sqrt{2}}{49}$ & $\mathbf{0.846037635}$ & --- & \textbf{Proven exact}, Thm.~\ref{thm:d3_unres}(2) \\
+$d=3$, $n = 4$ (unrestricted ranks) & $d=3$ & Ranks $[2,1,1,1]$ (merged $\mathbf{E}_{\mathrm{fSIC2}}^{(3)}$) & $0.830795973$ & --- & Numerical global min \\
+$d=3$, $n = 5$ & $d=3$ & Flagged qubit SIC $\mathbf{E}_{\mathrm{fSIC2}}^{(3)}$ & $0.798452204$ & --- & Exact \textbf{proven}; num.\ min \\
+$d=3$, $n = 6, 7$ (non-degenerate) & $d=3$ & Harmonic $(0,1,3)$ / $6+1$ cone & $0.8286$ / $0.8163$ & --- & Numerical non-deg.\ min \\
+$d=3$, $n = 8$ (non-degenerate) & $d=3$ & Double-Cone Qubit SIC ($8$ lines) & $0.803271780$ & --- & Exact \textbf{proven} ($< \text{Norrell}$) \\
+$d=3$, $n = 9$ & $d=3$ & Hesse SIC $\frac{1+4\cos(\pi/9)}{6}$ & $0.793128414$ & --- & $\mathrm{WH}_3$~\cite{WangZenodo2026}; unres.\ num. \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\endgroup
+
+% =============================================================================
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+% =============================================================================
+
+Taken together, our six theorem suites resolve the $d=4$ flagged $\mathrm{WH}_3$-covariant subproblem globally (Theorem~\ref{thm:global}) and the full $144$-dimensional $10$-outcome ququart cone locally (Theorem~\ref{thm:unres_local}), determine the exact all-dimension critical visibilities of both $\mathbf{E}_{\mathrm{fSIC2}}^{(d)}$ and $\mathbf{E}_{\mathrm{fSIC3}}^{(d)}$ together with their $C^1$ phase transitions at $d^* \approx 48.52$ and $d_3^* \approx 12.10$ (Theorems~\ref{thm:algebra}, \ref{thm:fsic2_alld}, and \ref{thm:fsic3_collinearity}), uncover infinite blind-spot families of Eq.~\eqref{eq:cobucci_sdp} and a Level-$2$ residual gap via noncommutative tracial SOS (Theorem~\ref{thm:blindspot}), establish the High-Dimensional Collinearity Barrier Theorem proving that $\mathbf{E}_{\mathrm{fSIC4}}^{(d)}$ and Fano-$7$ break $\frac{2}{3}$ (Theorem~\ref{thm:fsic3_collinearity}), and push universal unrestricted bounds past $v_3 > \frac{1}{2}$ while globally resolving all $4$-outcome rank-$1$ and unrestricted $3$-outcome $d=3$ POVMs (Theorem~\ref{thm:d3_unres}).
+
+Three sharp mathematical problems remain open toward a complete unrestricted solution of Open Quantum Problem~N22~\cite{OQP_N22}:
+\begin{enumerate}
+  \item \textbf{Unrestricted global optimality in $d=3$ ($n = 5,\ldots,9$) and $d=4$:} Our diagnosis in Track~B identifies three barriers separating $v_3 \ge 0.520220$ from $v_{\mathrm{Hesse}} = 0.793128$: (i)~moving from pairwise-Hodge bounds to genuine $3$-body operator bounds on inverse-$\sqrt{t}$ weighted \texttt{DPP-PGM} (which we conjecture proves $v_3 > \frac{2}{3}$ universally); (ii)~adapting triple weights $q_{abc}(\mathbf{E})$ away from fixed $p_{\mathrm{DPP}}$ (which dips to $0.790169 < v_{\mathrm{Hesse}}$ on Norrell SIC); and (iii)~resolving $n=5$ ($8$D moduli space of $5$-outcome rank-$1$ qubit Naimark complements) via $2$D Bloch-sphere SOS reductions. In $d=4$, extending Theorem~\ref{thm:unres_local} globally must contend with higher-outcome POVMs ($n \le 16$) and the rank-$\ge 2$ blind spots of Theorem~\ref{thm:blindspot}.
+  \item \textbf{Odd-ancilla thresholds for $\mathbf{E}_{\mathrm{SIC2}} \otimes \I_{2r+1}$:} Determining whether the direct-sum lower bound $\frac{r\sqrt{3} + \sqrt{2/3}}{2r+1}$ of Theorem~\ref{thm:blindspot}(2) is exact for all odd $m = 2r+1 \ge 3$.
+  \item \textbf{Exact finite-$d$ transition of $\mathbf{E}_{\mathrm{fSIC4}}^{(d)}$:} Determining the exact finite-$d$ threshold curve of Zauner's flagged ququart SIC and the smallest integer $d$ where $v^*(\mathbf{E}_{\mathrm{fSIC4}}^{(d)}) < \frac{2}{3}$ (strictly improving our analytical bound $d \le 7375$).
+\end{enumerate}
+
+% =============================================================================
+\section*{Code and Data Availability}
+% =============================================================================
+
+All nine self-contained symbolic (\texttt{SymPy}) and interval-arithmetic (\texttt{mpmath.iv}) verification scripts, the $31{,}585$-leaf ququart global certificate (\path{certificates/global_d4_flagged_wh3_certificate.npz}), exploratory SDP/polytope engines, and figure generation code are openly available under the MIT License at \url{https://github.com/0xVora/nonprojective-povm-d4} and permanently archived on Zenodo under Concept DOI \href{https://doi.org/10.5281/zenodo.24740534}{\texttt{10.5281/zenodo.24740534}} (resolving to the latest release; initial \texttt{v1.0.0} snapshot: \href{https://doi.org/10.5281/zenodo.24740535}{\texttt{10.5281/zenodo.24740535}})~\cite{VoraZenodo2026}. Running \path{tests/run_all_verifications.py} reproduces every certified bound from scratch.
+
+% =============================================================================
+\section*{AI Use Disclosure}
+% =============================================================================
+
+AI-assisted reasoning and code-generation tools were used during exploratory symbolic/numerical investigation, interval-certificate engineering, and manuscript preparation. Every mathematical theorem, algebraic identity, and certified inequality reported in this paper is backed by deterministic, independently reproducible symbolic (\texttt{SymPy}) and outward-rounded interval-arithmetic (\texttt{mpmath.iv}) verification scripts that execute locally with exit code~$0$ without relying on probabilistic model outputs.
+
+% =============================================================================
+\appendix
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+\section{Symbolic Elimination Details for \texorpdfstring{Theorem~\ref{thm:algebra}}{Theorem 1b}}
+\label{app:algebra}
+% -----------------------------------------------------------------------------
+
+Set $\eta := 2\cos(\pi/18)$, whose minimal polynomial over $\mathbb{Q}$ is $M_\eta(\eta) = \eta^6 - 6\eta^4 + 9\eta^2 - 3 = 0$. Inside the number field $\mathbb{Q}(\eta)$, every trigonometric constant appearing in Cobucci \emph{et al.}~Appendix~E.2~\cite{Cobucci2026} has an exact polynomial representation:
+\begin{align}
+  C &= \cos\frac{\pi}{9} = \frac{\eta^2 - 2}{2}, \qquad
+  S = \sin\frac{\pi}{9} = \frac{-\eta^5 + 5\eta^3 - 4\eta}{2}, \nonumber\\
+  \sqrt{3} &= 2S(4C^2 - 1), \qquad
+  \tan\frac{\pi}{9} = 2\eta^5 - 9\eta^3 + 5\eta.
+  \label{eq:eta_field_defs}
+\end{align}
+Matching the target visibility $\frac{\lambda}{3}|\braket{\psi_H}{v_1}|^2 = \frac{v}{9} + \frac{1-v}{3d} = \frac{1 + (d-1)v}{3d}$ against $\lambda = 1 - (d-3)\frac{1-v}{d} = \frac{3 + (d-3)v}{d}$ and $|\braket{\psi_H}{v_1}|^2 = \sin^2\theta\sin^2\phi$ yields $\sin^2\theta\sin^2\phi = \frac{1 + (d-1)v}{3 + (d-3)v}$. Writing $t := \tan\phi$ ($\sin^2\phi = \frac{t^2}{1+t^2}$) so that $\sin^2\theta = \frac{(1+(d-1)v)(1+t^2)}{(3+(d-3)v)t^2}$, the imaginary and real parts of the off-diagonal orthogonality condition $S_3(\theta,\phi)_{01} = 0$ [Cobucci Eqs.~(64)--(65)] become polynomial equations $A_{\mathrm{im}}(t,v) = 0$ and $A_{\mathrm{re}}(t,v) = 0$ over $\mathbb{Q}(\eta)[d,v,t]$:
+\begin{align}
+  A_{\mathrm{im}}(t,v) &= 4(d - 3)(1 - v)t^2(S - Ct) \nonumber\\
+                       &\quad + \bigl[1 + (d - 1)v\bigr]\bigl[\sqrt{3}(1 - 3t^2) - 3t + t^3\bigr] = 0, \nonumber\\
+  R_{\mathrm{sc}}(t,v) &= 4(d - 3)(1 - v)t^2(-C - St) \nonumber\\
+                       &\quad - \bigl[1 + (d - 1)v\bigr]\bigl[1 - 3t^2 + \sqrt{3}(3t - t^3)\bigr], \nonumber\\
+  A_{\mathrm{re}}(t,v) &= R_{\mathrm{sc}}(t,v)^2 - 32\bigl[1 + (d - 1)v\bigr](1 + t^2)^2 \nonumber\\
+                       &\quad \times\Bigl[\bigl(3 + (d - 3)v\bigr)t^2 \nonumber\\
+                       &\qquad - \bigl(1 + (d - 1)v\bigr)(1 + t^2)\Bigr] = 0.
+  \label{eq:Aim_Are}
+\end{align}
+At $t = \tan(\pi/9)$, $S - Ct = 0$ and $\sqrt{3}(1-3t^2) - (3t-t^3) = 2\sin(\frac{\pi}{3} - \frac{3\pi}{9})\sec^3\frac{\pi}{9} = 0$, so $(t - \tan\frac{\pi}{9})$ divides $A_{\mathrm{im}}(t,v)$ identically in $\mathbb{Q}(\eta)[d,v,t]$, leaving a quadratic $A_{\mathrm{im},2}(t,v) = c_1(t)v + c_0(t) = 0$ linear in $v$. Substituting $v = -c_0(t)/c_1(t)$ into $A_{\mathrm{re}}(t,v) = p_2(t)v^2 + p_1(t)v + p_0(t)$ produces $P(t) = p_2 c_0^2 - p_1 c_0 c_1 + p_0 c_1^2$ of degree $10$ in $t$, which factors over $\mathbb{Q}(\eta)[d]$ with exact extraneous divisor $(1+t^2)^2 t^4$ (zero remainder), leaving a quadratic $Q_t(t) = q_2 t^2 + q_1 t + q_0 = 0$. Forming the $4\times 4$ Sylvester determinant $\det S_4(Q_t, A_{\mathrm{im},2}(t,v))$ eliminates $t$ and contains only even powers $\eta^2 = 2C+2$, descending to $\mathbb{Q}(C)$ where every coefficient of $v^2, v^1, v^0$ is proportional modulo $8C^3 - 6C - 1$ to $A(d,C), B(d,C), D(d,C)$ of Eq.~\eqref{eq:ABD_quadratic}. Taking $\operatorname{Res}_C(A(4,C)v^2+B(4,C)v+D(4,C),\, 8C^3-6C-1)$ yields Eq.~\eqref{eq:minpoly_v4}, and polynomial division modulo $8C^3-6C-1$ proves Eq.~\eqref{eq:disc_factor}.
+
+% -----------------------------------------------------------------------------
+\section{Coordinate Formulas and Interval Lemmas for \texorpdfstring{Theorem~\ref{thm:global}}{Theorem 1}}
+\label{app:global_d4}
+% -----------------------------------------------------------------------------
+
+\subsection{Neumann Polar Projection and Origin Hypercube-Cylinder Lemmas}
+
+\begin{lemma}[Neumann polar-unitary enclosure]
+\label{lem:polar_encl}
+Let $A \in \mathbb{C}^{d\times d}$ satisfy $\|E\|_F =: \varepsilon_E < 1$, where $E := A^\dagger A - \I_d$. Then $A$ is nonsingular, its exact polar unitary $U_{\mathrm{polar}} := A(A^\dagger A)^{-1/2} \in U(d)$ satisfies $U_{\mathrm{polar}}^\dagger U_{\mathrm{polar}} = \I_d$, and every entry obeys
+\begin{align}
+  \bigl|\bigl(U_{\mathrm{polar}} - A(\I_d - \tfrac{1}{2}E)\bigr)_{ij}\bigr|
+  &\le \bigl\|U_{\mathrm{polar}} - A(\I_d - \tfrac{1}{2}E)\bigr\|_2 \nonumber\\
+  &\le \sqrt{1 + \varepsilon_E}\,\frac{3\,\varepsilon_E^2}{8(1 - \varepsilon_E)^{5/2}}.
+  \label{eq:polar_bound}
+\end{align}
+\end{lemma}
+\begin{proof}
+Since $\|E\|_2 \le \|E\|_F = \varepsilon_E < 1$, $\|A\|_2 = \sqrt{\|\I_d + E\|_2} \le \sqrt{1 + \varepsilon_E}$ and the eigenvalues $\lambda$ of $E$ lie in $[-\varepsilon_E, \varepsilon_E]$. By Taylor's theorem with Lagrange remainder on $f(\lambda) = (1+\lambda)^{-1/2} = 1 - \frac{1}{2}\lambda + \frac{3}{8}(1+\xi)^{-5/2}\lambda^2$ ($\xi \in (-\varepsilon_E,\varepsilon_E)$), $\|(I_d + E)^{-1/2} - (I_d - \frac{1}{2}E)\|_2 \le \frac{3\varepsilon_E^2}{8(1-\varepsilon_E)^{5/2}}$, and submultiplicativity gives Eq.~\eqref{eq:polar_bound}.
+\end{proof}
+
+\begin{lemma}[Zero-inversion H\"older-dual certification of the $9$D Hypercube-Cylinder]
+\label{lem:holder_box}
+For $L, R_8 > 0$, define the norm $\|x\|_{\mathrm{box}} := \max_{0\le k\le 7}\frac{|x_k|}{L} + \frac{|x_8|}{R_8}$ on $\mathbb{R}^9$, whose unit ball $\mathcal{B}(L,R_8)$ is the convex hull of the $258$ nominal vertices $v^{(m)}$ consisting of $(\pm L,\ldots,\pm L,0)$ ($2^8 = 256$ points) and $(0,\ldots,0,\pm R_8)$ ($2$ points). Suppose $\hat{p}^{(m)} \in \mathcal{K}_4$ ($m=1,\ldots,258$) satisfy $\|\hat{p}^{(m)} - (s_0 + v^{(m)})\|_{\mathrm{box}} \le \delta < 1$ for all $m$. Then $s_0 + (1 - \delta)\mathcal{B}(L,R_8) = \mathcal{B}((1-\delta)L, (1-\delta)R_8)$ is contained in $\conv\{\hat{p}^{(m)}\} \subset \mathcal{K}_4$.
+\end{lemma}
+\begin{proof}
+The dual norm of $\|x\|_{\mathrm{box}}$ is $\|u\|_{\mathrm{box}}^* = \max\bigl(L\sum_{k=0}^7|u_k|,\, R_8|u_8|\bigr) = \max_{1\le m\le 258}\langle u, v^{(m)}\rangle$. For any nonzero $u \in \mathbb{R}^9$, choose $m^*$ attaining $\langle u, v^{(m^*)}\rangle = \|u\|_{\mathrm{box}}^*$. Then by H\"older's inequality,
+\begin{align}
+  \max_m \langle u, \hat{p}^{(m)} - s_0\rangle &\ge \langle u, v^{(m^*)}\rangle \nonumber\\
+  &\quad - \|u\|_{\mathrm{box}}^*\,\|\hat{p}^{(m^*)} - s_0 - v^{(m^*)}\|_{\mathrm{box}} \nonumber\\
+  &\ge (1 - \delta)\|u\|_{\mathrm{box}}^*.
+\end{align}
+Since this holds for every supporting functional $u \in \mathbb{R}^9$, hyperplane separation implies $(1-\delta)\mathcal{B}(L,R_8) \subseteq \conv\{\hat{p}^{(m)} - s_0\}$.
+\end{proof}
+
+\subsection{Explicit \texorpdfstring{$9$D}{9D} Target Map, Jacobian, and Hessians}
+
+For $z = (a_1,b_1,a_2,b_2) \in B_{\mathrm{root}}$ with $r_1^2 = a_1^2+b_1^2$, $r_2^2 = a_2^2+b_2^2$, $c_0 = \sqrt{1 - r_1^2 - r_2^2}$, and $\ket{\psi(z)} = (c_0, a_1+ib_1, a_2+ib_2)^T$, the isometric embedding $y(z) \in \mathbb{R}^9$ of $S_{\mathrm{target}}(\psi(z), v)$ ($s_c := v/3$) is
+\begin{align}
+  y_0 &= \frac{s_c}{\sqrt{2}}(1 - 2r_1^2 - r_2^2), &
+  y_1 &= \frac{s_c}{\sqrt{6}}(1 - 3r_2^2), \nonumber\\
+  y_2 &= \sqrt{2}\,s_c c_0 a_1, &
+  y_3 &= -\sqrt{2}\,s_c c_0 b_1, \nonumber\\
+  y_4 &= \sqrt{2}\,s_c c_0 a_2, &
+  y_5 &= -\sqrt{2}\,s_c c_0 b_2, \nonumber\\
+  y_6 &= \sqrt{2}\,s_c(a_1 a_2 + b_1 b_2), &
+  y_7 &= \sqrt{2}\,s_c(b_1 a_2 - a_1 b_2), \nonumber\\
+  y_8 &= \frac{3 + v}{12\sqrt{3}}.
+  \label{eq:vec9_map}
+\end{align}
+Notice that $y_8$ is constant ($\nabla y_8 \equiv 0$), while $y_0, y_1, y_6, y_7$ are \emph{exact quadratic polynomials} in $z$, so their Taylor remainders $R_{\mathrm{row}}(z_m+u) = \frac{1}{2}u^T H_{\mathrm{row}} u$ have zero third derivatives and obey exact box bounds $R_0 \in [-\frac{s_c}{\sqrt{2}}(2h_0^2+2h_1^2+h_2^2+h_3^2), 0]$, $R_1 \in [-\frac{3s_c}{\sqrt{6}}(h_2^2+h_3^2), 0]$, $|R_6| \le \sqrt{2}\,s_c(h_0 h_2 + h_1 h_3)$, and $|R_7| \le \sqrt{2}\,s_c(h_1 h_2 + h_0 h_3)$. For rows $(r,k,\sigma_r) \in \{(2,0,+1),(3,1,-1),(4,2,+1),(5,3,-1)\}$ ($y_r = \sigma_r\sqrt{2}\,s_c c_0 z_k$), the exact first and second partial derivatives ($a,b \in \{0,1,2,3\}$) are
+\begin{align}
+  \frac{\partial y_r}{\partial z_a} &= \sigma_r\sqrt{2}\,s_c\Bigl(c_0\delta_{ak} - \frac{z_k z_a}{c_0}\Bigr), \nonumber\\
+  \frac{\partial^2 y_r}{\partial z_a \partial z_b} &= -\sigma_r\sqrt{2}\,s_c\nonumber\\
+  &\quad\times \begin{cases}
+    \dfrac{z_k}{c_0}\Bigl(1 + 2\delta_{ak} + \dfrac{z_a^2}{c_0^2}\Bigr), & a = b, \\[8pt]
+    \dfrac{z_{a+b-k}}{c_0}\Bigl(1 + \dfrac{z_k^2}{c_0^2}\Bigr), & a=k \lor b=k, \\[8pt]
+    \dfrac{z_k z_a z_b}{c_0^3}, & a \ne k \ne b,
+  \end{cases}
+  \label{eq:hess_rows2to5}
+\end{align}
+verified entry-by-entry with zero symbolic residual in \texttt{proofs/verify\_symbolic\_derivatives.py}.
+
+% -----------------------------------------------------------------------------
+\section{Tracial SOS Monomials and Direct-Sum Constructions for \texorpdfstring{Theorems~\ref{thm:blindspot} and \ref{thm:fsic2_alld}}{Theorems 2 and 3}}
+\label{app:sos_fsic2}
+% -----------------------------------------------------------------------------
+
+\textbf{Two-copy $d=4$ witness for $\mathbf{E}_{\mathrm{SIC2}}\otimes\I_2$.}
+Complementing the all-$m$ C*-algebra square~\eqref{eq:K2_identity}, on $(\mathbb{C}^4)_1\otimes(\mathbb{C}^4)_2 \cong (\mathbb{C}^2_{A_1}\otimes\mathbb{C}^2_{A_2})\otimes(\mathbb{C}^2_{B_1}\otimes\mathbb{C}^2_{B_2})$ let $P_{\mathrm{sym}}^A, P_{\mathrm{asym}}^B$ be the $2$-qubit symmetric/antisymmetric projectors and define $Q_k := [2P_{\mathrm{sym}}^A - (w_k\otimes\I_2 + \I_2\otimes w_k)]\otimes P_{\mathrm{asym}}^B$ ($k=1,2,3,4$). Because $P_{\mathrm{sym}}^A\otimes P_{\mathrm{asym}}^B$ is supported inside $\Lambda^2(\mathbb{C}^4)$, $\Tr(Q_k(P_k\otimes P_k)) = 0$ for every rank-$1$ projector $P_k$; for $j\ne k$, $w_j+w_k = \pm 2\sigma_\mu$ has eigenvalues $\pm 2$, so $(w_j+w_k)\otimes\I_2 + \I_2\otimes(w_j+w_k) \preceq 4P_{\mathrm{sym}}^A$ and $Q_j + Q_k \succeq 0$; finally $\Tr_2(Q_k) = \frac{3}{2}\I_4 - (w_k\otimes\I_2)$. Hence for every rank-$(1,1,1,1)$ PVM $\{P_k\}$, $6 - \sum_{k=1}^4\Tr((w_k\otimes\I_2)P_k) = \sum_k \Tr(Q_k(P_k\otimes\I_4)) = \sum_{j<k}\Tr((Q_j+Q_k)(P_j\otimes P_k)) \ge 0$, while degenerate PVMs ($\le 3$ nonzero outcomes) satisfy $\sum_k\Tr(W_k P_k) \le 2\|W_1-W_2\|_2 = 4\sqrt{2} < 6$ (\texttt{src/verify\_sic2\_tensor\_theorem.py}).
+
+\textbf{Tracial SOS cancellation for $\mathbf{E}_{\mathrm{Trine2}}\otimes\I_m$.}
+Let $S_{\mathrm{lin}} := \sum_{k=0}^2 \Tr\bigl((\bm{n}_k\cdot\bm{\sigma}\otimes\I_m)P_k\bigr) = \Tr(\sigma_- V + \sigma_+ V^\dagger)$, and define the two quartic trace invariants $Q_{XY} := \Tr(X_m V X_m V^\dagger + Y_m V Y_m V^\dagger)$ and $Q_Z := \Tr(Z_m V Z_m V^\dagger)$. Using $V^\dagger V = \I_{2m}$, $V^3 = \I_{2m}$ ($V^2 = V^\dagger$), $\Tr(\I_{2m}) = 2m$, and Pauli multiplication rules, direct expansion of Eq.~\eqref{eq:trine_sos_ops} yields:
+\begin{align}
+  \Tr(B_1^\dagger B_1) &= 148m - 52\sqrt{3}\,S_{\mathrm{lin}} + 6\,Q_{XY} - 2\,Q_Z, \nonumber\\
+  \Tr(B_2^\dagger B_2) &= 20m - 4\sqrt{3}\,S_{\mathrm{lin}} - 2\,Q_{XY} + 6\,Q_Z, \nonumber\\
+  \Tr(B_3^\dagger B_3) &= 14m - 4\sqrt{3}\,S_{\mathrm{lin}} - 2\,Q_{XY}.
+  \label{eq:trine_sos_individual}
+\end{align}
+Taking the positive combination $3\Tr(B_1^\dagger B_1) + \Tr(B_2^\dagger B_2) + 8\Tr(B_3^\dagger B_3) \ge 0$ cancels both quartic invariants identically ($3\cdot 6 - 2 - 8\cdot 2 = 0$ and $3(-2) + 6 = 0$), while summing the constants $(3\cdot 148 + 20 + 8\cdot 14)m = 576m$ and linear terms $(-156 - 4 - 32)\sqrt{3}\,S_{\mathrm{lin}} = -192\sqrt{3}\,S_{\mathrm{lin}}$, proving Eq.~\eqref{eq:trine_sos_id}.
+
+\textbf{Lossless direct-sum unitaries for Theorem~\ref{thm:fsic2_alld}(2).}
+On $\mathbb{C}^{2K} = (\mathbb{C}^2)^{\oplus K}$, given a $K\times K$ unitary $W$ with diagonal $|W_{rr}| = \sqrt{1 - 4(K-1)\epsilon}$ and off-diagonal $|W_{rq}| = 2\sqrt{\epsilon}$ ($r\ne q$), define $U \in U(2K)$ by setting columns $(2r, 2r+1)$ on block $r$ to $\sqrt{\lambda}\ket{\theta_\pm}$ and on every block $q \ne r$ to $\pm\frac{W_{rq}}{\sqrt{2}}\ket{1}$. Block-sign dephasing $\bigoplus_{r=1}^K \eta_r\I_2$ ($\eta_r \in \{\pm 1\}$) and independent $A_4$ twirling on each qubit block reproduce $\Phi_{v_{\mathrm{Eq.(48)}}(2K)}(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K})$ identically. Such $W$ exist:
+(i)~for $2 \le K \le 7$, as symmetric circulants $W = e^{-i\pi/4}\bigl[(a - b e^{-i\varphi})\I_K + b e^{-i\varphi}J_K\bigr]$ with $\cos\varphi = -\frac{(K-2)b}{2a} \in [-1,1]$;
+(ii)~for every skew-Hadamard order $K \le 24$ (built by Paley conference matrices $C_q^T = -C_q$, $C_q^T C_q = q\I_{q+1}$~\cite{Paley1933} and Sylvester doubling), as $W = e^{-i\pi/4}(a\I_K + b C)$ since $a^2\I_K + b^2 C^T C + ab(C+C^T) = [a^2 + (K-1)b^2]\I_K = \I_K$.
+For Regime~II ($K = 3m \ge 48$ a skew-Hadamard order), partitioning $(\mathbb{C}^2)^{\oplus 3m}$ into $m$ triples of blocks and placing on each $\mathbb{C}^6$ triple our $384$-PVM primitive (measuring rank-$1$ SIC bases on $2$ blocks and using their $2$ orthogonal states $\ket{\phi_{k_1}^\perp}, \ket{\phi_{k_2}^\perp}$ as the $2$-qubit ancilla for the $4$D Naimark dilation on the third block) realizes $\frac{2}{3}E_{r,k}$ on own block and $\frac{1}{24}\I_2$ on the other two blocks; mixing this (weight $3q_4$) with the skew-Hadamard PVM frozen at $a = t^*$ (weight $1 - 3q_4 \in (0,1)$) reproduces $\Phi_{v_{\mathrm{II}}(2K)}(\mathbf{E}_{\mathrm{SIC2}}^{\oplus K})$ identically.
+
+% -----------------------------------------------------------------------------
+\section{\texorpdfstring{$13$}{13}-Orbit Hesse Decomposition and Exact Radicals for \texorpdfstring{Theorem~\ref{thm:fsic3_collinearity}}{Theorem 4}}
+\label{app:collinearity}
+% -----------------------------------------------------------------------------
+
+Table~\ref{tab:hesse_orbits} lists the complete partition of all $2^9 - 1 = 511$ nonempty subsets of the $9$ Hesse SIC vectors under $\mathrm{Aut}(\mathrm{Hesse}) = \mathrm{PC}(3)\rtimes\langle K\rangle$ (order $432$).
+
+\begingroup\squeezetable
+\begin{table*}[t]
+\caption{Exact $13$-orbit decomposition of the $511$ nonempty subsets $S \subseteq \{0,\ldots,8\}$ of the qutrit Hesse SIC under $\mathrm{Aut}(\mathrm{Hesse})$, indexed by $(s,\ell) = (|S|, \#\text{collinear trines in }S)$, with dual values $\widetilde{M}((s,\ell); -1)$ certified at the Regime~II witness $(\gamma,\beta) = (-1, -3/8)$ ($C_{\mathrm{dual}} = 7/8 = 0.875$).}
+\label{tab:hesse_orbits}
+\begin{ruledtabular}
+\begin{tabular}{ccccr}
+Orbit $(s,\ell)$ & Size $|\mathcal{O}|$ & Representative $S$ & Certified $\widetilde{M}(S;-1)$ & $\widetilde{M}(S;-1) - \frac{3s}{8}$ \\
+\colrule
+$(1,0)$ & $9$ & $(0)$ & $1$ (exact) & $0.6250$ \\
+$(2,0)$ & $36$ & $(0,1)$ & $\frac{3\sqrt{3}}{2}-1 \approx 1.5981$ & $0.8481$ \\
+$(3,0)$ & $72$ & $(0,1,3)$ & $2$ (exact, Lem.) & $\mathbf{0.8750}$ \\
+$(3,1)$ & $12$ & $(0,1,2)$ & $2$ (exact, Lem.) & $\mathbf{0.8750}$ \\
+$(4,0)$ & $54$ & $(0,1,3,4)$ & $< 2.3120$ (cert.) & $< 0.8120$ \\
+$(4,1)$ & $72$ & $(0,1,2,3)$ & $< 2.2520$ (cert.) & $< 0.7520$ \\
+$(5,1)$ & $72$ & $(0,1,2,3,4)$ & $\le \frac{11}{4}$ (exact, Lem.) & $\le \mathbf{0.8750}$ \\
+$(5,2)$ & $54$ & $(0,1,2,3,6)$ & $\le \frac{11}{4}$ (exact, Lem.) & $\le \mathbf{0.8750}$ \\
+$(6,2)$ & $12$ & $(0,1,2,3,4,5)$ & $\le 3$ ($Z = \I_3$) & $\le 0.7500$ \\
+$(6,3)$ & $72$ & $(0,1,2,3,4,6)$ & $\le 3$ ($Z = \I_3$) & $\le 0.7500$ \\
+$(7,5)$ & $36$ & $(0,\ldots,6)$ & $\le 3$ ($Z = \I_3$) & $\le 0.3750$ \\
+$(8,8)$ & $9$ & $(0,\ldots,7)$ & $\le 3$ ($Z = \I_3$) & $\le 0.0000$ \\
+$(9,12)$ & $1$ & $(0,\ldots,8)$ & $3$ ($Z = \I_3$) & $-0.3750$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\endgroup
+
+Note that in $\mathbb{F}_3^2$, every $5$-subset contains either $1$ or $2$ affine lines ($72 + 54 = 126 = \binom{9}{5}$) and every $6$-subset contains either $2$ parallel lines or $3$ lines ($12 + 72 = 84 = \binom{9}{6}$), so the $13$ orbits sum to $9+36+72+12+54+72+72+54+12+72+36+9+1 = 511$.
+
+\textbf{Exact radical derivation for Zauner's ququart SIC $\mathbf{E}_{\mathrm{fSIC4}}^{(d)}$ (\texttt{4a}).}
+Let $\varphi = \frac{1+\sqrt{5}}{2}$ and $\zeta_8 = e^{i\pi/4}$; Zauner's fiducial~\cite{ScottGrassl2010} is proportional to $\bigl(\sqrt{2},\; \zeta_8(1-\zeta_8)(\varphi^{3/2}+\bar{\zeta}_8),\; i(2-\sqrt{2}),\; \zeta_8(1-\zeta_8)(\varphi^{3/2}-\bar{\zeta}_8)\bigr)^T$, with $|\mathrm{Aut}(\mathrm{SIC\;4a})| = 96$ certified in $50$-digit \texttt{mpmath.iv}. On the unique maximizing $s=4$ orbit $S^* = (0,1,6,13)$ (which carries an order-$3$ cyclic symmetry fixing $0$ and permuting $1\to 6\to 13$), gauge-fixing $\braket{\psi_0}{\psi_j} = +\frac{1}{\sqrt{5}}$ ($j \in \{1,6,13\}$) yields identical Bargmann inner products $\braket{\psi_1}{\psi_6} = \braket{\psi_6}{\psi_{13}} = \braket{\psi_{13}}{\psi_1} = a_{\mathrm{Re}} + i a_{\mathrm{Im}}$ over $\mathbb{Q}(\sqrt{5},\sqrt{3},u)$ ($u := \sqrt{2+2\sqrt{5}}$), where $r_x = \frac{-u-1+\sqrt{5}}{4}$, $r_y = \frac{-u-\sqrt{5}+1}{4}$ ($r_x^2+r_y^2 = 1$), and $a_{\mathrm{Re}} = \frac{r_x}{\sqrt{5}}$, $a_{\mathrm{Im}} = \frac{r_y}{\sqrt{5}}$. The $3\times 3$ circulant sub-Gram matrix on $\{1,6,13\}$ has eigenvalues $\mu_0 = 1 + 2a_{\mathrm{Re}}$ and $\mu_{1,2} = 1 - a_{\mathrm{Re}} \mp \sqrt{3}\,a_{\mathrm{Im}}$. Setting $y_{\mathrm{opt}} = \frac{1}{\mu_1}$ and $x_{\mathrm{opt}} = \frac{1 - y_{\mathrm{opt}}\mu_0}{1 - y_{\mathrm{opt}}(\mu_0 - 3/5)}$ makes $M_4 = x_{\mathrm{opt}}\proj{\psi_0} + y_{\mathrm{opt}}(\proj{\psi_1}+\proj{\psi_6}+\proj{\psi_{13}}) \preceq \I_4$ have eigenvalue $1$ with multiplicity $2$, matched identically by a rank-$2$ dual $Z$ ($\alpha_1 + \alpha_2 = x_{\mathrm{opt}} + 3y_{\mathrm{opt}} = f(S^*)$), giving the closed-form radical
+\begin{align}
+  \lim_{d\to\infty}v^*\!\bigl(\mathbf{E}_{\mathrm{fSIC4}}^{(d)}\bigr) &= \frac{f(S^*)}{4} = \frac{5\,N_{\mathrm{4a}}}{2\,D_{\mathrm{4a}}} \nonumber\\
+  &= 0.56459657986866102093\ldots,
+  \label{eq:fsic4_radical}
+\end{align}
+with $N_{\mathrm{4a}} = -3 + 3\sqrt{5} + 4\sqrt{3} + (\sqrt{30} + 3\sqrt{10})\sqrt{1+\sqrt{5}}$ and $D_{\mathrm{4a}} = 15 + 10\sqrt{3} + 9\sqrt{5} + 6\sqrt{15} + (4\sqrt{30} + 9\sqrt{10})\sqrt{1+\sqrt{5}}$, yielding minimal polynomial~\eqref{eq:minpoly_fsic4}. All $85$ remaining orbits of sizes $1 \le s \le 5$ are certified in $50$-digit \texttt{mpmath.iv} strictly below the supporting line $L_4(s) = f(S^*) + \frac{19}{50}(s - 4)$ (min slack $\ge 0.002353 > 0$), while $6 \le s \le 16$ satisfy $h_{\mathrm{ETF}}(s) = \frac{5s}{s+4} < L_4(s)$ analytically.
+
+\textbf{Fano-$7$ complex ETF vs.\ Icosahedron real ETF.}
+For $\ket{\psi_k} = \frac{1}{\sqrt{3}}(\zeta_7^k,\zeta_7^{2k},\zeta_7^{4k})^T$, quadratic Gauss sums give $\braket{\psi_p}{\psi_q} = \frac{-1 + i\sqrt{7}}{6}$ along the quadratic-residue $4$-tuple $S_{\mathrm{Fano}}^* = (0,1,2,4)$ ($|a|^2 = \frac{2}{9}$). Here $\mu_0 = \frac{2}{3}$, $\mu_2 = \frac{7+\sqrt{21}}{6}$, $y_f = \frac{1}{\mu_2} = \frac{3(7-\sqrt{21})}{14}$, $x_f = 1 - \frac{2}{3}y_f = \frac{\sqrt{21}}{7}$, and $f(S_{\mathrm{Fano}}^*) = x_f + 3y_f = \frac{9-\sqrt{21}}{2}$ (matched by rank-$2$ dual weights $\alpha_1,\alpha_2 > 0$ and an explicit $5\times 5$ $2$-flag Naimark unitary). Supporting line $L_{\mathrm{Fano}}(s) = 1 + \frac{7-\sqrt{21}}{6}(s-1)$ is tight at $s=1$ and $s=4$ ($q_1 = \frac{1}{3}, q_4 = \frac{2}{3}$, $1\cdot\frac{1}{3} + 4\cdot\frac{2}{3} = 3$), certifying $v_\infty = \frac{L_{\mathrm{Fano}}(3)}{3} = \frac{10-\sqrt{21}}{9}$. By contrast, for the $6$ real icosahedral vertices ($c = \frac{1}{5}$), each of the $10$ obtuse triples has inner products $-\frac{1}{\sqrt{5}}$ (after sign gauge), Gram eigenvalues $\{1+\frac{1}{\sqrt{5}}, 1+\frac{1}{\sqrt{5}}, 1-\frac{2}{\sqrt{5}}\}$, and $f(S_{\mathrm{obt}}) = \frac{3}{1+1/\sqrt{5}} = \frac{3(5-\sqrt{5})}{4} > 2$, certified by $L_{\mathrm{Ico}}(s) = f(S_{\mathrm{obt}}) + \frac{1}{2}(s-3)$ to give $v_\infty = \frac{5-\sqrt{5}}{4} > \frac{2}{3}$.
+
+% -----------------------------------------------------------------------------
+\section{Certified Interval Constants for \texorpdfstring{Theorem~\ref{thm:unres_local}}{Theorem 5}}
+\label{app:unres_local}
+% -----------------------------------------------------------------------------
+
+Let $\tilde{E}_a = \proj{v_a} + R_a$ ($R_a \succeq 0$, $R_a\ket{v_a} = 0$) be the spectral rank-$1$ plus orthogonal excess-rank decomposition of the $U(4)$-aligned POVM $\tilde{\mathbf{E}}$ with $\varepsilon := \|\tilde{\mathbf{E}} - \mathbf{E}^*\|_F \le \varepsilon_0 = 2\times 10^{-8}$. Writing $\delta := \sqrt{\sum_{a=0}^9 \|\delta v_a\|_2^2}$, standard perturbation of the non-zero eigenvalue ($\|E_a^*\|_2 \ge \frac{1}{3}$) yields $(\frac{2}{3} - 6\varepsilon_0)\delta^2 + \sum_{a=0}^9\|R_a\|_F^2 \le \varepsilon^2$, while $\operatorname{rank}(R_a) \le 3$ gives $\rho = \sum_{a=0}^9\Tr(R_a) \le \sqrt{30}\,\varepsilon$. Splitting $\delta v = \delta v_\parallel + \delta v_\perp$ ($\delta v_\parallel \in W_{40}$, $r = \|\delta v_\parallel\|_2$) via $\|\delta v_\perp\|_2 \le C_\perp(\delta^2 + \rho)$ yields $\delta^2 \le A_r r^2 + A_{\rho,d^2}\rho$.
+
+Evaluating $\langle\Gamma^*, \Phi_{v_4^*}(\tilde{\mathbf{E}})\rangle = \sum_{a=0}^9\bra{v_a}K_a\ket{v_a} + \sum_{a=0}^9\Tr(K_a R_a)$ and matching $\Gamma^*$ and $\Tr_9$ on $(1-\lambda_{\mathrm{iso}})[(1-|\Delta_9|)\Phi_{\mathrm{PVM}}(z) + |\Delta_9|M^{(\pm)}] + \lambda_{\mathrm{iso}}S_{\mathrm{iso}}(\tilde{\mathbf{E}})$ expresses the noise-weight numerator identically as
+\begin{align}
+  N(\beta,\alpha) &= \sum_{a=0}^9 \bra{\delta v_a}K_a\ket{\delta v_a} + \sum_{a=0}^9 \Tr(K_a R_a) \nonumber\\
+  &\quad - |\Delta_9|\,g_\pm - (1 - |\Delta_9|)\langle\Gamma^*, \Phi_{\mathrm{PVM}}(\beta,\alpha)\rangle,
+  \label{eq:N_exact_decomp}
+\end{align}
+where $g_+ = g_2$ ($\Delta_9 \ge 0$) and $g_- = g_0$ ($\Delta_9 < 0$). Because $|\Delta_9| \le |\sum_{a<9}\Tr(R_a) - \Tr(R_9)| + |\delta_{\mathrm{rk1}}|$ and $\Tr(K_a R_a) \ge \mu_1\Tr(R_a)$ ($a<9$), $\Tr(K_9 R_9) \ge \mu_3\Tr(R_9)$ (modulo $O(\delta^2\rho)$ tilt of $\ket{v_a}$ from $\ket{v_a^*}$), the excess-rank terms contribute $\ge c_{\mathrm{rank}}(1 - 3\delta_{\max}^2)\rho$, while the rank-$1$ quadratic terms contribute $\ge Q_{\mathrm{net}}(\delta v_\parallel) \ge c_{\mathrm{trans}} r^2$. Table~\ref{tab:thm5_constants} records all certified \texttt{mpmath.iv} bounds at $\varepsilon_0 = \frac{1}{50{,}000{,}000}$.
+
+\begingroup\squeezetable
+\begin{table*}[t]
+\caption{Certified interval constants in \texttt{proofs/certify\_unrestricted\_local\_fsic3\_d4.py} (zero solvers, zero \texttt{float()} casts) at $\varepsilon_0 = 1/50{,}000{,}000 = 2\times 10^{-8}$.}
+\label{tab:thm5_constants}
+\begin{ruledtabular}
+\begin{tabular}{llr}
+Quantity & Certified Interval Bound (\texttt{mpmath.iv}) & Requirement \\
+\colrule
+$S_{160}$ inversion residual & $\le 2.68\times 10^{-14}$ & $< 10^{-5}$ \\
+$J_{\mathrm{exact}}$ inversion residual $\rho_J$ & $\le 2.85\times 10^{-15}$ & $< 10^{-8}$ \\
+$\|J_{\mathrm{exact}}^{-1}\|_2$, $\|[J_{\mathrm{exact}}^{-1}]_\alpha\|_2$ & $\le 2.93712$, $\le 1.00000$ & Finite \\
+$\|R_q\|_2$, $\|R_q\|_{\infty,2}$ & $\le 2.83141$, $\le 0.25849$ & Finite \\
+$\sigma_{\min}(A_{40})$, $C_\perp$ & $\ge 0.57735$, $\le 2.44949$ & $\sigma_{\min}>0$ \\
+Banach contraction $\kappa_T$ & $\le 0.0800821$ & $< 0.5$ \\
+Minimum $432$-PVM weight $q_{\min}$ & $\ge 0.00231405$ & $> 0$ \\
+Maximum noise weight $\lambda_{\mathrm{iso}}$ & $\le 6.228\times 10^{-8}$ & $< 0.21767$ \\
+Denominator $s - h$ & $\ge 0.7823299$ & $> 0.5$ \\
+Transverse margin $c_{\mathrm{trans}} - E_r$ & $0.1020224 - 0.0539352 \ge \mathbf{0.0480872}$ & $> 0$ \\
+Excess-rank margin $c_{\mathrm{rank,eff}} - E_\rho$ & $0.0741233 - 0.0000711 \ge \mathbf{0.0740522}$ & $> 0$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+\endgroup
+
+% -----------------------------------------------------------------------------
+\section{Local \texorpdfstring{$\mathbb{Q}(\sqrt{2},\sqrt{3})$}{Q(sqrt(2),sqrt(3))} Jet and Exterior \texorpdfstring{\texttt{Jet2}}{Jet2} Congruence for \texorpdfstring{Theorem~\ref{thm:d3_unres}(2)}{Theorem 6(2)}}
+\label{app:d3_unres}
+% -----------------------------------------------------------------------------
+
+\textbf{Exact $\mathbb{Q}(\sqrt{2},\sqrt{3})$ coefficients of the local $7$-PVM family (Layer B2.4).}
+Around $w_{\mathrm{FT}} = (0, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}})$, parameterize $(w_0, d_1, d_2)$ via $x_0 = w_0^2$, $\bar{x} = \frac{1-x_0}{3}$, $x_k = \bar{x} + d_k$ ($k=1,2,3$, $d_3 = -d_1-d_2$). Using the smooth orthonormal frame on $w^\perp \subset \mathbb{R}^4$ aligned with $r_0 = (\sqrt{1-x_0}, -\frac{w_0 w_1}{\sqrt{1-x_0}}, -\frac{w_0 w_2}{\sqrt{1-x_0}}, -\frac{w_0 w_3}{\sqrt{1-x_0}})^T$, $6$ perturbed rank-$1$ PVMs (two per omitted index $d \in \{1,2,3\}$, weight $x_d/2$ each) plus $1$ PVM at weight $x_0$ reproduce $\Phi_{v_{\mathrm{targ}}(w)}(\mathbf{E}(w))$ up to $O(\|w - w_{\mathrm{FT}}\|^3)$ with $v_{\mathrm{targ}}(w) = V_{\mathrm{FT}} + c_1 w_0^2 + c_2(d_1^2+d_2^2+d_3^2)$, where the $13$ exact algebraic coefficients in $\mathbb{Q}(\sqrt{2},\sqrt{3})$ are:
+\begin{align}
+  c_1 &= \frac{246096}{576583} - \frac{245229\sqrt{2}}{1153166}, \nonumber\\
+  c_2 &= \frac{2214}{343} - \frac{5913\sqrt{2}}{1372}, \nonumber\\
+  c_{b,0} &= \frac{12 + 20\sqrt{2}}{41}, \quad
+  c_{b,1} = \frac{-66 + 13\sqrt{2}}{41}, \nonumber\\
+  k_{t,0} &= \frac{386\sqrt{3}}{82369} + \frac{89017\sqrt{6}}{494214}, \quad
+  k_1 = \frac{129\sqrt{3}}{56} - \frac{45\sqrt{6}}{28}, \nonumber\\
+  k_2 &= \frac{9\sqrt{3}}{14} - \frac{15\sqrt{6}}{28}, \quad
+  k_3 = \frac{75}{56} - \frac{33\sqrt{2}}{28}, \nonumber\\
+  q_1 &= \frac{194949\sqrt{3}}{3136} - \frac{68949\sqrt{6}}{1568}, \nonumber\\
+  q_2 &= -\frac{46743\sqrt{3}}{3136} + \frac{16545\sqrt{6}}{1568}, \nonumber\\
+  q_3 &= -\frac{3051\sqrt{3}}{98} + \frac{4329\sqrt{6}}{196}, \quad
+  q_4 = -\frac{97605}{1568} + \frac{4365\sqrt{2}}{98}, \nonumber\\
+  k_{b,s} &= \frac{171 - 207\sqrt{2}}{82}, \quad
+  k_{b,a} = \frac{227\sqrt{3} - 141\sqrt{6}}{41}.
+  \label{eq:b24_coeffs}
+\end{align}
+Exact truncated Taylor algebra (\texttt{AJet2}) over $\mathbb{Q}(\sqrt{2},\sqrt{3},\sqrt{19-3\sqrt{2}})$ verifies $R_a(0) = 0$, $\nabla R_a(0) = 0$, and $\nabla^2 R_a(0) = 0$ identically along all $6$ unisolvent directions. If $\|R_a(w)\|_F \le \bigl[t_a(w) v_{\mathrm{B1c}}/(3 V_{\mathrm{FT}})\bigr]\Delta v(w)$ ($\Delta v := v_{\mathrm{targ}} - V_{\mathrm{FT}} > 0$), then $C_a := \frac{t_a}{3}\I_3 - \bigl[V_{\mathrm{FT}}/(\Delta v\,v_{\mathrm{B1c}})\bigr]R_a(w)$ satisfies $\Tr(C_a) = t_a$ (since $\Tr(R_a) \equiv 0$), $\sum_a C_a = \I_3$ (since $\sum_a R_a \equiv 0$), and $C_a \succeq \bigl(\frac{t_a}{3} - \bigl[V_{\mathrm{FT}}/(\Delta v\,v_{\mathrm{B1c}})\bigr]\|R_a\|_F\bigr)\I_3 \succeq 0$, so mixing $\mathbf{M}(w) \in \mathcal{P}_3$ with $\Phi_{v_{\mathrm{B1c}}}(\mathbf{C}) \in \mathcal{P}_3$ cancels $R_a(w)$ identically and proves $v^*(\mathbf{E}(w)) \ge V_{\mathrm{FT}}/\bigl[1 - \Delta v(1 - v_{\mathrm{B1c}})/V_{\mathrm{FT}}\bigr] > V_{\mathrm{FT}}$.
+
+\textbf{Zero-error discrepancy redistribution and $\det=1$ congruence (Layer B2.6).}
+On each exterior box $B \subset \Delta_{\mathrm{ord}}$, given rationalized $0$th- or $1$st-order linear triple families $F_{a|d}^{\mathrm{lin}}(w)$ satisfying $\Tr(F_{a|d}^{\mathrm{lin}}(w)) \equiv 1$ and $\sum_{a\ne d}F_{a|d}^{\mathrm{lin}}(w) \equiv \I_3$ identically, the discrepancy $D_a(w) := \Phi_{v_{\mathrm{tgt}}}(E_a(w)) - \sum_{d\ne a}x_d(w)F_{a|d}^{\mathrm{lin}}(w)$ automatically obeys $\Tr(D_a(w)) \equiv 0$ and $\sum_{a=0}^3 D_a(w) \equiv 0_3$. Depending on which $x_d$ are bounded away from $0$ on $B$---active set $S \in \{(0,1,2,3), (1,2,3), (2,3)\}$---define $G_{a|d}(w) := x_d(w)F_{a|d}^{\mathrm{lin}}(w) + \delta G_{a|d}(w)$ ($d \in S$, and $\delta G_{a|d} = 0$ for $d \notin S$ where $F_{a|d}^{\mathrm{lin}} \succ 0$ is constant):
+\begin{itemize}
+  \item $S = (0,1,2,3)$: $\delta G_{a|d} = \frac{1}{8}(3D_a + D_d)$;
+  \item $S = (1,2,3)$: $\delta G_{0|d} = \frac{1}{3}D_0$ ($d\in S$) and $\delta G_{a|d} = \frac{1}{6}(3D_a + D_d - D_{6-a-d})$ ($a,d\in S, a\ne d$);
+  \item $S = (2,3)$: $\delta G_{3|2} = D_3$, $\delta G_{2|3} = D_2$, $\delta G_{a|2} = \frac{1}{2}D_a + \frac{1}{4}(D_2 - D_3)$, $\delta G_{a|3} = \frac{1}{2}D_a - \frac{1}{4}(D_2 - D_3)$ ($a \in \{0,1\}$).
+\end{itemize}
+Using $D_0+D_1+D_2+D_3 \equiv 0_3$, one checks in one line that $\Tr(\delta G_{a|d}) \equiv 0$, $\sum_{a\ne d}\delta G_{a|d} \equiv 0_3$ ($\forall d$), and $\sum_{d\ne a}\delta G_{a|d} \equiv D_a$ ($\forall a$) with \emph{zero algebraic approximation error}. Finally, to prevent interval overestimation when the smallest eigenvalue of $G_{a|d}(w)$ rotates across $B$, we conjugate $H(w) = Q^T G_{a|d}(w) Q$ by a rationalized midpoint eigenbasis $Q$ (certifying $|\det Q| > \frac{1}{2}$ in \texttt{mpmath.iv}) and then by the unit-determinant upper-triangular matrix
+\begin{equation}
+  U(w) = \begin{pmatrix} 1 & 0 & u_0(w) \\ 0 & 1 & u_1(w) \\ 0 & 0 & 1 \end{pmatrix}, \quad
+  u_k(w) = c_{k}\cdot(w - w_{\mathrm{mid}}),
+\end{equation}
+chosen to annihilate the first-order gradient of $H_{02}(w)$ and $H_{12}(w)$ at $w_{\mathrm{mid}}$. Enclosing $T(w) = U(w)^T H(w) U(w)$ via $2$nd-order \texttt{Jet2} intervals and verifying $T_{00} > 0$, $T_{00}T_{11}-T_{01}^2 > 0$, and Schur complement $s_3 > 0$ certifies $G_{a|d}(w) \succ 0$ across all of $B$.
+
+\bibliography{references}
 
 \end{document}
