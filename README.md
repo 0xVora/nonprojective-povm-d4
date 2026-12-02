@@ -6,7 +6,7 @@
 
 **Author:** 0xVora (Independent Researcher)  
 **Full Manuscript (23-page REVTeX 4.2 PDF):** [`paper/manuscript.pdf`](paper/manuscript.pdf)  
-**Permanent Archive (Zenodo):** [10.5281/zenodo.24740534](https://doi.org/10.5281/zenodo.24740534) (Concept DOI, always resolves to latest release; `v1.0.0`: [10.5281/zenodo.24740535](https://doi.org/10.5281/zenodo.24740535))
+**Permanent Archive (Zenodo):** [10.5281/zenodo.24740534](https://doi.org/10.5281/zenodo.24740534) (Version `v1.1.0`: [10.5281/zenodo.24744541](https://doi.org/10.5281/zenodo.24744541); `v1.0.0`: [10.5281/zenodo.24740535](https://doi.org/10.5281/zenodo.24740535))
 
 Complete, independently machine-verified mathematical proofs and interval-arithmetic certificates addressing **Open Quantum Problems N22** (*The most non-projective qutrit and ququart measurements*, originating from Cobucci *et al.*, *Phys. Rev. Lett.* **136**, 060201 (2026), `arXiv:2508.03652`).
 
@@ -73,4 +73,5 @@ This repository is released under the [MIT License](LICENSE).
 If you use these proofs, certificates, or scripts in your research, please cite this repository via [`CITATION.cff`](CITATION.cff) or the Zenodo archive:
 
 - Concept DOI (latest version): `10.5281/zenodo.24740534` (https://doi.org/10.5281/zenodo.24740534)
+- Version `v1.1.0` DOI: `10.5281/zenodo.24744541` (https://doi.org/10.5281/zenodo.24744541)
 - Version `v1.0.0` DOI: `10.5281/zenodo.24740535` (https://doi.org/10.5281/zenodo.24740535)
