@@ -1,9 +1,11 @@
 # Global and Unrestricted Local Optimality of Flagged SIC-POVMs, Exact All-Dimension Phase Transitions, Collinearity Barriers, and Universal Projective Simulability Bounds
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24740534.svg)](https://doi.org/10.5281/zenodo.24740534)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)](https://github.com/0xVora/nonprojective-povm-d4/releases/tag/v1.0.0)
 
-**Author:** 0xVora (Independent Researcher)
+**Author:** 0xVora (Independent Researcher)  
+**Permanent Archive (Zenodo):** [10.5281/zenodo.24740534](https://doi.org/10.5281/zenodo.24740534) (Version `v1.0.0`: [10.5281/zenodo.24740535](https://doi.org/10.5281/zenodo.24740535))
 
 Complete, independently machine-verified mathematical proofs and interval-arithmetic certificates addressing **Open Quantum Problems N22** (*The most non-projective qutrit and ququart measurements*, originating from Cobucci *et al.*, *Phys. Rev. Lett.* **136**, 060201 (2026), `arXiv:2508.03652`).
 
@@ -67,4 +69,7 @@ This repository is released under the [MIT License](LICENSE).
 
 ## Citation
 
-If you use these proofs, certificates, or scripts in your research, please cite this repository using [`CITATION.cff`](CITATION.cff).
+If you use these proofs, certificates, or scripts in your research, please cite this repository via [`CITATION.cff`](CITATION.cff) or the Zenodo archive:
+
+- Concept DOI (latest version): `10.5281/zenodo.24740534` (https://doi.org/10.5281/zenodo.24740534)
+- Version `v1.0.0` DOI: `10.5281/zenodo.24740535` (https://doi.org/10.5281/zenodo.24740535)
