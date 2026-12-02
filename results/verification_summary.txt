@@ -1,0 +1,79 @@
+====================================================================================
+  MASTER VERIFICATION SUITE — OQP N22 & PROJECTIVE SIMULABILITY IN d >= 4
+====================================================================================
+
+[1/9] Running Theorem 1b (Exact Closed-Form Algebra of fSIC3 for all d) ...
+    Script: proofs/exact_fsic3_algebra.py
+    PASSED in 8.9s! Last output lines:
+      |   d=24: NO REAL SOLUTION (disc = -4011633.9 < 0)
+      | [OK] Exact d=4 irreducible degree-6 minimal poly verified! |P_Q4(v_4*)| = 3.5237e-53
+      |      v_4* = 0.78233002283305561922301817552359092118190558447213
+      | [OK] Corrected Eq. (55) ket (e^(+i phi)|1> + e^(-i phi)|2>) verified to 60 digits: ||S3 - I_3||_F = 5.6624e-61!
+
+[2/9] Running Theorem 1 Derivative Audit (Exact SymPy check of 9 y, 32 J, 64 H) ...
+    Script: proofs/verify_symbolic_derivatives.py
+    PASSED in 1.1s! Last output lines:
+      | [1] Verified ALL 9 coordinates y[0..8] symbolically (EXACT ZERO ERROR)!
+      | [2] Verified ALL 32 Jacobian entries J[0..7][0..3] + dy[8]=0 symbolically (EXACT ZERO ERROR)!
+      | [3] Verified ALL 64 Hessian entries H[0..7][a][b] + exact quadratic remainders symbolically (EXACT ZERO ERROR)!
+      | [Q.E.D.] SYMBOLIC DERIVATIVE AUDIT PASSED 100%!
+
+[3/9] Running Theorem 1 Local (50-digit iv around all 81 Hesse fiducials) ...
+    Script: proofs/certify_local_hesse_d4.py
+    PASSED in 0.3s! Last output lines:
+      |     Rigorous uniform lower bound: min_{j=0..9} inf_{r <= 0.032} w_j(psi) >= 0.00090557 > 0!
+      |     And origin weight w_10(psi) = (3/2) r^2 > 0 for every 0 < r <= 0.032 (all 6 entries of H_orig + c_10=1 verified)!
+      | [Q.E.D.] ALL 81 HESSE FIDUCIAL BALLS IN CP^2 CERTIFIED IN 50-DIGIT INTERVAL ARITHMETIC!!
+      |          Orbit 1 (9 points): r_0 = 0.035 | Orbit 2 (72 points): r_40 = 0.032
+
+[4/9] Running Theorem 1 Global (Zero-Solver 25-digit iv Global Certificate) ...
+    Script: proofs/verify_global_d4_certificate.py
+    PASSED in 95.1s! Last output lines:
+      |   [Q.E.D.] THEOREM 1 FULLY VERIFIED WITH ZERO SOLVERS AND 100% INTERVAL RIGOR!!
+      |   For EVERY |psi> in C^3, v*(E_f(psi)) >= v_4* = 0.7823300228330556...,
+      |   with equality IF AND ONLY IF |psi> is one of the 81 Hesse SIC fiducials.
+      | ====================================================================================
+
+[5/9] Running Theorems 2 & 3 (Symbolic SOS, All-d fSIC2 Phase Transition & Direct-Sum) ...
+    Script: proofs/prove_ancilla_and_directsum.py
+    PASSED in 2.8s! Last output lines:
+      |       [Paley 71+1  ] K=72 (d=144): v*(SIC2^+K) = v*(fSIC2^(d)) = v_II(d) = 0.6766895197 (q_3blk=0.64314, q_SH=0.35686)!
+      |       [Paley 83+1  ] K=84 (d=168): v*(SIC2^+K) = v*(fSIC2^(d)) = v_II(d) = 0.6752947455 (q_3blk=0.69280, q_SH=0.30720)!
+      |       [Doubled 48*2] K=96 (d=192): v*(SIC2^+K) = v*(fSIC2^(d)) = v_II(d) = 0.6742407418 (q_3blk=0.73033, q_SH=0.26967)!
+      | [Q.E.D.] ALL CLAIMS OF THEOREMS 2 AND 3 VERIFIED WITH 100% RIGOR!!
+
+[6/9] Running Theorem 2 Supplement (4-line 2-copy operator proof in d=4) ...
+    Script: src/verify_sic2_tensor_theorem.py
+    PASSED in 0.2s! Last output lines:
+      | [3] Explicit 4-PVM entangled decomposition at v* = sqrt(3)/2 = 0.8660254038:
+      |     Unitarity error          = 4.49e-16
+      |     Decomposition max error  = 1.77e-16
+      | [4] EXACT GAP v_SDP - v*     = 0.1339745962
+
+[7/9] Running Theorem 4 (All-d fSIC3 Exact Solution, d_3*=12.097 & Collinearity Barrier) ...
+    Script: proofs/prove_fsic3_alld_and_collinearity.py
+    PASSED in 30.2s! Last output lines:
+      | ===============================================================================================
+      |   [Q.E.D.] ALL CLAIMS OF THEOREMS C1, C2, AND C3 VERIFIED WITH 100% RIGOR IN 28.7s!!
+      |            (SymPy Symbolic + 50-digit mpmath.iv Interval Arithmetic + Full-Matrix PVMs < 1e-13)
+      | ===============================================================================================
+
+[8/9] Running Theorem 5 (Unrestricted 144D Local Strict Optimality of fSIC3 in d=4) ...
+    Script: proofs/certify_unrestricted_local_fsic3_d4.py
+    PASSED in 186.9s! Last output lines:
+      |          WITH 0 < dist_{U(4)}(E, E_fSIC3) <= 1/50000000:
+      |            N(beta*, alpha*) >= 0.048087 * ||dv_|| ||^2 + 0.074052 * sum Tr(R_a) > 0
+      |            => v*(E) >= v_4^* / (1 - lam_iso(E)) > v_4^* = 0.782330022833055619...!!
+      |          Total certification time: 186.3s
+
+[9/9] Running Theorem 6 (Unrestricted d=3 Universal Bounds & Exact n=3,4 Resolution) ...
+    Script: proofs/prove_d3_unrestricted.py
+    PASSED in 194.7s! Last output lines:
+      |   [PASS] MOSEK exact visibility: v*(Double-Cone SIC_8) = 0.803271780160 < v*(Norrell SIC) = 0.805763880016 (0.69s)
+      | ========================================================================================
+      | ALL TRACK B RIGOROUS PROOFS PASSED WITH EXIT CODE 0! (Total runtime: 194.08s)
+      | ========================================================================================
+
+====================================================================================
+  ALL 9 INDEPENDENT PROOF VERIFIERS PASSED IN 520.0s!!
+====================================================================================

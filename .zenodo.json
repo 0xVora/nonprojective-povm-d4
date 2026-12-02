@@ -1,0 +1,24 @@
+{
+  "title": "Global and Unrestricted Local Optimality of Flagged SIC-POVMs, Exact All-Dimension Phase Transitions, Collinearity Barriers, and Universal Projective Simulability Bounds",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "0xVora",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "Companion research repository for Open Quantum Problems N22 (projective simulability of generalized quantum measurements in dimensions d >= 3). Contains 9 independently reproducible symbolic (SymPy) and high-precision interval-arithmetic (mpmath.iv) proof verifiers, a zero-solver 31,585-leaf global certificate in d = 4, exploratory SDP and projective polytope engines, and a unified REVTeX 4.2 / Markdown manuscript establishing global flagged WH3 optimality of the flagged Hesse SIC in d = 4, unrestricted 144D local strict optimality of E_fSIC3 in d = 4, infinite SDP blind-spot families and noncommutative tracial SOS bounds, exact all-dimension C^1 phase transitions for flagged qubit and qutrit SIC-POVMs (d* = 13(2+sqrt(3)) and d_3* = 12.0973), the Collinearity Barrier theorem (breaking the 2/3 barrier via d_0 >= 4 SICs and the 3D Fano-7 complex ETF), and universal unrestricted lower bounds v_d >= 2/d - (2-sqrt(2))/(2(d-1)) plus exact n = 3, 4 global resolution in d = 3.",
+  "keywords": [
+    "quantum information theory",
+    "POVM",
+    "projective simulability",
+    "SIC-POVM",
+    "flagged SIC-POVM",
+    "open quantum problems",
+    "semidefinite programming",
+    "interval arithmetic",
+    "computer-assisted proof",
+    "equiangular tight frames"
+  ]
+}

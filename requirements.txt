@@ -1,0 +1,9 @@
+numpy>=1.26
+scipy>=1.12
+sympy>=1.12
+mpmath>=1.3
+cvxpy>=1.5
+# Optional commercial SDP solver (used only for fast SDP cross-checks in proofs/prove_ancilla_and_directsum.py,
+# proofs/prove_fsic3_alld_and_collinearity.py, proofs/prove_d3_unrestricted.py, and src/ exploration scripts;
+# core interval-arithmetic verifiers require only numpy and mpmath):
+# Mosek>=10.0
